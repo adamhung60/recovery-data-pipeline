@@ -1,0 +1,16 @@
+{
+  "videos": [
+    {
+      "label": "1. Clean Nominal Twin",
+      "src": "assets/videos/round_insert_clean.mp4"
+    },
+    {
+      "label": "2. Disturbed Recovery Rollout",
+      "src": "assets/videos/round_insert_disturbed.mp4"
+    },
+    {
+      "label": "3. Final Trimmed Recovery Clip",
+      "src": "assets/videos/round_insert_trimmed.mp4"
+    }
+  ]
+}

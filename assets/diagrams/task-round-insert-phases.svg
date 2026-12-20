@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <rect width="900" height="220" fill="#ffffff" rx="8"/>
+  <text x="24" y="28" font-size="11" font-weight="700" fill="#4338ca" letter-spacing="0.6">ROUND PEG-IN-HOLE · CONTROL GROUP COVERAGE BY PHASE</text>
+
+  <!-- Phase Column Headers -->
+  <g font-size="11" font-weight="600" fill="#334155" text-anchor="middle">
+    <text x="200" y="56">approach</text>
+    <text x="300" y="56">descend</text>
+    <text x="400" y="56">close</text>
+    <text x="500" y="56">lift</text>
+    <text x="600" y="56">transfer</text>
+    <text x="700" y="56">align</text>
+    <text x="800" y="56">insert</text>
+  </g>
+
+  <!-- Row Labels -->
+  <g font-size="11.5" font-weight="700" fill="#0f172a">
+    <text x="24" y="92">Planar XY (D-scaled)</text>
+    <text x="24" y="132">Vertical Z (D-scaled)</text>
+    <text x="24" y="172">Bore Tilt (degrees)</text>
+  </g>
+
+  <!-- Grid cells: XY -->
+  <rect x="158" y="72" width="84" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/><text x="200" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#312e81">Wide</text>
+  <rect x="258" y="72" width="84" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/><text x="300" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#312e81">Medium</text>
+  <rect x="358" y="72" width="84" height="28" rx="6" fill="#fff1f2" stroke="#fecdd3"/><text x="400" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#9f1239">Tight</text>
+  <rect x="458" y="72" width="84" height="28" rx="6" fill="#e0f2fe" stroke="#bae6fd"/><text x="500" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#075985">Medium</text>
+  <rect x="558" y="72" width="84" height="28" rx="6" fill="#e0f2fe" stroke="#bae6fd"/><text x="600" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#075985">Wide</text>
+  <rect x="658" y="72" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="700" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Medium</text>
+  <rect x="758" y="72" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="800" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Tight</text>
+
+  <!-- Grid cells: Z -->
+  <rect x="158" y="112" width="84" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/><text x="200" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#312e81">Active</text>
+  <rect x="258" y="112" width="84" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/><text x="300" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#312e81">Active</text>
+  <rect x="358" y="112" width="84" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="3,2"/><text x="400" y="130" text-anchor="middle" font-size="10.5" fill="#94a3b8">Clamped 0</text>
+  <rect x="458" y="112" width="84" height="28" rx="6" fill="#e0f2fe" stroke="#bae6fd"/><text x="500" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#075985">Active</text>
+  <rect x="558" y="112" width="84" height="28" rx="6" fill="#e0f2fe" stroke="#bae6fd"/><text x="600" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#075985">Active</text>
+  <rect x="658" y="112" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="700" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Active</text>
+  <rect x="758" y="112" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="800" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Active</text>
+
+  <!-- Grid cells: Tilt -->
+  <rect x="158" y="152" width="484" height="28" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="3,2"/>
+  <text x="400" y="170" text-anchor="middle" font-size="10.5" fill="#94a3b8">Omitted in pre-bore phases (axial twist always omitted for circular peg)</text>
+  <rect x="658" y="152" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="700" y="170" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Active</text>
+  <rect x="758" y="152" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="800" y="170" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Active</text>
+
+  <text x="24" y="206" font-size="10.5" fill="#64748b">Rigid-grasp slip guard runs during lift and transfer, then relaxes at align and insert so rim contact can trigger realign backtracks.</text>
+</svg>

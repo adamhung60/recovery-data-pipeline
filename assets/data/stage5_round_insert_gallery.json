@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "status": "accepted",
+      "badge": "Accepted \u00b7 Brief Contact",
+      "title": "Recoverable Rim Contact",
+      "src": "assets/videos/round_insert_s5_accepted_spike.mp4",
+      "description": "Peak load reached 27.8 N briefly without sustained jamming. The reactive expert cleared the rim and completed insertion cleanly."
+    },
+    {
+      "status": "rejected",
+      "badge": "Rejected \u00b7 Physical Audit",
+      "title": "Excessive Contact / Penetration",
+      "src": "assets/videos/round_insert_s5_rejected_contact.mp4",
+      "description": "Filtered out by the full-rollout physical audit (unintentional collision:left lf down|receiver, peak 16.9 N). Excluded from both imitation and world-model data."
+    }
+  ]
+}

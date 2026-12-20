@@ -28,9 +28,9 @@
           "slug": "stages/02-cap-validation",
           "source": "content/stages/02-cap-validation.md",
           "output": "stages/02-cap-validation.html",
-          "nav_title": "2. Cap Validation & Joint Stress",
+          "nav_title": "2. Cap Validation & Combined Stress",
           "badge": "Stage 2",
-          "card_summary": "Matched single-group ladder probes and multi-group joint stress checks verify physical disturbance ceilings before data collection."
+          "card_summary": "Matched single-group ladder probes and combined-group stress checks verify physical disturbance ceilings before data collection."
         },
         {
           "slug": "stages/03-sensitivity-calibration",
@@ -38,7 +38,7 @@
           "output": "stages/03-sensitivity-calibration.html",
           "nav_title": "3. Sensitivity Calibration",
           "badge": "Stage 3",
-          "card_summary": "Phase-exit-hold open-loop nudges locate failure-critical bottlenecks and build an 80/20 hybrid sampling distribution across progress slices."
+          "card_summary": "Phase-exit-hold open-loop probes locate failure-critical bottlenecks and build an 80/20 sensitivity-blend distribution across progress slices."
         },
         {
           "slug": "stages/04-disturbance-injection",
@@ -108,8 +108,8 @@
           "output": "tasks/leap-peg-in-hole.html",
           "nav_title": "LEAP Dexterous Peg-in-Hole",
           "task_id": "leap_peg_in_hole",
-          "robot": "xArm7 + 23-DoF LEAP Hand",
-          "card_summary": "Separating whole-hand palm transport from coupled tripod fingertip aperture and in-hand rim clearing."
+          "robot": "xArm7 + 16-DoF LEAP Hand (23 DoF)",
+          "card_summary": "Separating world-frame palm transport from palm-frame coupled tripod aperture and rim clearing."
         }
       ]
     },

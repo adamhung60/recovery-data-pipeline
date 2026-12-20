@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="#ffffff" rx="8"/>
+
+  <!-- Left Panel: Single-Group Ladder -->
+  <rect x="20" y="18" width="420" height="262" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="38" y="42" font-size="11" font-weight="700" fill="#4338ca" letter-spacing="0.6">SINGLE-GROUP MATCHED LADDER</text>
+  <text x="38" y="60" font-size="11.5" fill="#475569">Hold scene, onset, direction &amp; horizon fixed across 4 levels</text>
+
+  <!-- 4 Ladder Steps -->
+  <rect x="38" y="80" width="84" height="72" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="80" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">25%</text>
+  <text x="80" y="120" text-anchor="middle" font-size="10.5" fill="#059669">0 / 8 viol.</text>
+  <text x="80" y="138" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">Pass</text>
+
+  <rect x="136" y="80" width="84" height="72" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="178" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">50%</text>
+  <text x="178" y="120" text-anchor="middle" font-size="10.5" fill="#059669">1 / 8 viol.</text>
+  <text x="178" y="138" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">Pass</text>
+
+  <rect x="234" y="80" width="84" height="72" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="276" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">75%</text>
+  <text x="276" y="120" text-anchor="middle" font-size="10.5" fill="#059669">1 / 8 viol.</text>
+  <text x="276" y="138" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Cap = 0.75</text>
+
+  <rect x="332" y="80" width="90" height="72" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="377" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="#9f1239">100%</text>
+  <text x="377" y="120" text-anchor="middle" font-size="10.5" fill="#e11d48">3 / 8 viol.</text>
+  <text x="377" y="138" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9f1239">Fails rule</text>
+
+  <!-- Rule Callout -->
+  <rect x="38" y="172" width="384" height="90" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
+  <text x="52" y="194" font-size="11.5" font-weight="700" fill="#0f172a">Shrink rule (injection-window violations only):</text>
+  <text x="52" y="214" font-size="11" fill="#475569">• If violations ≥ 2 and ≥ 1/3 of applied trials → cap at previous level</text>
+  <text x="52" y="232" font-size="11" fill="#475569">• Violation at 25% disables the (phase, group) pair</text>
+  <text x="52" y="250" font-size="11" fill="#059669" font-weight="600">• Valid task failures after handoff never shrink the cap</text>
+
+  <!-- Connecting arrow -->
+  <line x1="440" y1="148" x2="462" y2="148" stroke="#64748b" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Right Panel: Simultaneous Joint Stress -->
+  <rect x="464" y="18" width="416" height="262" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.3"/>
+  <text x="482" y="42" font-size="11" font-weight="700" fill="#059669" letter-spacing="0.6">COMBINED-GROUP STRESS TEST</text>
+  <text x="482" y="60" font-size="11.5" fill="#475569">Test all enabled groups together at 100% of validated caps</text>
+
+  <!-- Flow inside Right Panel -->
+  <rect x="482" y="80" width="380" height="46" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.4"/>
+  <text x="672" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#312e81">Run combined multi-group probes per phase</text>
+  <text x="672" y="116" text-anchor="middle" font-size="10.5" fill="#4338ca">Audit injection violations (I) and clean recoveries (C)</text>
+
+  <line x1="672" y1="126" x2="672" y2="148" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Branch -->
+  <rect x="482" y="150" width="178" height="58" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
+  <text x="571" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Passes Stress Check</text>
+  <text x="571" y="191" text-anchor="middle" font-size="10.5" fill="#059669">Retain validated fractions</text>
+
+  <rect x="684" y="150" width="178" height="58" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="773" y="172" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Flagged for Review</text>
+  <text x="773" y="191" text-anchor="middle" font-size="10.5" fill="#b45309">n=0, repeated I, or (n≥4, C=0)</text>
+
+  <line x1="773" y1="208" x2="773" y2="226" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="482" y="228" width="380" height="36" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.4"/>
+  <text x="672" y="250" text-anchor="middle" font-size="11.5" font-weight="600" fill="#9f1239">Step-down: λ ← round(max(0.25, 0.75·λ), 3) · up to 3 rounds</text>
+</svg>

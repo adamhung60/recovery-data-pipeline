@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect width="900" height="300" fill="#ffffff" rx="8"/>
+  <text x="24" y="28" font-size="11" font-weight="700" fill="#4338ca" letter-spacing="0.6">LEAP DEXTEROUS PEG-IN-HOLE · PALM TRANSPORT VS. COUPLED TRIPOD FINGERS</text>
+
+  <!-- Row 1 -->
+  <rect x="24" y="48" width="122" height="46" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="85" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">reach</text>
+  <text x="85" y="83" text-anchor="middle" font-size="10" fill="#4338ca">Palm XY, Z</text>
+
+  <rect x="168" y="48" width="154" height="46" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.6"/>
+  <text x="245" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">approach</text>
+  <text x="245" y="83" text-anchor="middle" font-size="10" fill="#4338ca">Palm + Tripod Aperture</text>
+
+  <rect x="344" y="48" width="154" height="46" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.6"/>
+  <text x="421" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">close</text>
+  <text x="421" y="83" text-anchor="middle" font-size="10" fill="#e11d48">Palm + Tripod Aperture</text>
+
+  <rect x="520" y="48" width="158" height="46" rx="8" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.5"/>
+  <text x="599" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#075985">lift → transfer</text>
+  <text x="599" y="83" text-anchor="middle" font-size="10" fill="#0284c7">Palm XY, Z (aperture off)</text>
+
+  <rect x="700" y="48" width="176" height="46" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.6"/>
+  <text x="788" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">align → refine</text>
+  <text x="788" y="83" text-anchor="middle" font-size="10" fill="#059669">Palm XY, Z, Tilt</text>
+
+  <line x1="146" y1="71" x2="166" y2="71" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="322" y1="71" x2="342" y2="71" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="498" y1="71" x2="518" y2="71" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="678" y1="71" x2="698" y2="71" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <path d="M 788 94 L 788 122 L 136 122 L 136 146" fill="none" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- Row 2 -->
+  <rect x="24" y="148" width="224" height="46" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
+  <text x="136" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#065f46">seat</text>
+  <text x="136" y="183" text-anchor="middle" font-size="10" fill="#059669">Palm XY, Z, Tilt (contact-rich seating)</text>
+
+  <rect x="276" y="148" width="356" height="46" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="454" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">unload → release → withdraw → observe</text>
+  <text x="454" y="183" text-anchor="middle" font-size="10" fill="#64748b">Terminal phases — cleanly bound active recovery</text>
+
+  <line x1="248" y1="171" x2="274" y2="171" stroke="#64748b" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- Backtracks -->
+  <rect x="24" y="226" width="388" height="52" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <text x="42" y="248" font-size="11.5" font-weight="700" fill="#92400e">Backtracks (budget = 1): clear_rim · reopen</text>
+  <text x="42" y="266" font-size="10.5" fill="#b45309">Lifts off receiver rim or reopens tripod hand after grasp slip.</text>
+
+  <rect x="436" y="226" width="440" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="454" y="248" font-size="11" font-weight="600" fill="#334155">Coordinate frames &amp; gentler contact limits</text>
+  <text x="454" y="266" font-size="10.5" fill="#64748b">Palm offsets in world frame; tripod aperture in palm frame · 20 N / 40 N limits.</text>
+</svg>

@@ -418,8 +418,10 @@ def render_markdown(
             out.append("<ul>" + "".join(items) + "</ul>")
             continue
 
-        # Ordered list
-        if re.match(r"^\d+\.\s+", stripped):
+        # Ordered list (preserve starting number when split across equation/diagram blocks)
+        m_ol = re.match(r"^(\d+)\.\s+", stripped)
+        if m_ol:
+            start_num = int(m_ol.group(1))
             items = []
             while i < n and re.match(r"^\d+\.\s+", lines[i].strip()):
                 item_text = re.sub(r"^\d+\.\s+", "", lines[i].strip())
@@ -429,7 +431,8 @@ def render_markdown(
                     i += 1
                 items.append(f"<li>{inline.render(item_text)}</li>")
                 plain_parts.append(item_text)
-            out.append("<ol>" + "".join(items) + "</ol>")
+            start_attr = f' start="{start_num}"' if start_num != 1 else ""
+            out.append(f"<ol{start_attr}>" + "".join(items) + "</ol>")
             continue
 
         # Blockquote

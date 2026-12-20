@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 280" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <rect width="900" height="280" fill="#ffffff" rx="8"/>
+  <text x="24" y="28" font-size="11" font-weight="700" fill="#4338ca" letter-spacing="0.6">CONTACT-LOAD ADMISSION RULES (PER BODY-PAIR MEAN FORCE AT 16 HZ)</text>
+
+  <!-- Axes & Zones -->
+  <rect x="64" y="48" width="800" height="44" fill="#fff1f2"/>
+  <rect x="64" y="92" width="800" height="66" fill="#fffbeb"/>
+  <rect x="64" y="158" width="800" height="72" fill="#f8fafc"/>
+
+  <!-- Threshold lines -->
+  <line x1="64" y1="92" x2="864" y2="92" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="858" y="84" text-anchor="end" font-size="11" font-weight="700" fill="#be123c">Hard single-step ceiling (70 N YAM · 40 N LEAP) → Immediate reject</text>
+
+  <line x1="64" y1="158" x2="864" y2="158" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <text x="858" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">Warning threshold (35 N YAM · 20 N LEAP) → Reject if ≥ 4 consecutive steps (0.25 s)</text>
+
+  <line x1="64" y1="184" x2="864" y2="184" stroke="#4338ca" stroke-width="1.2" stroke-dasharray="3,3"/>
+  <text x="858" y="177" text-anchor="end" font-size="10.5" font-weight="600" fill="#4338ca">25 N online injection guard → Early handoff only (episode stays eligible)</text>
+
+  <!-- Axes -->
+  <line x1="64" y1="48" x2="64" y2="230" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="64" y1="230" x2="864" y2="230" stroke="#94a3b8" stroke-width="1.4"/>
+  <text x="20" y="145" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90 20 145)" text-anchor="middle">Mean Load (N)</text>
+  <text x="464" y="262" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Control Steps (16 Hz)</text>
+
+  <!-- Case 1: Brief Admissible Spike (Accepted) -->
+  <path d="M 88 220 L 140 218 L 166 122 L 194 140 L 222 214 L 274 220" fill="none" stroke="#059669" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="166" cy="122" r="4.5" fill="#059669"/>
+  <circle cx="194" cy="140" r="4.5" fill="#059669"/>
+  <rect x="92" y="190" width="178" height="32" rx="6" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.2"/>
+  <text x="181" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">1. Brief spike (2 steps) · ACCEPTED</text>
+
+  <!-- Case 2: Sustained Warning Run (Rejected) -->
+  <path d="M 332 220 L 368 214 L 396 130 L 424 124 L 452 128 L 480 120 L 508 134 L 538 216 L 570 220" fill="none" stroke="#d97706" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="396" cy="130" r="4" fill="#d97706"/>
+  <circle cx="424" cy="124" r="4" fill="#d97706"/>
+  <circle cx="452" cy="128" r="4" fill="#d97706"/>
+  <circle cx="480" cy="120" r="4" fill="#d97706"/>
+  <circle cx="508" cy="134" r="4" fill="#d97706"/>
+  <rect x="350" y="190" width="212" height="32" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="456" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">2. Sustained jam (5 steps) · REJECTED</text>
+
+  <!-- Case 3: Single-Action Hard Ceiling (Rejected) -->
+  <path d="M 628 220 L 680 218 L 716 64 L 752 214 L 820 220" fill="none" stroke="#e11d48" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="716" cy="64" r="5" fill="#e11d48"/>
+  <rect x="636" y="190" width="194" height="32" rx="6" fill="#fff1f2" stroke="#fda4af" stroke-width="1.2"/>
+  <text x="733" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#9f1239">3. Extreme peak (1 step) · REJECTED</text>
+</svg>
