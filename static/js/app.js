@@ -148,97 +148,64 @@
   }
 
   function mountVideoSync(el, spec, rootPrefix) {
+    // 5B Minimalist Video Strip + Slim Click-to-Scrub Phase Progress Bar
     const fps = spec.fps || 16;
-    const nSteps = spec.steps || 1;
+    const nSteps = Math.max(1, spec.steps || 1);
     const panes = (spec.videos || [])
       .map(
         (v) =>
-          `<div class="vs-pane"><video muted playsinline loop preload="metadata" src="${joinPath(rootPrefix, v.src)}"></video>` +
+          `<div class="vs-pane"><video muted playsinline loop autoplay preload="metadata" src="${joinPath(rootPrefix, v.src)}"></video>` +
           `<span class="vs-pane-label">${v.label}</span></div>`
       )
       .join("");
+    const bands = spec.bands || [];
+    const segsHtml = bands
+      .map((b) => {
+        const left = (b.start / Math.max(1, nSteps - 1)) * 100;
+        const width = Math.max(1, ((b.end - b.start) / Math.max(1, nSteps - 1)) * 100);
+        return `<span class="vs-phase-seg" style="left:${left}%;width:${width}%;background:${b.solidColor || b.color || '#94a3b8'};"></span>`;
+      })
+      .join("");
+    const legendHtml = bands
+      .filter((b) => b.label)
+      .map(
+        (b) =>
+          `<span class="vs-legend-item"><span class="vs-legend-dot" style="background:${b.solidColor || b.color || '#94a3b8'};"></span>${b.label}</span>`
+      )
+      .join("");
+
     el.innerHTML =
       `<div class="vs-shell">` +
       `<div class="vs-video-row">${panes}</div>` +
+      `<div class="vs-strip-footer">` +
+      `<div class="vs-phase-bar" title="Click or drag to scrub">${segsHtml}<span class="vs-phase-head" style="left:0%;"></span></div>` +
       `<div class="vs-controls">` +
-      `<button class="vs-btn" data-act="toggle">Play</button>` +
-      `<input class="vs-scrubber" type="range" min="0" max="${nSteps - 1}" value="0" step="1" />` +
+      `<div class="vs-controls-left"><button class="vs-btn" data-act="toggle">Pause</button><div class="vs-legend">${legendHtml}</div></div>` +
       `<span class="vs-readout">step 0 / ${nSteps - 1}</span>` +
       `</div>` +
-      `<div class="vs-canvas-wrap"><canvas class="vs-canvas"></canvas></div>` +
+      `</div>` +
       `</div>`;
 
     const videos = Array.from(el.querySelectorAll("video"));
     const btn = el.querySelector('[data-act="toggle"]');
-    const scrub = el.querySelector(".vs-scrubber");
+    const bar = el.querySelector(".vs-phase-bar");
+    const head = el.querySelector(".vs-phase-head");
     const readout = el.querySelector(".vs-readout");
-    const canvas = el.querySelector(".vs-canvas");
-    const ctx = canvas.getContext("2d");
 
-    function drawTimeline(curStep) {
-      const dpr = window.devicePixelRatio || 1;
-      const w = canvas.clientWidth || 680;
-      const h = canvas.clientHeight || 150;
-      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
-        canvas.width = w * dpr;
-        canvas.height = h * dpr;
-      }
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
-
-      const pad = { l: 38, r: 12, t: 18, b: 24 };
-      const pw = w - pad.l - pad.r;
-      const ph = h - pad.t - pad.b;
-      const xOf = (s) => pad.l + (s / Math.max(1, nSteps - 1)) * pw;
-
-      // Shaded intervals (disturbance window, kept clip, etc.)
-      for (const band of spec.bands || []) {
-        ctx.fillStyle = band.color || "rgba(239,68,68,0.14)";
-        const x0 = xOf(band.start);
-        const x1 = xOf(band.end);
-        ctx.fillRect(x0, pad.t, Math.max(2, x1 - x0), ph);
-        if (band.label) {
-          ctx.fillStyle = band.textColor || "#64748b";
-          ctx.font = "600 10.5px Inter, sans-serif";
-          ctx.fillText(band.label, x0 + 4, pad.t + 12);
-        }
-      }
-
-      // Telemetry series
-      for (const s of spec.series || []) {
-        const vals = s.values || [];
-        const vmax = s.max || Math.max(1e-6, ...vals);
-        ctx.strokeStyle = s.color || "#1d5fd6";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        vals.forEach((v, idx) => {
-          const x = xOf(idx);
-          const y = pad.t + ph - (Math.min(v, vmax) / vmax) * ph;
-          if (idx === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        });
-        ctx.stroke();
-      }
-
-      // Playhead cursor
-      const cx = xOf(curStep);
-      ctx.strokeStyle = "#1d5fd6";
-      ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(cx, pad.t - 4);
-      ctx.lineTo(cx, pad.t + ph + 2);
-      ctx.stroke();
+    function setHead(step) {
+      const pct = (step / Math.max(1, nSteps - 1)) * 100;
+      head.style.left = `${pct}%`;
+      const ph = spec.phases && spec.phases[step] ? ` · ${spec.phases[step]}` : "";
+      readout.textContent = `step ${step} / ${nSteps - 1}${ph}`;
     }
 
-    function syncToStep(step) {
-      const t = step / fps;
+    function seekStep(step) {
+      const clamped = Math.max(0, Math.min(nSteps - 1, step));
+      const t = clamped / fps;
       videos.forEach((v) => {
         if (Math.abs(v.currentTime - t) > 0.04) v.currentTime = t;
       });
-      const ph = (spec.phases && spec.phases[step]) ? ` · ${spec.phases[step]}` : "";
-      readout.textContent = `step ${step} / ${nSteps - 1}${ph}`;
-      scrub.value = String(step);
-      drawTimeline(step);
+      setHead(clamped);
     }
 
     btn.addEventListener("click", () => {
@@ -253,24 +220,19 @@
       }
     });
 
-    scrub.addEventListener("input", () => syncToStep(Number(scrub.value)));
-    canvas.addEventListener("click", (e) => {
-      const rect = canvas.getBoundingClientRect();
-      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left - 38) / Math.max(1, rect.width - 50)));
-      syncToStep(Math.round(frac * (nSteps - 1)));
+    bar.addEventListener("click", (e) => {
+      const rect = bar.getBoundingClientRect();
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+      seekStep(Math.round(frac * (nSteps - 1)));
     });
 
     if (videos[0]) {
       videos[0].addEventListener("timeupdate", () => {
         const step = Math.min(nSteps - 1, Math.round(videos[0].currentTime * fps));
-        scrub.value = String(step);
-        const ph = (spec.phases && spec.phases[step]) ? ` · ${spec.phases[step]}` : "";
-        readout.textContent = `step ${step} / ${nSteps - 1}${ph}`;
-        drawTimeline(step);
+        setHead(step);
       });
     }
-    drawTimeline(0);
-    window.addEventListener("resize", () => drawTimeline(Number(scrub.value)));
+    setHead(0);
   }
 
   function mountVideoTriptych(el, spec, rootPrefix) {

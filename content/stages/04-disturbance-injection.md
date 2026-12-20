@@ -36,9 +36,13 @@ Adding noise directly to freshly computed reactive actions fails because the exp
 
 For each active step $k \in \{1, \dots, H\}$ with normalized progress $u = k / H$, each eligible control group adds a zero-velocity-endpoint smoothstep displacement to its frozen clean setpoint:
 
-$$
-\Delta_g(k) = \big(3u^2 - 2u^3\big)\, \Delta_{g,\max}, \qquad u = \frac{k}{H}
-$$
+:::equation Smoothstep Displacement Profile
+\Delta_g(k) = \big(3u^2 - 2u^3\big)\, \Delta_{g,\max}
+chips:
+$u = k / H$ | normalized step progress ($k = 1 \dots H$)
+$\Delta_{g,\max}$ | sampled peak offset for group $g$
+zero-velocity ends | no ramp-back at handoff
+:::
 
 - Placeholder outline: world-frame rotation composition, palm-frame fingertip offsets, per-step phase-boundary clamping to the strictest cap across retained steps, and why there is **no ramp back** at handoff.
 

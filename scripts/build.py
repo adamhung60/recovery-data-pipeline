@@ -184,6 +184,48 @@ def render_markdown(
         if kind == "task-cards":
             return render_task_cards()
 
+        if kind == "equation":
+            # Supports display math followed by optional `chips:` lines (`symbol | meaning`)
+            tex_lines: list[str] = []
+            chips: list[tuple[str, str]] = []
+            in_chips = False
+            for ln in inner_lines:
+                s = ln.strip()
+                if s.lower() == "chips:":
+                    in_chips = True
+                    continue
+                if in_chips:
+                    if not s:
+                        continue
+                    if "|" in s:
+                        sym, desc = s.split("|", 1)
+                        chips.append((sym.strip(), desc.strip()))
+                    else:
+                        chips.append((s, ""))
+                else:
+                    tex_lines.append(ln)
+            tex = "\n".join(tex_lines).strip()
+            chip_html = ""
+            if chips:
+                items = []
+                for sym, desc in chips:
+                    if desc:
+                        items.append(
+                            f'<span class="var-chip"><span class="var-sym">{inline.render(sym)}</span>'
+                            f'<span class="var-sep">·</span><span class="var-desc">{inline.render(desc)}</span></span>'
+                        )
+                    else:
+                        items.append(f'<span class="var-chip">{inline.render(sym)}</span>')
+                chip_html = '<div class="var-chips">' + "".join(items) + "</div>"
+            label_html = f'<div class="equation-label">{html.escape((arg1 + (" " + arg2 if arg2 else "")).strip())}</div>' if arg1 else ""
+            return (
+                f'<div class="equation-card">'
+                f'{label_html}'
+                f'<div class="equation-math">\\[\n{html.escape(tex)}\n\\]</div>'
+                f'{chip_html}'
+                f'</div>'
+            )
+
         if kind == "callout":
             variant = arg1 if arg1 in {"note", "insight", "invariant", "caution", "status"} else "note"
             title = arg2 or variant.capitalize()
@@ -244,15 +286,15 @@ def render_markdown(
                 )
             else:
                 labels = {
-                    "video-sync": "Interactive Synchronized Video + Telemetry Timeline",
-                    "video-triptych": "Synchronized 3-View Video Triptych (Clean · Disturbed · Trimmed)",
+                    "video-sync": "Minimalist Video Strip + Slim Phase Bar",
+                    "video-triptych": "3-View Video Strip (Clean · Disturbed · Trimmed)",
                     "video-gallery": "Annotated Video Comparison Gallery",
                 }
                 widget = (
                     f'<div class="media-placeholder media-placeholder-video">'
                     f'<div class="placeholder-tag">{labels[kind]}</div>'
                     f'<div class="placeholder-title">{html.escape(caption or spec_path)}</div>'
-                    f'<div class="placeholder-sub">High-resolution MuJoCo media &amp; telemetry will populate here after pipeline sync.</div>'
+                    f'<div class="placeholder-sub">High-resolution MuJoCo clips will populate here after pipeline sync.</div>'
                     f'</div>'
                 )
             cap_html = f'<figcaption>{inline.render(caption)}</figcaption>' if caption else ""
@@ -499,7 +541,7 @@ def render_page_html(
   <meta name="description" content="{html.escape(subtitle or site['tagline'])}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
   <link rel="stylesheet" href="{css_href}" />
   <script>
