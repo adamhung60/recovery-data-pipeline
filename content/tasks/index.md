@@ -1,21 +1,26 @@
 ---
 title: Four Benchmark Tasks
 eyebrow: Tasks Reference
-subtitle: How the six-stage recovery methodology adapts across four manipulation regimes, two robot morphologies, and distinct contact geometries.
+subtitle: Four manipulation tasks show how one recovery pipeline adapts across different robots, object shapes, and contact regimes.
 ---
 
-## One Pipeline Across Four Manipulation Regimes
+## One Pipeline, Four Tasks
 
-A recovery data pipeline is only useful if it does not depend on task-specific hacks. These four benchmark tasks span four very different physical regimes while sharing the same calibration, injection, auditing, trimming, and packing machinery:
+Each task provides its own reactive expert, task phases, and mistake directions (Stage 1). Stages 2–6 run the same procedures across every task, using per-task safety thresholds such as contact limits, slip guards, and rotation bounds.
 
-| Task | Robot | Contact Regime | Geometric Scale $S_g(\mathcal{Q})$ | Distinctive Methodological Feature |
-| --- | --- | --- | --- | --- |
-| **Round Peg-in-Hole** | YAM 6-DoF + Parallel Jaw | Rigid grasp + tight bore clearance | Peg diameter $D$ | Slip guard disabled at bore alignment and insertion so rim contact proceeds without prematurely ending injection |
-| **Planar Push-to-Zone** | YAM 6-DoF + Parallel Jaw | Non-prehensile sliding contact | $D = 2 R_{\text{footprint}}$ | Tool and object diverge under sliding; heading yaw errors; no rigid-grasp slip guard |
-| **Hex Nut Threading** | YAM 6-DoF + Parallel Jaw | Tight thread engagement + cyclic regrip | Outer nut diameter $D$ ($60^\circ$ symmetry) | Disturbances span every active phase including cyclic wrist resets and torque strokes |
-| **LEAP Peg-in-Hole** | xArm7 + 16-DoF LEAP Hand (23 DoF total) | Dexterous tripod grasp + bore insertion | Peg diameter $D$ | Separates world-frame palm transport from palm-frame coupled tripod aperture; gentler contact limits |
+| Task | Robot | Geometric scale $D$ | Key adaptation |
+| --- | --- | --- | --- |
+| **Round Peg-in-Hole** | YAM (6-DoF + jaws) | Peg diameter | Slip guard turned off at the bore so rim contact can develop |
+| **Planar Push-to-Zone** | YAM (6-DoF + jaws) | Footprint circumdiameter | Tool heading perturbed; no rigid-grasp slip guard |
+| **Hex Nut Threading** | YAM (6-DoF + jaws) | Outer nut diameter | Yaw kept well below the $30^\circ$ hex half-period; wider rotation limit for torque strokes |
+| **LEAP Dexterous Peg-in-Hole** | xArm7 + LEAP (23 DoF) | Peg diameter | World-frame palm and palm-frame tripod aperture perturbed separately; gentler force limits |
 
-Each task page's visual walkthrough uses a single fixed geometry and visual scene for side-by-side comparison, while documenting where geometric variation enters through $S_g(\mathcal{Q})$ (up to robot physical ceilings).
+## Rules Shared Across Every Task
+
+- **Geometry scaling:** Length caps scale with per-episode dimension $D$ up to a fixed ceiling, then Stage 2 validates them.
+- **Phase boundaries:** When a disturbance enters a phase where one of its groups is disallowed, that group's disturbance component clamps to zero while remaining groups continue (ending if none remain).
+- **Re-convergence:** Stage 6 runs both *robot-and-object* (end-effector pose + object position) and *object-focused* (object position + tilt, ignoring axial spin) checks in parallel, ending recovery on whichever triggers first.
+- **Walkthroughs:** Every side-by-side video compares a disturbed rollout against its clean twin on the identical scene and geometry.
 
 ## Explore Individual Tasks
 

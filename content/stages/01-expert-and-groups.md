@@ -1,90 +1,72 @@
 ---
 title: 1. Reactive Expert & Control Groups
 eyebrow: Stage 1 · Task Design
-subtitle: Structuring a single phase-driven expert that handles both nominal execution and recovery, and defining geometry-relative control groups for physically meaningful mistakes.
+subtitle: One state-aware expert handles both normal execution and recovery, while control groups define realistic mistakes scaled to the object.
 ---
 
-## One Reactive Expert for Nominal and Recovery Behavior
+## One Reactive Expert
 
-Many recovery pipelines pair a nominal scripted policy with separate hand-crafted recovery routines. That split creates an artificial boundary between nominal and recovery behavior and breaks whenever a disturbance spans a phase transition.
+Instead of writing separate scripts for normal execution and recovery, the robot uses one set of rules that constantly checks how the task is going. If the object shifts or catches, the robot immediately adjusts its next move.
 
-Here, every task uses **one state-reactive scripted expert** running at 16 Hz in MuJoCo. At each step, the expert observes live physical state (end-effector pose, object pose, grasp geometry, contact progress) and outputs a pre-inverse-kinematics (pre-IK) Cartesian or hand command tagged with its active phase $\phi$. Although individual tasks combine reactive state sensing with short timed motion-interpolation segments, phase selection and correction respond to live physical state—so the same expert adapts whenever handed a disturbed state within the calibrated regime, either correcting smoothly forward or executing a structured backtrack maneuver.
+At each control step, this **reactive expert** observes the live physical state of the robot and object, selects the active task phase $\phi$, and outputs a motion command before inverse kinematics. Because decisions react to live state, the same expert naturally corrects forward or initiates a recovery whenever handed a disturbed state.
 
-### Phase Structure & Single-Backtrack Policy
+## Phases and Backtracking
 
-Each expert declares four phase-metadata sets used by the shared rollout engine:
+Sometimes a robot cannot fix a mistake by pushing forward—it has to pull back and try again. We call that a **backtrack**.
 
-- **Ordered forward phases:** the nominal progression from initial approach through contact execution to terminal withdrawal (including terminal phases at the end of the sequence).
-- **Explicit backtrack phases:** named recovery maneuvers such as lifting off a fixture rim to realign or reopening a missed grasp.
-- **Rigid-grasp phases:** phases during which the object should move rigidly with the gripper (used by Stage 4's grasp-slip guard).
-- **Descending phases:** vertical approach or insertion phases monitored for large upward reversals.
+Each task divides motion into ordered **forward phases** ending in **terminal phases** (post-task wrap-up that is never disturbed), plus labels for **rigid-grasp phases** (used by Stage 4's slip guard) and **descending phases**. A backtrack counts whenever the expert:
 
-Separately, shared calibration and trimming code maintains the **terminal phase set**—the union across all supported tasks of post-task phases (`release`, `withdraw`, `settle`, `observe`, `released_stability`, `open_release`, `unload`, `done`) that are never disturbed and mark the end of active manipulation.
+- Enters a named corrective phase.
+- Jumps backward to an earlier forward phase.
+- Rises sharply upward during a descending phase after handoff.
 
-Every rollout is allowed **at most one backtrack**. Nominal demonstrations must succeed with zero backtracks. The rollout engine counts a backtrack objectively whenever any of three triggers fires:
+One continuous corrective maneuver counts as a single backtrack. A second backtrack aborts the rollout so the dataset captures decisive recoveries rather than thrashing. Clean demonstrations must succeed with zero backtracks.
 
-1. The expert enters an **explicit backtrack phase** (entering a different explicit backtrack phase starts a new count).
-2. The active phase jumps **backward in forward phase rank** below the highest forward rank previously reached (or retreats further backward before regaining that rank).
-3. After handoff in a **declared descending phase**, the end-effector rises vertically by more than **32 mm** above its lowest tracked height since descending (descending more than 6 mm from the reversal peak resets that tracked minimum, while leaving the upward-reversal condition clears the active reversal flag).
+## Control Groups
 
-Continuous evidence belonging to one maneuver merges into a single backtrack event. If a second backtrack begins, the rollout aborts (appending up to eight stationary hold actions within the step budget) so training data captures decisive recoveries rather than repeated thrashing.
+Random noise on individual robot joints makes the robot twitch unnaturally. Instead, we group mistakes into meaningful motions—like drifting sideways, aiming too high, or tilting slightly off-angle.
 
-:::diagram assets/diagrams/stage1-phase-graph.svg Phase state machine for Round Peg-in-Hole showing forward progression, enabled control groups per phase, terminal phases, and the two single-backtrack paths.
-:::
+Each **control group** targets a specific command subspace (translation, rotation, or end-effector actuation) and specifies which phases allow it. Multiple groups can activate together as long as they move strictly separate command axes (such as translation and rotation); coupled end-effector motions stay inside one group.
 
-## Control Groups as Disjoint Error Subspaces
+Disturbances perturb commands **before inverse kinematics**, so the robot solves joint targets from its live posture at every step.
 
-Adding isotropic noise to raw joint angles creates unnatural twitching and unpredictable task-space motion. Instead, mistakes are defined through task-relevant **control groups**. Each control group specifies:
+## Scaling Errors to Object Size
 
-- **Physical target channels:** world-frame tool or palm translation (`XY`, `Z`), world-frame rotation (`tilt` or `yaw`), jaw opening, or palm-frame coupled fingertip displacements (such as radial tripod aperture on a dexterous hand).
-- **Phase eligibility:** which phases allow this group. Disallowing vertical `Z` during grasp closure, for example, prevents commanded vertical offsets from driving fingers into the tabletop while lateral misalignment can still occur.
-- **Disjoint composability:** multiple control groups can activate together on the same robot only when they share the same command family and target strictly disjoint physical axes. Coupled multi-finger motions live inside one group so finger coordination remains coherent.
-
-:::callout insight Pre-IK Setpoint Perturbations
-Control groups perturb **pre-IK setpoints**, not raw joint actuator targets. The robot adapter solves inverse kinematics from the live configuration at each step, targeting kinematic consistency while Stage 5 independently audits joint-step limits, accelerations, and contact physics afterward.
-:::
-
-## Geometry-Relative Scaling
-
-Hard-coding disturbance limits in millimeters breaks as soon as part geometry changes: during grasp descent, a 15 mm lateral error is mild for a 45 mm peg but causes a complete miss on a 13 mm nut.
-
-For **length- and aperture-based control groups**, each nominal upper bound is a per-phase multiple $\alpha_{g,\phi}$ of a live scene geometric reference $S_g(\mathcal{Q})$ (such as peg diameter, outer nut diameter, or object footprint diameter), capped by the group's configured ceiling $c_{g,\phi}$ (the per-phase cap falling back to the group maximum, itself bounded by shared physical ceilings of 60 mm for translation, $25^\circ$ for rotation, and 10 mm for fingertips or jaw). For **fixed rotational or jaw groups**, $\Delta_{\text{nom}}$ is directly the configured bound $c_{g,\phi}$:
+A sideways mistake that is tiny for a large part can cause a complete miss on a small one. Rather than hard-coding fixed millimeter limits, distance and aperture limits scale with the object's size at each reset, up to a configured ceiling. Fixed-scale groups (such as rotations or fixed-range actuator commands) use their configured ceiling directly.
 
 :::equation Geometry-Relative Nominal Cap
 \Delta_{\text{nom}}(g, \phi; \mathcal{Q}) =
 \begin{cases}
 \min\!\big(c_{g,\phi},\; \alpha_{g,\phi} \cdot S_g(\mathcal{Q})\big), & \text{geometry-scaled group} \\[4pt]
-c_{g,\phi}, & \text{fixed angular or jaw group}
+c_{g,\phi}, & \text{fixed-scale group}
 \end{cases}
 chips:
 $g$ | control group
 $\phi$ | task phase
-$\mathcal{Q}$ | live scene geometry
-$S_g(\mathcal{Q})$ | geometric reference scale from $\mathcal{Q}$
+$\mathcal{Q}$ | current scene geometry
+$S_g(\mathcal{Q})$ | object reference dimension from $\mathcal{Q}$
 $\alpha_{g,\phi}$ | group- and phase-specific multiplier
-$c_{g,\phi}$ | configured group/phase ceiling (within shared physical limits)
+$c_{g,\phi}$ | configured ceiling for that group and phase
 :::
 
-For multi-axis groups such as `XY` or `tilt`, the cap bounds the group's **vector norm**; because ceilings apply per group, combining `XY` and `Z` simultaneously can produce a larger 3D norm.
+For multi-axis groups, the cap bounds the length of the combined offset vector. Caps depend strictly on live geometry, independent of visual appearance.
 
-Because $S_g(\mathcal{Q})$ is evaluated from live scene geometry at each reset, length and aperture bounds scale proportionally with part size up to $c_{g,\phi}$ across geometric variation. Visual appearance (textures, colors, lighting) has no effect on control groups or scaling.
+## Example: Round Peg-in-Hole
 
-## Running Example: Round Peg-in-Hole
+The robot has more room for error while carrying the peg in open air than while fitting it into the hole. Here the peg's diameter $D$ sets the scale for sideways (`XY`) and vertical (`Z`) offsets. Among disturbance-eligible phases, `XY` is always allowed, `Z` pauses during grasp closure (`close_grasp`), and `tilt` turns on only near the bore. Axial twist is omitted because a round peg is symmetric.
 
-In **Round Peg-in-Hole**, the geometric reference is the peg diameter $D$. Three control groups capture plausible mistakes: planar `XY` across all seven active phases, vertical `Z` everywhere except `close_grasp`, and `tilt` exclusively near the bore (`align_above_bore` and `insert_into_bore`). Axial twist is omitted due to circular peg symmetry, and jaw opening is untouched. Free-space phases use larger multiples of $D$, while tight contact phases use smaller fractions of $D$.
+:::diagram assets/diagrams/stage1-phase-graph.svg Round Peg-in-Hole phase graph showing forward progression, eligible control groups, and the two single-backtrack paths.
+:::
 
-| Phase | Macro Regime | Eligible Groups | Role |
-| --- | --- | --- | --- |
-| `clear_start` | Grasp | None | Initial clearance lift |
-| `approach_above_part` | Grasp | `XY`, `Z` | Active (free space) |
-| `descend_to_grasp` | Grasp | `XY`, `Z` | Active (descending) |
-| `close_grasp` | Grasp | `XY` | Active (tight contact) |
-| `lift_part` | Transport | `XY`, `Z` | Active (rigid grasp) |
-| `transfer_above_bore` | Transport | `XY`, `Z` | Active (rigid grasp) |
-| `align_above_bore` | Align & Insert | `XY`, `Z`, `tilt` | Active (descending) |
-| `insert_into_bore` | Align & Insert | `XY`, `Z`, `tilt` | Active (descending) |
-| `release`, `withdraw`, `released_stability` | Release & Withdraw | None | Terminal phases |
-| `retract_for_regrasp`, `lift_for_realign` | Recovery | None | Explicit backtracks |
+| Phase | Eligible Groups | Role |
+| --- | --- | --- |
+| `clear_start` | — | Initial clearance |
+| `approach_above_part`, `descend_to_grasp` | `XY`, `Z` | Free space / descending |
+| `close_grasp` | `XY` | Tight contact |
+| `lift_part`, `transfer_above_bore` | `XY`, `Z` | Rigid grasp |
+| `align_above_bore`, `insert_into_bore` | `XY`, `Z`, `tilt` | Descending near bore |
+| `release`, `withdraw`, `released_stability` | — | Terminal |
+| `retract_for_regrasp`, `lift_for_realign` | — | Explicit backtracks |
 
-:::video-sync assets/data/stage1_round_insert_nominal.json Clean nominal Round Peg-in-Hole rollout showing the four macro regimes executed by the reactive expert with zero backtracks.
+:::video-sync assets/data/stage1_round_insert_nominal.json Clean nominal Round Peg-in-Hole rollout from approach through release with zero backtracks.
 :::

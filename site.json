@@ -1,6 +1,6 @@
 {
   "title": "Recovery Data Pipeline",
-  "tagline": "A conceptual and formal reference for generating simulation disturbance-recovery manipulation data",
+  "tagline": "A plain-English reference for generating disturbance-recovery manipulation data in simulation",
   "sections": [
     {
       "group": "Introduction",
@@ -22,7 +22,7 @@
           "output": "stages/01-expert-and-groups.html",
           "nav_title": "1. Reactive Expert & Control Groups",
           "badge": "Stage 1",
-          "card_summary": "One phase-structured expert handles both nominal execution and recovery; geometry-relative control groups define physically meaningful mistake subspaces."
+          "card_summary": "One state-aware expert handles both normal runs and recoveries, with mistakes sized to the object."
         },
         {
           "slug": "stages/02-cap-validation",
@@ -30,7 +30,7 @@
           "output": "stages/02-cap-validation.html",
           "nav_title": "2. Cap Validation & Combined Stress",
           "badge": "Stage 2",
-          "card_summary": "Matched single-group ladder probes and combined-group stress checks verify physical disturbance ceilings before data collection."
+          "card_summary": "Test mistake limits alone and together in simulation, shrinking any limit that breaks contact physics."
         },
         {
           "slug": "stages/03-sensitivity-calibration",
@@ -38,7 +38,7 @@
           "output": "stages/03-sensitivity-calibration.html",
           "nav_title": "3. Sensitivity Calibration",
           "badge": "Stage 3",
-          "card_summary": "Phase-exit-hold open-loop probes locate failure-critical bottlenecks and build an 80/20 sensitivity-blend distribution across progress slices."
+          "card_summary": "Find the fragile moments where small mistakes spoil the task, while keeping every phase in play."
         },
         {
           "slug": "stages/04-disturbance-injection",
@@ -46,7 +46,7 @@
           "output": "stages/04-disturbance-injection.html",
           "nav_title": "4. Sampling & Disturbance Injection",
           "badge": "Stage 4",
-          "card_summary": "Causally fork the simulator, freeze a clean open-loop reference, apply a smoothstep offset with online safety guards, and hand off immediately."
+          "card_summary": "Freeze a short clean plan, gently bend it off course under safety guards, then hand control right back."
         },
         {
           "slug": "stages/05-validation-and-filtering",
@@ -54,7 +54,7 @@
           "output": "stages/05-validation-and-filtering.html",
           "nav_title": "5. Validation & Quality Filtering",
           "badge": "Stage 5",
-          "card_summary": "Separate real-time injection guards from full-trajectory contact-load, kinematic, stall, and recovery-speed admission audits."
+          "card_summary": "Keep only physically believable recordings and recovery clips worth imitating."
         },
         {
           "slug": "stages/06-trimming-and-packing",
@@ -62,7 +62,7 @@
           "output": "stages/06-trimming-and-packing.html",
           "nav_title": "6. Trimming & Dataset Packing",
           "badge": "Stage 6",
-          "card_summary": "Trim nominal prefixes, disturbed actions, and post-reconvergence tails using the same-scene clean twin, then pack window-matched datasets."
+          "card_summary": "Cut each recovery down to the moments the robot fixes the mistake, then mix clips fairly by training windows."
         }
       ]
     },
@@ -82,7 +82,7 @@
           "nav_title": "Round Peg-in-Hole",
           "task_id": "round_insert",
           "robot": "YAM 6-DoF + Parallel Gripper",
-          "card_summary": "Circular clearance insertion; peg diameter scaling; rim-catch lift-and-realign recovery."
+          "card_summary": "Rigid-grasp peg insertion; errors scaled to peg width; rim-catch lift-and-realign recovery."
         },
         {
           "slug": "tasks/push-zone",
@@ -91,7 +91,7 @@
           "nav_title": "Planar Push-to-Zone",
           "task_id": "push_zone",
           "robot": "YAM 6-DoF + Parallel Gripper",
-          "card_summary": "Non-prehensile sliding contact; footprint diameter scaling; cross-track drift and heading correction."
+          "card_summary": "Non-prehensile tabletop pushing; heading and cross-track corrections with no slip guard."
         },
         {
           "slug": "tasks/nut-on-bolt",
@@ -100,7 +100,7 @@
           "nav_title": "Hex Nut Threading",
           "task_id": "nut_on_bolt",
           "robot": "YAM 6-DoF + Parallel Gripper",
-          "card_summary": "Cyclic multi-stroke threading with wrist resets; outer nut diameter and 60° hex symmetry."
+          "card_summary": "Two-stroke threading with wrist reset and regrip; yaw bounded within 60° hex symmetry."
         },
         {
           "slug": "tasks/leap-peg-in-hole",
@@ -109,7 +109,7 @@
           "nav_title": "LEAP Dexterous Peg-in-Hole",
           "task_id": "leap_peg_in_hole",
           "robot": "xArm7 + 16-DoF LEAP Hand (23 DoF)",
-          "card_summary": "Separating world-frame palm transport from palm-frame coupled tripod aperture and rim clearing."
+          "card_summary": "Three-finger tripod insertion separating world-frame palm motion from palm-frame grip width."
         }
       ]
     },

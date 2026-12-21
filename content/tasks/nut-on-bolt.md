@@ -1,34 +1,40 @@
 ---
 title: Hex Nut Threading
 eyebrow: Task Reference
-subtitle: Long-horizon manipulation with cyclic wrist resets, tight thread clearance, and disturbances covering every active phase.
+subtitle: A robot arm threads a hex nut onto a bolt in two torque strokes, releasing and unwinding its wrist between turns.
 ---
 
-## Task Card & Physical Regime
+## Task Card
 
-In **Hex Nut Threading**, the YAM arm picks up a hexagonal nut, transfers and seats it onto a threaded stud, executes a first torque stroke (`drive`), opens and unwinds its wrist (`open_reset`, `clear_reset`, `rotate_reset`), re-approaches and re-grips the hex flats (`approach_hex`, `regrip`), and completes the final threading stroke (`finish`).
+The arm picks up a six-sided nut, seats it on a threaded bolt, and turns it one stroke. It then opens, lifts clear, unwinds its wrist, regrips the hex flats, and turns the final stroke.
 
 | Property | Specification |
 | --- | --- |
-| **Robot** | YAM 6-DoF arm + parallel gripper (35 N warning / 70 N hard load ceiling; $155^\circ$ non-backtrack orientation excursion allowance) |
-| **Geometric scale** | Live outer nut diameter $D$ (length caps scale proportionally up to the 60 mm ceiling; yaw stays well below $30^\circ$ for $60^\circ$ hex symmetry) |
+| **Robot** | YAM 6-DoF arm with parallel-jaw gripper |
+| **Contact limits** | 35 N warning (sustained 0.25 s), 70 N single-step hard ceiling |
+| **Geometric scale** | Per-episode outer nut diameter $D$; length caps scale with $D$ up to 60 mm |
 | **Active phases (13)** | `approach`, `lower`, `close`, `lift`, `transfer`, `seat`, `drive`, `open_reset`, `clear_reset`, `rotate_reset`, `approach_hex`, `regrip`, `finish` |
-| **Control groups** | Planar `XY` (all 13 active phases), vertical `Z` (all except `close`, `regrip`), `tilt` (`transfer`, `seat`, `drive`, `approach_hex`, `finish`), `yaw` (all except `lift`, `transfer`, `seat`) |
+| **Control groups** | `XY`: all active · `Z`: all except `close`, `regrip` · `tilt`: `transfer`, `seat`, `drive`, `approach_hex`, `finish` · `yaw`: all except `lift`, `transfer`, `seat` |
 | **Backtrack phases** | `reopen` (missed pickup), `clear_thread` (misaligned seating), `reopen_hex` (misaligned regrip) |
 | **Terminal phases** | `release`, `withdraw`, `observe` |
+| **Success check** | `thread_progress` (verifies threading depth on the bolt) |
 
-:::diagram assets/diagrams/task-nut-on-bolt-phases.svg Multi-stroke phase state machine for Hex Nut Threading covering initial pickup, thread seating, cyclic wrist reset, hex regrip, and final torque stroke.
+:::diagram assets/diagrams/task-nut-on-bolt-phases.svg Multi-stroke phase graph covering pickup, seating, both torque strokes, and the intermediate wrist reset and regrip.
 :::
 
-## Methodological Highlights
+## Key Adaptations
 
-- **Coverage across cyclic phases:** disturbances span all 13 non-terminal active phases—including pickup, seating, both threading strokes (`drive`, `finish`), and the intermediate wrist-reset and hex-regrip phases—so Stage 2's pre-ladder coverage check reports zero uncovered active phases.
-- **Boundary clamping at closure and regrip:** vertical `Z` is disallowed during `close` and `regrip`, and `tilt` is disallowed during `regrip`. When a compound disturbance crosses from `lower` into `close` or from `approach_hex` into `regrip`, disallowed vertical or tilt components clamp to zero while any selected `XY` and `yaw` components continue across the boundary (an isolated `Z` or `tilt` disturbance ends at the boundary).
-- **Hex symmetry & torque-stroke excursion:** rotational yaw bounds stay well below $30^\circ$ so disturbances test genuine misalignment rather than snapping onto an adjacent pair of $60^\circ$ hex flats. Stage 5's non-backtrack end-effector orientation excursion allowance (relative to handoff) is raised from $105^\circ$ to **$155^\circ$** to accommodate planned $120^\circ$ torque strokes.
+Two physical features of threading—six-fold symmetry and large deliberate wrist turns—shape the task's limits.
+
+- **Full cyclic coverage:** Disturbances span all 13 active phases, including wrist resets and regrips, with `Z` pausing automatically whenever closing or regripping on the flats.
+- **Hex symmetry:** Equivalent grips repeat every $60^\circ$, so `yaw` bounds stay well below $30^\circ$ to test genuine misalignment instead of snapping onto adjacent flats.
+- **Torque-stroke rotation:** Because each planned torque stroke rotates the wrist $120^\circ$, Stage 5's non-backtrack rotation allowance from handoff is raised from the default $105^\circ$ to $155^\circ$.
 
 ## Visual Walkthrough
 
-The side-by-side rollout below injects a compound disturbance during `seat` ($k_{\text{start}} = 91$, $k_{\text{end}} = 99$, $L_{\text{inj}} = 8$ steps; 13.4 mm end-effector and 16.7 mm nut deviation at handoff). Immediately at handoff, the reactive expert re-centers the nut over the stud without needing a backtrack, achieves full-pose re-convergence at $t_{\text{reconv}} = 105$ ($t_{\text{trim}} = 113$, 14 kept actions, 6 valid windows), and completes both cyclic threading strokes.
+A compound disturbance during `seat` ($k_{\text{start}} = 91$, $k_{\text{end}} = 99$, combining `XY`, `Z`, and `tilt`) offsets the end effector by 13.4 mm and the nut by 16.7 mm at handoff. The expert re-centers the nut without backtracking and completes both strokes.
 
-:::video-sync assets/data/task_nut_on_bolt_walkthrough.json Clean nominal twin vs. disturbed recovery rollout on Hex Nut Threading, showing recovery from a seating misalignment through both cyclic threading strokes.
+Robot-and-object re-convergence triggers at $t_{\text{reconv}} = 105$. Trimming at $t_{\text{trim}} = 113$ keeps 14 actions and 6 valid training windows.
+
+:::video-sync assets/data/task_nut_on_bolt_walkthrough.json Clean twin beside the disturbed rollout from seating misalignment through both cyclic torque strokes.
 :::

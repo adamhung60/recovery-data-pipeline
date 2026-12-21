@@ -1,35 +1,40 @@
 ---
 title: Round Peg-in-Hole
 eyebrow: Task Reference
-subtitle: Rigid-grasp circular insertion on a 6-DoF parallel-jaw arm with peg-diameter-scaled disturbances and rim-catch lift-and-realign recovery.
+subtitle: A robot arm picks up a cylindrical peg and inserts it into a circular hole, with mistakes sized to the peg's diameter.
 ---
 
-## Task Card & Physical Regime
+## Task Card
 
-**Round Peg-in-Hole** is the running example traced throughout Stages 1–6. A 6-DoF YAM arm with a parallel jaw picks a cylindrical peg, transfers it above a circular receiver bore, aligns its axis, and inserts it to full depth.
+A 6-DoF arm grabs a round peg, carries it above a matching hole, lines it up, and slides it in. Every stage page uses this task as its running example.
 
 | Property | Specification |
 | --- | --- |
-| **Robot** | YAM 6-DoF arm + parallel gripper (35 N warning / 70 N hard load ceiling) |
-| **Geometric scale** | Live peg diameter $D$ (length caps scale proportionally with $D$ up to the 60 mm physical ceiling) |
+| **Robot** | YAM 6-DoF arm with parallel-jaw gripper |
+| **Contact limits** | 35 N warning (sustained 0.25 s), 70 N single-step hard ceiling |
+| **Geometric scale** | Per-episode peg diameter $D$; length caps scale with $D$ up to 60 mm |
 | **Active phases** | `approach_above_part`, `descend_to_grasp`, `close_grasp`, `lift_part`, `transfer_above_bore`, `align_above_bore`, `insert_into_bore` |
-| **Control groups** | Planar `XY` (all 7 active phases), vertical `Z` (all except `close_grasp`), bore `tilt` (`align_above_bore`, `insert_into_bore`) |
-| **Omitted controls** | Axial twist (circular symmetry) and jaw opening |
-| **Backtrack phases** | `retract_for_regrasp` (missed grasp) and `lift_for_realign` (bore rim catch) |
-| **Slip-guard scope** | Active on `lift_part` and `transfer_above_bore`; disabled on `align_above_bore` and `insert_into_bore` |
+| **Control groups** | `XY`: all active phases · `Z`: all except `close_grasp` · `tilt`: `align_above_bore`, `insert_into_bore` (`yaw` and jaw opening omitted) |
+| **Backtrack phases** | `retract_for_regrasp` (missed grasp), `lift_for_realign` (rim catch) |
+| **Terminal phases** | `release`, `withdraw`, `released_stability` |
+| **Slip guard** | 3.5 mm during `lift_part` and `transfer_above_bore`; off during `align_above_bore` and `insert_into_bore` |
 
-:::diagram assets/diagrams/task-round-insert-phases.svg Control group coverage across the seven active phases of Round Peg-in-Hole, illustrating per-group boundary clamping at grasp closure and bore-only tilt.
+:::diagram assets/diagrams/task-round-insert-phases.svg Control coverage across active phases: `Z` pauses only during grasp closure, and `tilt` turns on at bore alignment.
 :::
 
-## Methodological Highlights
+## Key Adaptations
 
-- **Per-group boundary clamping:** vertical `Z` is disallowed during `close_grasp`. When a compound disturbance containing `XY` and `Z` crosses from `descend_to_grasp` into `close_grasp`, vertical error clamps to zero while lateral misalignment continues across the boundary. An isolated `Z` disturbance stops at the boundary.
-- **Disabled slip guard at the bore rim:** keeping the 3.5 mm rigid-grasp slip guard active during carry (`lift_part`, `transfer_above_bore`) detects excessive carry slip after physics execution and limits further open-loop exposure, while disabling it during `align_above_bore` and `insert_into_bore` avoids prematurely ending injection before natural rim contact occurs.
-- **Two calibrated bottlenecks:** Stage 3 open-loop probing identifies grasp descent/closure and bore rim alignment as the primary failure bottlenecks while maintaining diversity-floor coverage across free-space phases.
+Each mistake direction turns on only where it makes physical sense, and the grip-slip guard turns off near the hole so rim contact is not cut short.
+
+- **Pause vertical nudges during grasping:** Excluding `Z` during `close_grasp` prevents driving fingers into the table; `Z` resumes in `lift_part`.
+- **Carry slip vs. rim contact:** Keeping the 3.5 mm slip guard active during transport hands control back early if the peg slips in the jaws, while turning it off at the bore lets realistic rim catches develop.
+- **Two calibrated bottlenecks:** Stage 3 focuses sampling on grasp descent/closure and bore-rim alignment, while the 20% uniform floor keeps open-air transit in play.
 
 ## Visual Walkthrough
 
-This is the same flagship `align_above_bore` episode examined in Stages 4 and 6 ($k_{\text{start}} = 75$, $k_{\text{end}} = 87$, $t_{\text{reconv}} = 97$, $t_{\text{trim}} = 105$). The smoothstep disturbance shifts the peg onto the bore rim; at handoff, the expert executes a single `lift_for_realign` backtrack, re-centers over the bore, and reaches post-handoff object-only re-convergence during bore realignment at step 97 before completing insertion.
+A disturbance during `align_above_bore` ($k_{\text{start}} = 75$, $k_{\text{end}} = 87$) shifts the peg onto the bore rim (11.5 mm end-effector and 9.5 mm peg offset at handoff). At handoff, the expert runs one `lift_for_realign` backtrack and re-centers over the hole.
 
-:::video-sync assets/data/task_round_insert_walkthrough.json Clean nominal twin vs. disturbed recovery rollout on Round Peg-in-Hole. Click the phase bar to inspect the rim catch and lift-and-realign recovery.
+Object-focused re-convergence triggers first at $t_{\text{reconv}} = 97$, after exiting the `lift_for_realign` handoff phase and re-centering in `align_above_bore`. Trimming at $t_{\text{trim}} = 105$ keeps 18 actions (19 frames) and yields 10 valid training windows.
+
+:::video-sync assets/data/task_round_insert_walkthrough.json Clean twin beside the disturbed rollout showing the rim catch, single `lift_for_realign` backtrack, and recovery.
 :::
