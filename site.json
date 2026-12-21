@@ -36,9 +36,9 @@
           "slug": "stages/03-sensitivity-calibration",
           "source": "content/stages/03-sensitivity-calibration.md",
           "output": "stages/03-sensitivity-calibration.html",
-          "nav_title": "3. Phase Weighting & Calibration",
+          "nav_title": "3. Agent Phase Weighting",
           "badge": "Stage 3",
-          "card_summary": "Weight enabled phases using an 80/20 blend from either closed-loop policy failures or multi-axis simulator probes."
+          "card_summary": "Combine phase duration and sensitivity to small errors to decide how often to disturb each phase."
         },
         {
           "slug": "stages/04-disturbance-injection",
