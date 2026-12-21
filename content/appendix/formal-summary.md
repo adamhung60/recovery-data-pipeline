@@ -1,48 +1,45 @@
 ---
 title: Notation & Formal Summary
 eyebrow: Appendix
-subtitle: A one-page cheat sheet gathering the pipeline's six stages, core symbols, and key equations.
+subtitle: A one-page cheat sheet gathering the v4 pipeline's six stages, core symbols, and key equations.
 ---
 
 ## The Pipeline at a Glance
 
-The pipeline teaches a robot to fix its own mistakes: it gently pushes a skilled expert off course, records how the expert gets back on track, and keeps only the moments worth learning from.
+The pipeline creates a controlled mistake right inside a chosen phase, lets the expert recover, and keeps only the useful correction balanced against normal demonstrations.
 
-:::pseudocode Six-Stage Recovery Data Pipeline
-1. Stage 1 — Build one reactive expert, task phases, control groups, and geometry-scaled caps.
-2. Stage 2 — Test mistake limits alone and together; shrink limits when repeated violations or combined stress tests warrant it.
-3. Stage 3 — Probe open-loop sensitivity to focus sampling on fragile bottlenecks.
-4. Stage 4 — Run a clean twin, inject one smooth guarded disturbance, and hand control back.
-5. Stage 5 — Audit physical validity and classify each rollout into one of four outcomes.
-6. Stage 6 — Trim to re-convergence plus one action chunk, run Stage 5's clip-quality checks, render accepted clips, and pack by training windows.
+:::pseudocode Six-Stage Recovery Data Pipeline (v4)
+1. Stage 1 — Build one reactive expert under six general recovery rules, task phases, and disjoint geometry-scaled control groups.
+2. Stage 2 — Validate mistake limits alone and together; shrink limits when repeated violations or combined stress tests warrant it.
+3. Stage 3 — Compute per-phase 80/20 weights using either closed-loop policy failures or multi-axis simulator sensitivity.
+4. Stage 4 — Record a clean twin once, pick t_handoff inside the target phase, count backward h steps, ramp smoothly to peak, and hand control back.
+5. Stage 5 — Audit physical validity and classify rollout outcomes; require a pilot batch to pass the pre-collection verification gate.
+6. Stage 6 — Trim via phase-bounded full-state re-convergence plus one chunk, apply Stage 5 clip checks (<=48 active steps), render, and pack 50/50 by training windows.
 :::
 
 ## Symbol Glossary
 
 | Symbol | Meaning |
 | --- | --- |
-| clean twin | Undisturbed rollout from the identical scene reset |
+| clean twin | Undisturbed rollout from the identical scene reset (with saved per-step snapshots) |
 | $\phi,\; \Phi_{\text{enabled}}$ | Task phase; set of phases with at least one enabled control group |
-| $g$ | Control group (disturbable motion subspace) |
-| $s,\; K_\phi$ | Progress slice within a phase; slice count in phase $\phi$ |
+| $g$ | Control group (disturbable command subspace) |
 | $\mathcal{Q},\; S_g(\mathcal{Q})$ | Current scene geometry; object reference scale for group $g$ |
 | $\alpha_{g,\phi},\; c_{g,\phi}$ | Geometry multiplier and configured ceiling |
-| $\Delta_{\text{nom}},\; \Delta_{\text{eff}}$ | Stage 1 nominal cap and Stage 2 validated effective cap |
-| $\lambda_{g,\phi}$ | Validated cap fraction in $[0, 1]$ (zero disables the pair) |
-| $\eta(\phi, s),\; P(\phi, s)$ | Open-loop sensitivity score and calibrated slice sampling probability |
-| $H,\; H',\; u,\; \psi(u)$ | Planned horizon, frozen lookahead steps ($\le H$), progress $j/H'$, and smoothstep ramp |
-| $\Delta_{g,\max}$ | Peak disturbance vector for group $g$ |
-| $k_{\text{start}},\; k_{\text{end}}$ | Disturbance onset and handoff back to the reactive expert |
-| $T,\; N$ | Action count in the full rollout; in a packed episode or clip |
-| $t_{\text{reconv}},\; t_{\text{trim}}$ | Re-convergence step (or fallback); exclusive clip end |
-| $H_{\text{chunk}},\; W(N),\; Q(\phi)$ | Action-chunk horizon; valid training windows; per-phase recovery window quota |
-| $W_0,\; \rho$ | Nominal-only baseline window budget; target recovery share |
+| $\Delta_{\text{nom}},\; \Delta_{\text{eff}},\; \lambda_{g,\phi}$ | Stage 1 nominal cap, Stage 2 validated cap, and validated fraction in $[0, 1]$ |
+| $w_{\text{signal}}(\phi),\; P(\phi)$ | Normalized difficulty share and per-phase 80/20 sampling probability |
+| $t_{\text{start}},\; t_{\text{handoff}},\; h$ | Ramp start ($\max(0, t_{\text{handoff}} - h)$), handoff step (planned, or earlier if a soft guard fires), and planned ramp horizon |
+| $L_g,\; u,\; \psi(u),\; \Delta_{g,\max}$ | Allowed suffix length for group $g$, progress $j/L_g$, smoothstep ramp, and peak offset vector |
+| $T,\; N$ | Full rollout action count; executed action count in a packed episode or clip |
+| $t_{\text{reconv}},\; t_{\text{trim}}$ | Full-state re-convergence step (or guardrail cap); exclusive clip end |
+| $H_{\text{chunk}},\; W(N)$ | Action-chunk horizon; valid training windows in an episode or clip |
+| $W_0,\; W_{\text{nom}},\; \rho,\; R,\; Q(\phi)$ | Nominal baseline window budget, selected nominal windows, target recovery share ($0.50$), remaining recovery budget ($W_0 - W_{\text{nom}}$), and rounded phase quota $\mathrm{round}(R \cdot P(\phi))$ |
 
 ## Core Equations
 
 ### Stages 1–2 · How Big a Mistake Can Be
 
-Length and aperture limits scale with object size up to a configured ceiling. Stage 2 reduces limits only when repeated injection violations or combined stress tests warrant it.
+Length and aperture limits scale with object size up to a configured ceiling. Stage 2 reduces limits only when repeated injection violations or combined stress tests warrant it, and both Stage 3 calibration methods share these exact validated caps.
 
 :::equation Nominal and Effective Cap
 \Delta_{\text{nom}}(g,\phi;\mathcal{Q}) =
@@ -58,36 +55,36 @@ $\lambda_{g,\phi} \in [0, 1]$ | validated fraction per $(g, \phi)$
 
 ### Stage 3 · Where to Practice Most
 
-Most disturbances target fragile slices where small errors cause failure, while a uniform floor keeps every enabled phase in play.
+Every enabled phase receives one score (avoiding slice-summing bias toward long phases) from either **policy-calibrated failure stages** (with evidence-based early stopping) or **multi-axis equal-strength simulator probes** (ramped and held through phase exit with no decay):
 
-:::equation 80/20 Sensitivity Blend
-P(\phi, s) = 0.80 \cdot \frac{\eta(\phi, s)}{\sum_{\phi', s'} \eta(\phi', s')} + 0.20 \cdot \frac{1}{|\Phi_{\text{enabled}}| \cdot K_\phi}
+:::equation Per-Phase 80/20 Blend
+P(\phi) = 0.80 \cdot w_{\text{signal}}(\phi) + 0.20 \cdot \frac{1}{|\Phi_{\text{enabled}}|}
 chips:
-$\eta(\phi, s)$ | weights failures under smaller errors more heavily
-$0.20$ term | split evenly across enabled phases, then across slices (if all $\eta = 0$, the $0.80$ term falls back to uniform across slices)
+$w_{\text{signal}}(\phi)$ | normalized difficulty share (falls back to uniform if all scores are zero)
 :::
 
-### Stage 4 · How a Disturbance Unfolds
+### Stage 4 · How a Handoff-Anchored Disturbance Unfolds
 
-A smooth cubic curve eases the offset up to its peak, then hands control straight back to the expert with no ramp-back.
+Pick $t_{\text{handoff}}$ inside the target phase, count backward $h$ steps to $t_{\text{start}} = \max(0, t_{\text{handoff}} - h)$, and ramp each active group over its contiguous allowed suffix $L_g$ ending at $t_{\text{handoff}} - 1$—handing control right back with no ramp-back:
 
-:::equation Smoothstep Displacement
-\Delta_g(u) = \psi(u)\,\Delta_{g,\max}, \qquad \psi(u) = 3u^2 - 2u^3, \qquad u = j / H'
+:::equation Handoff-Anchored Smoothstep Displacement
+t_{\text{start}} = \max\!\big(0,\; t_{\text{handoff}} - h\big), \qquad
+\Delta_g(u) = \psi(u)\,\Delta_{g,\max}, \qquad
+\psi(u) = 3u^2 - 2u^3, \qquad
+u = j / L_g
 chips:
-$u \in [0, 1]$ | progress $j/H'$ ($j = 1, \dots, H'$) through the frozen lookahead steps (early stops end below peak)
-$\Delta_{g,\max}$ | peak offset vector: sampled fraction × tightest $\Delta_{\text{eff}}$ along a random direction
+$u \in [0, 1]$ | progress $j/L_g$ ($j = 1, \dots, L_g$) through group $g$'s allowed suffix (early guard stops end below peak)
+$\Delta_{g,\max}$ | peak offset vector: downward-biased fraction × tightest $\Delta_{\text{eff}}$ along a random direction
 :::
 
 ### Stages 5–6 · What Gets Kept and Packed
 
-Physically valid recoveries are trimmed to active recovery plus one extra action chunk, and datasets balance valid training windows under per-phase quotas.
+Physically valid recoveries are trimmed via phase-bounded full-state re-convergence (object position and tilt, end-effector pose, and gripper or finger joint state, outside backtracking) plus one extra action chunk. Clips pass Stage 5 quality checks (at most 48 active steps), render only kept frames, and target a 50/50 window-matched split against $W_0$:
 
 :::equation Recovery Trim Window & Valid Training Windows
 t_{\text{trim}} = \min\!\big(T,\; t_{\text{reconv}} + H_{\text{chunk}}\big), \qquad
 W(N) = \max\!\big(0,\; N - H_{\text{chunk}}\big)
 chips:
-$t_{\text{reconv}}$ | first sustained re-convergence (or terminal entry / episode end)
+$[t_{\text{handoff}}, t_{\text{trim}})$ | kept recovery actions (only camera images and robot joint positions enter policy inputs)
 $-H_{\text{chunk}}$ | leaves room for a full chunk strictly after each start index
 :::
-
-Packing targets the nominal-only baseline's total window budget $W_0$, splits it by recovery share $\rho$, assigns recovery windows across phase quotas $Q(\phi)$ derived from $P(\phi, s)$, and fills any remaining shortfall from phases with the lowest fill ratio.

@@ -23,17 +23,18 @@ A 7-DoF arm carries a 16-DoF LEAP hand that pinches a cylindrical peg with its t
 
 ## Key Adaptations
 
-Separating arm motion from coordinated finger spread keeps high-DoF disturbances smooth and physically coherent.
+Separating arm transport from coordinated finger spread keeps high-DoF disturbances smooth and exposes non-translational bottlenecks like palm tilt.
 
-- **World-frame palm vs. palm-frame aperture:** Palm `XY` and `Z` act in world coordinates across all active phases (with raised seating multipliers of $0.40D$ and $0.25D$), paired with bore-region palm `tilt`. During `approach` and `close`, one coupled aperture command spreads or closes all three fingertips radially in the palm frame; from `lift` onward, direct aperture perturbations turn off while palm disturbances still challenge grasp stability.
-- **Gentler contact thresholds:** Stage 5 lowers sustained warning and hard force limits to 20 N and 40 N to match the anthropomorphic hand.
-- **Tolerating in-hand shifts:** Lifting off a rim (`clear_rim`) can slightly shift how the peg sits in the fingers. Stage 6's object-focused re-convergence check trims the clip as soon as the peg itself rejoins the clean twin's path, even if the palm stays slightly offset.
+- **World-frame palm transport:** Palm `XY` and `Z` act in world coordinates across all active phases (with raised seating multipliers of $0.40D$ and $0.25D$), paired with bore-region palm `tilt`.
+- **Palm-frame tripod aperture:** During `approach` and `close`, one coupled aperture command spreads or closes all three fingertips radially in the palm frame; from `lift` onward, direct aperture disturbances stop while palm perturbations still challenge grasp stability.
+- **Multi-axis tilt sensitivity:** Multi-axis simulator probes catch critical palm-tilt fragility during `seat` without training a policy first, whereas policy calibration waits until about 58% of full training before its failure distribution stabilizes.
+- **Full-state dexterous trimming:** Requiring finger joint positions, palm pose, and peg position and tilt to match the clean twin prevents premature trimming when the peg sits crookedly inside the tripod grasp.
 
 ## Visual Walkthrough
 
-A 10-step disturbance during `seat` ($k_{\text{start}} = 113$, $k_{\text{end}} = 123$) shifts the palm by 11.6 mm and the peg by 7.1 mm onto the receiver rim. At handoff, the expert executes one `clear_rim` backtrack and seats the peg cleanly.
+A 10-step disturbance ramps from $t_{\text{start}} = 113$ to handoff during `seat` at $t_{\text{handoff}} = 123$, shifting the palm by 11.6 mm and the peg by 7.1 mm onto the receiver rim. At handoff, the expert executes one `clear_rim` backtrack and seats the peg cleanly.
 
-Object-focused re-convergence triggers at $t_{\text{reconv}} = 139$, after exiting the `clear_rim` handoff phase and re-entering `seat`. Trimming at $t_{\text{trim}} = 147$ keeps 24 actions and 16 valid training windows.
+Re-convergence occurs at $t_{\text{reconv}} = 139$ after re-entering `seat`. Trimming at $t_{\text{trim}} = 147$ keeps 24 actions and 16 valid training windows.
 
-:::video-sync assets/data/task_leap_walkthrough.json Clean twin beside the disturbed rollout showing a single `clear_rim` backtrack and object-focused re-convergence.
+:::video-sync assets/data/task_leap_walkthrough.json Clean twin beside the disturbed rollout showing a single `clear_rim` backtrack and recovery back into `seat`.
 :::

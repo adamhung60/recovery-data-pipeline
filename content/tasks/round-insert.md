@@ -17,24 +17,24 @@ A 6-DoF arm grabs a round peg, carries it above a matching hole, lines it up, an
 | **Control groups** | `XY`: all active phases · `Z`: all except `close_grasp` · `tilt`: `align_above_bore`, `insert_into_bore` (`yaw` and jaw opening omitted) |
 | **Backtrack phases** | `retract_for_regrasp` (missed grasp), `lift_for_realign` (rim catch) |
 | **Terminal phases** | `release`, `withdraw`, `released_stability` |
-| **Slip guard** | 3.5 mm during `lift_part` and `transfer_above_bore`; off during `align_above_bore` and `insert_into_bore` |
+| **Slip guard** | 3.5 mm during `lift_part` and `transfer_above_bore` in Stage 2 cap validation; off during `align_above_bore` and `insert_into_bore` |
 
 :::diagram assets/diagrams/task-round-insert-phases.svg Control coverage across active phases: `Z` pauses only during grasp closure, and `tilt` turns on at bore alignment.
 :::
 
 ## Key Adaptations
 
-Each mistake direction turns on only where it makes physical sense, and the grip-slip guard turns off near the hole so rim contact is not cut short.
+Each mistake direction turns on only where it makes physical sense, and the grip-slip guard turns off near the hole so rim catches can develop naturally.
 
 - **Pause vertical nudges during grasping:** Excluding `Z` during `close_grasp` prevents driving fingers into the table; `Z` resumes in `lift_part`.
-- **Carry slip vs. rim contact:** Keeping the 3.5 mm slip guard active during transport hands control back early if the peg slips in the jaws, while turning it off at the bore lets realistic rim catches develop.
-- **Two calibrated bottlenecks:** Stage 3 focuses sampling on grasp descent/closure and bore-rim alignment, while the 20% uniform floor keeps open-air transit in play.
+- **Carry slip vs. rim contact:** During Stage 2 cap validation, keeping the 3.5 mm slip guard active on carry phases catches excessive grasp slip while leaving it off at the bore lets realistic rim catches occur.
+- **Stage 3 phase weights:** Multi-axis simulator probes highlight `close_grasp` (32%), `align_above_bore` (31%), and `insert_into_bore` (23%). Policy calibration concentrates 83% on `align_above_bore` and stops early at about 23% of full training. Both keep a 2.9% floor on every other enabled phase.
 
 ## Visual Walkthrough
 
-A disturbance during `align_above_bore` ($k_{\text{start}} = 75$, $k_{\text{end}} = 87$) shifts the peg onto the bore rim (11.5 mm end-effector and 9.5 mm peg offset at handoff). At handoff, the expert runs one `lift_for_realign` backtrack and re-centers over the hole.
+A disturbance ramps over $[75, 87)$ into `align_above_bore` ($t_{\text{start}} = 75$, $t_{\text{handoff}} = 87$), shifting the peg onto the bore rim (11.5 mm end-effector and 9.5 mm peg offset at handoff). At handoff, the expert runs one `lift_for_realign` backtrack and re-centers over the hole.
 
-Object-focused re-convergence triggers first at $t_{\text{reconv}} = 97$, after exiting the `lift_for_realign` handoff phase and re-centering in `align_above_bore`. Trimming at $t_{\text{trim}} = 105$ keeps 18 actions (19 frames) and yields 10 valid training windows.
+The rollout rejoins the clean twin at $t_{\text{reconv}} = 97$ after re-centering in `align_above_bore`. Trimming at $t_{\text{trim}} = 105$ keeps 18 actions (19 frames) and yields 10 valid training windows.
 
 :::video-sync assets/data/task_round_insert_walkthrough.json Clean twin beside the disturbed rollout showing the rim catch, single `lift_for_realign` backtrack, and recovery.
 :::

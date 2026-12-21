@@ -24,17 +24,17 @@ The arm picks up a six-sided nut, seats it on a threaded bolt, and turns it one 
 
 ## Key Adaptations
 
-Two physical features of threading—six-fold symmetry and large deliberate wrist turns—shape the task's limits.
+Six-fold symmetry, wide deliberate wrist turns, and tight contact threading shaped both the task limits and the Stage 1 expert rules.
 
-- **Full cyclic coverage:** Disturbances span all 13 active phases, including wrist resets and regrips, with `Z` pausing automatically whenever closing or regripping on the flats.
-- **Hex symmetry:** Equivalent grips repeat every $60^\circ$, so `yaw` bounds stay well below $30^\circ$ to test genuine misalignment instead of snapping onto adjacent flats.
-- **Torque-stroke rotation:** Because each planned torque stroke rotates the wrist $120^\circ$, Stage 5's non-backtrack rotation allowance from handoff is raised from the default $105^\circ$ to $155^\circ$.
+- **Hex symmetry & torque strokes:** Equivalent grips repeat every $60^\circ$, so `yaw` bounds stay well below $30^\circ$. Because each planned stroke turns the wrist $120^\circ$, Stage 5 raises the non-backtrack rotation limit from $105^\circ$ to $155^\circ$.
+- **Continuous mid-stroke recovery:** Applying the Stage 1 recovery rules keeps mid-stroke recovery smooth without freezing a disturbed grip offset or restarting a $120^\circ$ stroke from zero speed.
+- **Policy vs. simulator calibration:** Policy calibration stops early at about 23% of full training and assigns **34.6%** target phase weight to `seat`, whereas open-loop multi-axis simulator probes allocate only **2.9%** there—highlighting how closed-loop failures can differ from open-loop sensitivity.
 
 ## Visual Walkthrough
 
-A compound disturbance during `seat` ($k_{\text{start}} = 91$, $k_{\text{end}} = 99$, combining `XY`, `Z`, and `tilt`) offsets the end effector by 13.4 mm and the nut by 16.7 mm at handoff. The expert re-centers the nut without backtracking and completes both strokes.
+A compound disturbance (`XY`, `Z`, and `tilt`) ramps from $t_{\text{start}} = 91$ to handoff during `seat` at $t_{\text{handoff}} = 99$, offsetting the end effector by 13.4 mm and the nut by 16.7 mm. The expert re-centers the nut without backtracking and completes both strokes.
 
-Robot-and-object re-convergence triggers at $t_{\text{reconv}} = 105$. Trimming at $t_{\text{trim}} = 113$ keeps 14 actions and 6 valid training windows.
+Full-state re-convergence triggers at $t_{\text{reconv}} = 105$. Trimming at $t_{\text{trim}} = 113$ keeps 14 actions and 6 valid training windows.
 
 :::video-sync assets/data/task_nut_on_bolt_walkthrough.json Clean twin beside the disturbed rollout from seating misalignment through both cyclic torque strokes.
 :::

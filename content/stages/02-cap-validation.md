@@ -6,7 +6,7 @@ subtitle: Before collecting data, we test how far the robot can stray without ja
 
 ## Why Test the Limits?
 
-An offset that looks reasonable on paper can wedge a part into a wall or push a joint past its limits once real contact dynamics kick in. Stage 2 checks every enabled mistake limit in simulation before data collection starts.
+An offset that looks reasonable on paper can wedge a part against a wall or push a joint past its limits once real contact dynamics kick in. Stage 2 checks every proposed mistake limit in simulation before collection begins.
 
 Starting from clean scenes where the expert succeeds without backtracking and passes the physical audit, calibration computes a validated fraction $\lambda_{g,\phi}$ for each default-enabled `(phase, group)` pair:
 
@@ -18,13 +18,13 @@ $\lambda_{g,\phi} \in [0, 1]$ | validated fraction (zero disables the pair)
 $\Delta_{\text{eff}}$ | calibrated sampling limit
 :::
 
-A coverage check also logs a warning for any non-terminal forward phase of substantial duration that has no control groups enabled by default.
+Both Stage 3 phase-weighting methods reuse these exact validated caps $\Delta_{\text{eff}}$. A coverage check also warns when a non-terminal forward phase of substantial duration has no control groups enabled by default.
 
 ## Testing One Mistake at a Time
 
-To see exactly when an error size becomes physically unsafe, we test the same mistake at four increasing strengths—25%, 50%, 75%, and 100% of its nominal cap—while holding the scene, start time, direction, and planned duration fixed.
+We repeat the same mistake at four increasing strengths—25%, 50%, 75%, and 100% of its nominal cap—while holding the scene, timing, direction, and planned duration fixed so error size is the only variable.
 
-A strength rung fails only if physical violations during the injection window $[k_{\text{start}}, k_{\text{end}})$ occur repeatedly (at least two trials and at least one-third of applied trials). Calibration keeps the rung just below the first failure, or disables the pair if the 25% rung fails.
+A strength rung fails only if physical violations during the injection window $[t_{\text{start}}, t_{\text{handoff}})$ occur repeatedly (at least two trials and at least one-third of applied trials). Calibration keeps the rung just below the first failure, or disables the pair if the 25% rung fails.
 
 :::callout invariant Single-Group Calibration Rule
 Only repeated physical violations **during injection** can shrink an individual cap. Failed recoveries after handoff or early safety stops never shrink a single-group limit, preventing calibration from quietly deleting hard, high-value recovery states.
@@ -35,13 +35,13 @@ Only repeated physical violations **during injection** can shrink an individual 
 
 ## Testing Mistakes Together
 
-Two errors that are harmless alone can combine in tight contact to wedge a part unrecoverably. For every phase with two or more enabled groups, Stage 2 turns all of them on simultaneously at their current caps and flags the phase if:
+Two errors that are harmless alone can combine in tight contact to wedge a part beyond recovery. For every phase with two or more enabled groups, Stage 2 tests all of them simultaneously at their current caps and flags the phase if:
 
 - No trials could be applied.
 - Injection-window violations reach the same failure threshold as on the ladder.
 - At least four trials were applied and none ended in a valid recovery.
 
-Flagged phases scale all of their enabled caps down together and retest on fresh scenes. Any phase that still fails after repeated step-downs remains flagged for engineering review before collection.
+Flagged phases scale all of their enabled caps down together and retest on fresh scenes. Persistent failures stay flagged for engineering review before collection.
 
 ## Example: Round Peg-in-Hole
 

@@ -24,17 +24,17 @@ The arm slides a polygonal block across a table into a target circle without gra
 
 ## Key Adaptations
 
-Because the block is pushed rather than held, vertical nudges pause on table contact and recovery balances continuous steering with occasional repositioning.
+Because the block is pushed rather than held, vertical nudges pause before table contact and recovery balances continuous steering with occasional repositioning.
 
-- **No vertical nudges while pushing:** Disallowing `Z` in `push` keeps disturbances from jamming the tool into the table, while `XY` and tool-heading `yaw` continue across the boundary.
+- **No vertical nudges while pushing:** Excluding `Z` during `push` prevents jamming the tool into the table, while `XY` and tool-heading `yaw` remain active.
 - **Steer first, back off if stuck:** During `push`, the expert steers continuously to cancel cross-track drift and triggers `reposition` only if the block stalls without closing distance to the target.
-- **Yaw-invariant re-convergence:** Because the circular target accepts any block orientation, Stage 6's object-focused check ignores planar block spin so accurately placed blocks trim cleanly.
+- **Fast policy calibration:** Because baseline success is already high on the first evaluation checkpoint, Stage 3 policy calibration stops early at about 21% of full training.
 
 ## Visual Walkthrough
 
-A 12-step disturbance during `lower` ($k_{\text{start}} = 66$, $k_{\text{end}} = 78$) shifts the end effector 18.3 mm off the clean twin before contact begins. At handoff, the expert steers cleanly behind the block without backtracking and pushes it into the target circle.
+A 12-step disturbance ramps from $t_{\text{start}} = 66$ to handoff in `lower` at $t_{\text{handoff}} = 78$, shifting the end effector 18.3 mm off the clean twin before contact begins. At handoff, the expert steers cleanly behind the block without backtracking and pushes it into the target circle.
 
-Robot-and-object re-convergence triggers first at $t_{\text{reconv}} = 89$. Trimming at $t_{\text{trim}} = 97$ keeps 19 actions and 11 valid training windows.
+Full-state re-convergence triggers at $t_{\text{reconv}} = 89$. Trimming at $t_{\text{trim}} = 97$ keeps 19 actions and 11 valid training windows.
 
 :::video-sync assets/data/task_push_zone_walkthrough.json Clean twin beside the disturbed rollout: after a lowering disturbance, the expert steers behind the block without backtracking.
 :::

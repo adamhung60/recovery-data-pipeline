@@ -23,9 +23,9 @@
   <circle cx="310" cy="104" r="4.5" fill="#e11d48"/>
   <text x="58" y="108" text-anchor="end" font-size="10" fill="#64748b">Δ_max</text>
   <text x="58" y="199" text-anchor="end" font-size="10" fill="#64748b">0</text>
-  <text x="68" y="213" text-anchor="middle" font-size="10" fill="#64748b">j = 0</text>
-  <text x="189" y="213" text-anchor="middle" font-size="10" fill="#64748b">u_j = j / H'</text>
-  <text x="310" y="213" text-anchor="middle" font-size="10" font-weight="600" fill="#059669">j = H'</text>
+  <text x="68" y="213" text-anchor="middle" font-size="10" fill="#64748b">t_start</text>
+  <text x="189" y="213" text-anchor="middle" font-size="10" fill="#64748b">u = j / L_g</text>
+  <text x="310" y="213" text-anchor="middle" font-size="10" font-weight="600" fill="#059669">t_handoff</text>
 
   <!-- Right panel: Magnitude fraction draw f = 0.05 + 0.95 u^p -->
   <rect x="462" y="46" width="414" height="182" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>

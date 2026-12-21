@@ -17,24 +17,24 @@
   <rect x="24" y="154" width="256" height="92" rx="9" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
   <text x="40" y="178" font-size="12.5" font-weight="700" fill="#065f46">Trimmed Recovery Clips</text>
   <text x="40" y="198" font-size="11" fill="#059669">Zero disturbed actions · Target R = W₀ − W_nom</text>
-  <text x="40" y="218" font-size="10.5" fill="#475569">Actions [k_end, t_trim) · ≥ ⌊0.995 R⌋ windows</text>
+  <text x="40" y="218" font-size="10.5" fill="#475569">Actions [t_handoff, t_trim) · ≥ ⌊0.995 R⌋ windows</text>
 
   <!-- Middle: Per-phase Quota Gate -->
   <line x1="280" y1="200" x2="322" y2="200" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
   <rect x="324" y="142" width="254" height="104" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
   <text x="340" y="165" font-size="12" font-weight="700" fill="#0f172a">Per-Phase Window Quotas</text>
-  <text x="340" y="183" font-size="10.5" fill="#475569">Q(φ) = round(R · p_φ) + overflow top-up</text>
+  <text x="340" y="183" font-size="10.5" fill="#475569">Q(φ) = round(R · P(φ)) + overflow top-up</text>
   <!-- Quota bars -->
-  <rect x="340" y="195" width="136" height="10" rx="4" fill="#059669"/>
-  <text x="484" y="204" font-size="10" fill="#334155">align (high sens.)</text>
-  <rect x="340" y="211" width="76" height="10" rx="4" fill="#4338ca"/>
-  <text x="424" y="220" font-size="10" fill="#334155">close_grasp</text>
+  <rect x="340" y="195" width="110" height="10" rx="4" fill="#059669"/>
+  <text x="458" y="204" font-size="10" fill="#334155">High-weight phase</text>
+  <rect x="340" y="211" width="70" height="10" rx="4" fill="#4338ca"/>
+  <text x="418" y="220" font-size="10" fill="#334155">Medium-weight phase</text>
   <rect x="340" y="227" width="32" height="10" rx="4" fill="#94a3b8"/>
-  <text x="380" y="236" font-size="10" fill="#334155">transit floor</text>
+  <text x="380" y="236" font-size="10" fill="#334155">Uniform floor phase</text>
 
   <!-- Merge arrows into Packed Dataset -->
-  <path d="M 280 93 L 616 93 L 616 122" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
-  <path d="M 578 194 L 616 194 L 616 172" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 280 93 L 596 93 L 596 122 L 614 122" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <path d="M 578 194 L 596 194 L 596 172 L 614 172" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
 
   <!-- Right: Final Packed Dataset -->
   <rect x="616" y="88" width="260" height="118" rx="10" fill="#ffffff" stroke="#4338ca" stroke-width="1.8"/>
@@ -44,5 +44,5 @@
   <text x="690" y="163" text-anchor="middle" font-size="10.5" font-weight="600" fill="#312e81">Nominal (1−ρ)</text>
   <rect x="750" y="148" width="112" height="22" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
   <text x="806" y="163" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">Recovery (ρ)</text>
-  <text x="634" y="191" font-size="10.5" fill="#64748b">Robot-only qpos · Actions · RGB/Latents</text>
+  <text x="634" y="191" font-size="10.5" fill="#64748b">Robot joints · Executed actions · Camera frames</text>
 </svg>
