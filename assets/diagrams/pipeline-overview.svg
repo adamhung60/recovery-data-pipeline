@@ -23,25 +23,25 @@
     <text x="32" y="75" font-size="10" font-weight="700" fill="#4338ca">STAGE 1</text>
     <text x="32" y="94" font-size="13" font-weight="700" fill="#0f172a">Expert &amp;</text>
     <text x="32" y="110" font-size="13" font-weight="700" fill="#0f172a">Control Groups</text>
-    <text x="32" y="132" font-size="10.5" fill="#475569">Rules &amp; object-scaled</text>
+    <text x="32" y="132" font-size="10.5" fill="#475569">Rules &amp; global ceilings</text>
 
     <rect x="170" y="54" width="130" height="92" rx="9" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
     <text x="182" y="75" font-size="10" font-weight="700" fill="#4338ca">STAGE 2</text>
-    <text x="182" y="94" font-size="12.5" font-weight="700" fill="#0f172a">Cap Validation</text>
-    <text x="182" y="110" font-size="11.5" font-weight="700" fill="#0f172a">&amp; Stress Tests</text>
-    <text x="182" y="132" font-size="10.5" fill="#475569">Ladder &amp; step-down</text>
+    <text x="182" y="94" font-size="12.5" font-weight="700" fill="#0f172a">Physics Cap</text>
+    <text x="182" y="110" font-size="12.5" font-weight="700" fill="#0f172a">Tightening</text>
+    <text x="182" y="132" font-size="10.5" fill="#475569">Single &amp; joint checks</text>
 
     <rect x="320" y="54" width="130" height="92" rx="9" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
     <text x="332" y="75" font-size="10" font-weight="700" fill="#4338ca">STAGE 3</text>
-    <text x="332" y="94" font-size="13" font-weight="700" fill="#0f172a">Phase</text>
-    <text x="332" y="110" font-size="13" font-weight="700" fill="#0f172a">Weighting</text>
-    <text x="332" y="132" font-size="10.5" fill="#475569">Policy vs. multi-axis</text>
+    <text x="332" y="94" font-size="12.5" font-weight="700" fill="#0f172a">Stage-First</text>
+    <text x="332" y="110" font-size="12.5" font-weight="700" fill="#0f172a">Phase Budget</text>
+    <text x="332" y="132" font-size="10.5" fill="#475569">Blind agent consensus</text>
 
     <rect x="470" y="54" width="130" height="92" rx="9" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
     <text x="482" y="75" font-size="10" font-weight="700" fill="#e11d48">STAGE 4</text>
     <text x="482" y="94" font-size="12.5" font-weight="700" fill="#0f172a">Handoff-</text>
     <text x="482" y="110" font-size="12.5" font-weight="700" fill="#0f172a">Anchored Push</text>
-    <text x="482" y="132" font-size="10.5" fill="#475569">Ramp into t_handoff</text>
+    <text x="482" y="132" font-size="10.5" fill="#475569">Ramp &amp; hold to peak</text>
 
     <rect x="620" y="54" width="130" height="92" rx="9" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
     <text x="632" y="75" font-size="10" font-weight="700" fill="#059669">STAGE 5</text>
@@ -71,7 +71,7 @@
   <text x="120" y="233" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155">Nominal prefix (dropped)</text>
 
   <rect x="204" y="216" width="166" height="26" rx="4" fill="#fecdd3" stroke="#f43f5e" stroke-width="1"/>
-  <text x="287" y="233" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9f1239">Ramp [t_start, t_handoff)</text>
+  <text x="287" y="233" text-anchor="middle" font-size="10.5" font-weight="600" fill="#9f1239">Ramp &amp; hold [t_start, t_handoff)</text>
 
   <rect x="374" y="216" width="226" height="26" rx="4" fill="#bbf7d0" stroke="#10b981" stroke-width="1.2"/>
   <text x="487" y="233" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">Active recovery (kept)</text>

@@ -27,20 +27,20 @@
 
   <rect x="296" y="60" width="234" height="58" rx="8" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.5"/>
   <text x="413" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Pick t_handoff in Target Phase</text>
-  <text x="413" y="102" text-anchor="middle" font-size="10.5" fill="#059669">Guarantees recovery starts on target</text>
+  <text x="413" y="102" text-anchor="middle" font-size="10.5" fill="#059669">Aims recovery inside target phase</text>
 
   <line x1="530" y1="89" x2="578" y2="89" stroke="#e11d48" stroke-width="1.6" marker-end="url(#arr-rose)"/>
 
   <rect x="580" y="60" width="300" height="58" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
-  <text x="730" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Step Backward h Steps (4–12)</text>
-  <text x="730" y="102" text-anchor="middle" font-size="10.5" fill="#be123c">t_start = t_handoff − h · restore clean snapshot</text>
+  <text x="730" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Step Backward h Steps (6–12)</text>
+  <text x="730" y="102" text-anchor="middle" font-size="10.5" fill="#be123c">t_start = max(0, t_handoff − h) · restore snapshot</text>
 
   <!-- Down arrow routed cleanly on the right/above section 2 title into Smoothstep Ramp top -->
   <path d="M 730 118 L 730 148 L 430 148 L 430 198" fill="none" stroke="#e11d48" stroke-width="1.6" marker-end="url(#arr-rose)"/>
   <text x="580" y="143" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e11d48">Restore exact state at t_start (no prefix replay)</text>
 
   <!-- Bottom Lane: Live Execution -->
-  <text x="20" y="172" font-size="11" font-weight="700" fill="#0f172a" letter-spacing="0.6">2. SMOOTHSTEP RAMP &amp; HANDOFF</text>
+  <text x="20" y="172" font-size="11" font-weight="700" fill="#0f172a" letter-spacing="0.6">2. RAMP-AND-HOLD PUSH &amp; HANDOFF</text>
   <rect x="20" y="182" width="880" height="120" rx="9" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
 
   <!-- Prefix -->
@@ -50,10 +50,10 @@
 
   <line x1="208" y1="229" x2="230" y2="229" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
 
-  <!-- Smoothstep Ramp -->
+  <!-- Ramp and Hold -->
   <rect x="232" y="200" width="292" height="58" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.6"/>
-  <text x="378" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Smoothstep Ramp [t_start, t_handoff)</text>
-  <text x="378" y="240" text-anchor="middle" font-size="10.5" fill="#be123c">Each group ramps on its allowed suffix · live IK</text>
+  <text x="378" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#9f1239">Ramp &amp; Hold [t_start, t_handoff)</text>
+  <text x="378" y="240" text-anchor="middle" font-size="10.5" fill="#be123c">55% smooth rise + 45% peak hold on allowed suffix</text>
   <text x="378" y="278" text-anchor="middle" font-size="10.5" fill="#64748b">Online guards can end ramp early · ramp windows dropped in training</text>
 
   <!-- Handoff node -->

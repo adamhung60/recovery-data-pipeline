@@ -18,7 +18,7 @@
   <text x="72" y="74" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">clear_start</text>
 
   <rect x="140" y="48" width="128" height="44" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
-  <text x="204" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">approach_above</text>
+  <text x="204" y="67" text-anchor="middle" font-size="10.5" font-weight="700" fill="#312e81">approach_above_part</text>
   <text x="204" y="82" text-anchor="middle" font-size="10.5" fill="#4338ca">XY, Z</text>
 
   <rect x="288" y="48" width="128" height="44" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
@@ -35,7 +35,7 @@
 
   <rect x="694" y="48" width="180" height="44" rx="8" fill="#e0f2fe" stroke="#bae6fd" stroke-width="1.5"/>
   <text x="784" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#075985">transfer_above_bore</text>
-  <text x="784" y="82" text-anchor="middle" font-size="10.5" fill="#0284c7">XY, Z (rigid grasp)</text>
+  <text x="784" y="82" text-anchor="middle" font-size="10.5" fill="#0284c7">XY, Z</text>
 
   <!-- Arrows Row 1 -->
   <line x1="120" y1="70" x2="138" y2="70" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
@@ -90,6 +90,6 @@
 
   <!-- Legend -->
   <rect x="526" y="246" width="348" height="42" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="542" y="264" font-size="11" font-weight="600" fill="#334155">Geometry scale: D = peg diameter</text>
-  <text x="542" y="279" font-size="10.5" fill="#64748b">Free travel allows larger multiples of D than closure or seating.</text>
+  <text x="542" y="264" font-size="11" font-weight="600" fill="#334155">Shared ceilings: 20 mm XY · 15 mm Z · 9° tilt</text>
+  <text x="542" y="279" font-size="10.5" fill="#64748b">All 15 eligible pairs retain 100% after Stage 2.</text>
 </svg>

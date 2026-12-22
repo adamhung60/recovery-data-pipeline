@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 245" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
   <rect width="900" height="245" fill="#ffffff" rx="8"/>
-  <text x="24" y="28" font-size="11" font-weight="700" fill="#4338ca" letter-spacing="0.6">SMOOTHSTEP DISPLACEMENT PROFILE &amp; MAGNITUDE DRAW DISTRIBUTION</text>
+  <text x="24" y="28" font-size="11" font-weight="700" fill="#4338ca" letter-spacing="0.6">RAMP-AND-HOLD DISPLACEMENT PROFILE &amp; MAGNITUDE DRAW</text>
 
-  <!-- Left panel: Smoothstep s(u) = 3u^2 - 2u^3 -->
+  <!-- Left panel: Smoothstep Ramp-and-Hold -->
   <rect x="24" y="46" width="414" height="182" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
-  <text x="42" y="68" font-size="12" font-weight="700" fill="#0f172a">Smoothstep Ramp ψ(u) = 3u² − 2u³</text>
-  <text x="42" y="84" font-size="10.5" fill="#64748b">Zero-velocity endpoints · Immediate handoff at u = 1 (no ramp-back)</text>
+  <text x="42" y="68" font-size="12" font-weight="700" fill="#0f172a">Ramp-and-Hold Profile (55% ramp · 45% hold)</text>
+  <text x="42" y="84" font-size="10.5" fill="#64748b">Builds smoothly to peak, holds into contact, then hands off live</text>
 
   <!-- Plot box left -->
   <line x1="68" y1="100" x2="68" y2="196" stroke="#94a3b8" stroke-width="1.2"/>
@@ -13,46 +13,50 @@
   <!-- Shaded handoff region -->
   <rect x="310" y="100" width="110" height="96" fill="#ecfdf5"/>
   <line x1="310" y1="96" x2="310" y2="202" stroke="#059669" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <!-- Ramp-end marker at 55% of (310-68)=133 -> x=201 -->
+  <line x1="201" y1="104" x2="201" y2="196" stroke="#fda4af" stroke-width="1.1" stroke-dasharray="3,2"/>
+  <text x="134" y="186" text-anchor="middle" font-size="9.5" fill="#be123c">Smoothstep</text>
+  <text x="255" y="122" text-anchor="middle" font-size="9.5" font-weight="600" fill="#be123c">Hold peak</text>
   <text x="365" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Expert takes</text>
   <text x="365" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">over live</text>
   <text x="365" y="172" text-anchor="middle" font-size="10" fill="#059669">(no ramp-back)</text>
 
-  <!-- Smoothstep curve from (68,196) to (310,104) -->
-  <path d="M 68 196 C 145 196, 233 104, 310 104" fill="none" stroke="#e11d48" stroke-width="2.8"/>
+  <!-- Smoothstep ramp from (68,196) to (201,104), then flat hold to (310,104) -->
+  <path d="M 68 196 C 115 196, 154 104, 201 104 L 310 104" fill="none" stroke="#e11d48" stroke-width="2.8"/>
   <circle cx="68" cy="196" r="4" fill="#e11d48"/>
+  <circle cx="201" cy="104" r="3.5" fill="#e11d48"/>
   <circle cx="310" cy="104" r="4.5" fill="#e11d48"/>
   <text x="58" y="108" text-anchor="end" font-size="10" fill="#64748b">Δ_max</text>
   <text x="58" y="199" text-anchor="end" font-size="10" fill="#64748b">0</text>
   <text x="68" y="213" text-anchor="middle" font-size="10" fill="#64748b">t_start</text>
-  <text x="189" y="213" text-anchor="middle" font-size="10" fill="#64748b">u = j / L_g</text>
+  <text x="201" y="213" text-anchor="middle" font-size="10" fill="#64748b">u = 0.55</text>
   <text x="310" y="213" text-anchor="middle" font-size="10" font-weight="600" fill="#059669">t_handoff</text>
 
   <!-- Right panel: Magnitude fraction draw f = 0.05 + 0.95 u^p -->
   <rect x="462" y="46" width="414" height="182" rx="9" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
-  <text x="480" y="68" font-size="12" font-weight="700" fill="#0f172a">Downward-Biased Magnitude Draw</text>
-  <text x="480" y="84" font-size="10.5" fill="#64748b">Small/moderate errors stay more common than full-cap extremes</text>
+  <text x="480" y="68" font-size="12" font-weight="700" fill="#0f172a">Gentle Downward-Biased Magnitude Draw</text>
+  <text x="480" y="84" font-size="10.5" fill="#64748b">Covers small slips through realistic full-ceiling mistakes</text>
 
-  <!-- Plot box right -->
   <line x1="512" y1="100" x2="512" y2="196" stroke="#94a3b8" stroke-width="1.2"/>
   <line x1="512" y1="196" x2="848" y2="196" stroke="#94a3b8" stroke-width="1.2"/>
 
   <!-- Uniform line (dashed) -->
   <line x1="512" y1="191" x2="848" y2="104" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4,3"/>
-  <!-- Gentle power p = 1.3 curve (indigo) -->
-  <path d="M 512 191 Q 672 162, 848 104" fill="none" stroke="#4338ca" stroke-width="2.6"/>
+  <!-- Gentle power p = 1.15 curve (indigo) -->
+  <path d="M 512 191 Q 674 156, 848 104" fill="none" stroke="#4338ca" stroke-width="2.6"/>
   <!-- Stronger power p = 2.0 curve (slate/teal) -->
-  <path d="M 512 191 Q 705 186, 848 104" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5,3"/>
+  <path d="M 512 191 Q 705 186, 848 104" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="5,3"/>
 
   <!-- Median marker at u = 0.5 (x = 680) -->
   <line x1="680" y1="100" x2="680" y2="196" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
-  <circle cx="680" cy="156" r="4" fill="#4338ca"/>
-  <text x="688" y="150" font-size="10" font-weight="600" fill="#4338ca">p = 1.3 (median ≈ 44%)</text>
+  <circle cx="680" cy="151" r="4" fill="#4338ca"/>
+  <text x="688" y="146" font-size="10" font-weight="600" fill="#4338ca">p = 1.15 (median ≈ 48%)</text>
   <circle cx="680" cy="171" r="3.5" fill="#059669"/>
-  <text x="688" y="183" font-size="10" fill="#059669">p = 2.0 (median ≈ 29%)</text>
+  <text x="688" y="182" font-size="10" fill="#059669">p = 2.0 comparison (median ≈ 29%)</text>
 
   <text x="504" y="108" text-anchor="end" font-size="10" fill="#64748b">1.0</text>
   <text x="504" y="195" text-anchor="end" font-size="10" fill="#64748b">0.05</text>
-  <text x="512" y="213" text-anchor="middle" font-size="10" fill="#64748b">ξ = 0</text>
-  <text x="680" y="213" text-anchor="middle" font-size="10" fill="#64748b">ξ = 0.5</text>
-  <text x="848" y="213" text-anchor="middle" font-size="10" fill="#64748b">ξ = 1</text>
+  <text x="512" y="213" text-anchor="middle" font-size="10" fill="#64748b">U = 0</text>
+  <text x="680" y="213" text-anchor="middle" font-size="10" fill="#64748b">U = 0.5</text>
+  <text x="848" y="213" text-anchor="middle" font-size="10" fill="#64748b">U = 1</text>
 </svg>

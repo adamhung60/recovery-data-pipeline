@@ -45,12 +45,12 @@
 
   <!-- Row 2: Cyclic Wrist Reset & Finish -->
   <rect x="24" y="146" width="184" height="46" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
-  <text x="116" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">open → clear → rotate_reset</text>
+  <text x="116" y="166" text-anchor="middle" font-size="10.2" font-weight="700" fill="#312e81">open_reset → clear_reset → rotate_reset</text>
   <text x="116" y="182" text-anchor="middle" font-size="10" fill="#4338ca">Unwind wrist between strokes</text>
 
   <rect x="230" y="146" width="136" height="46" rx="8" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1.5"/>
   <text x="298" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#312e81">approach_hex</text>
-  <text x="298" y="182" text-anchor="middle" font-size="10" fill="#4338ca">XY, Z, Yaw (60° flats)</text>
+  <text x="298" y="182" text-anchor="middle" font-size="10" fill="#4338ca">XY, Z, Tilt, Yaw</text>
 
   <rect x="388" y="146" width="122" height="46" rx="8" fill="#fff1f2" stroke="#fecdd3" stroke-width="1.5"/>
   <text x="449" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9f1239">regrip</text>
@@ -75,6 +75,6 @@
   <text x="42" y="272" font-size="10.5" fill="#b45309">Handles missed initial grasp, cross-threaded seating, or misaligned hex regrip.</text>
 
   <rect x="466" y="232" width="410" height="54" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="484" y="254" font-size="11" font-weight="600" fill="#334155">Scale: D = outer nut diameter · 60° hex symmetry</text>
-  <text x="484" y="272" font-size="10.5" fill="#64748b">Z clamps to 0 across lower → close and approach_hex → regrip.</text>
+  <text x="484" y="254" font-size="11" font-weight="600" fill="#334155">Global ceilings: 20 mm XY · 15 mm Z · 9° tilt · 10° yaw</text>
+  <text x="484" y="272" font-size="10.5" fill="#64748b">Stage 2 tightens 8 of 39 pairs strictly in close, seat, and drive.</text>
 </svg>

@@ -15,19 +15,19 @@
 
   <!-- Row Labels -->
   <g font-size="11.5" font-weight="700" fill="#0f172a">
-    <text x="24" y="92">Planar XY (D-scaled)</text>
-    <text x="24" y="132">Vertical Z (D-scaled)</text>
-    <text x="24" y="172">Bore Tilt (degrees)</text>
+    <text x="24" y="92">Planar XY (20 mm)</text>
+    <text x="24" y="132">Vertical Z (15 mm)</text>
+    <text x="24" y="172">Bore Tilt (9°)</text>
   </g>
 
   <!-- Grid cells: XY -->
-  <rect x="158" y="72" width="84" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/><text x="200" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#312e81">Wide</text>
-  <rect x="258" y="72" width="84" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/><text x="300" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#312e81">Medium</text>
-  <rect x="358" y="72" width="84" height="28" rx="6" fill="#fff1f2" stroke="#fecdd3"/><text x="400" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#9f1239">Tight</text>
-  <rect x="458" y="72" width="84" height="28" rx="6" fill="#e0f2fe" stroke="#bae6fd"/><text x="500" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#075985">Medium</text>
-  <rect x="558" y="72" width="84" height="28" rx="6" fill="#e0f2fe" stroke="#bae6fd"/><text x="600" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#075985">Wide</text>
-  <rect x="658" y="72" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="700" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Medium</text>
-  <rect x="758" y="72" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="800" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Tight</text>
+  <rect x="158" y="72" width="84" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/><text x="200" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#312e81">Active</text>
+  <rect x="258" y="72" width="84" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/><text x="300" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#312e81">Active</text>
+  <rect x="358" y="72" width="84" height="28" rx="6" fill="#fff1f2" stroke="#fecdd3"/><text x="400" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#9f1239">Active</text>
+  <rect x="458" y="72" width="84" height="28" rx="6" fill="#e0f2fe" stroke="#bae6fd"/><text x="500" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#075985">Active</text>
+  <rect x="558" y="72" width="84" height="28" rx="6" fill="#e0f2fe" stroke="#bae6fd"/><text x="600" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#075985">Active</text>
+  <rect x="658" y="72" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="700" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Active</text>
+  <rect x="758" y="72" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="800" y="90" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Active</text>
 
   <!-- Grid cells: Z -->
   <rect x="158" y="112" width="84" height="28" rx="6" fill="#eef2ff" stroke="#c7d2fe"/><text x="200" y="130" text-anchor="middle" font-size="11" font-weight="600" fill="#312e81">Active</text>
@@ -44,5 +44,5 @@
   <rect x="658" y="152" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="700" y="170" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Active</text>
   <rect x="758" y="152" width="84" height="28" rx="6" fill="#ecfdf5" stroke="#a7f3d0"/><text x="800" y="170" text-anchor="middle" font-size="11" font-weight="600" fill="#065f46">Active</text>
 
-  <text x="24" y="206" font-size="10.5" fill="#64748b">Rigid-grasp slip guard runs during lift and transfer, then relaxes at align and insert so rim contact can trigger realign backtracks.</text>
+  <text x="24" y="206" font-size="10.5" fill="#64748b">All 15 enabled pairs keep 100% of the shared global ceilings after Stage 2 physics tightening (0 tightened, 0 disabled).</text>
 </svg>

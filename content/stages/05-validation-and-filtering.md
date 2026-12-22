@@ -1,70 +1,76 @@
 ---
-title: 5. Validation, Filtering & Pre-Collection Gate
+title: 5. Validation & Pilot Gate
 eyebrow: Stage 5 · Admission Audit
-subtitle: Stage 5 keeps only physically believable runs and concise recoveries, and requires a pilot batch to pass an automated gate before large-scale collection begins.
+subtitle: Stage 5 keeps only physically believable runs and concise recoveries, and requires a fast headless pilot batch to pass automated checks before full collection begins.
 ---
 
 ## Why Audit After the Run?
 
-Online guards react only *after* a control step finishes, so the step that triggered a guard may still have crossed a physical limit. Stage 5 audits every completed trajectory from reset to finish before admitting anything into a dataset.
+Online guards react only after a control step finishes, so the step that triggered a guard may still have crossed a physical limit. Stage 5 audits every completed trajectory from reset to finish before admitting anything into a dataset.
 
 ## Rollout Outcomes
 
-Every rollout receives the first matching outcome below, determining how it can be used:
+Every completed run receives the first matching outcome below, which determines how it can be used:
 
-| Outcome | Condition | Dataset Use |
+| Outcome | Condition | Dataset use |
 | --- | --- | --- |
 | **Onset skipped** | No disturbance was applied | Excluded from recovery splits |
-| **Filtered out** | Failed a physical audit or hit a hard safety stop, even if the task succeeded | Excluded from all splits |
+| **Filtered out** | Failed a physical or numerical check or hit a hard safety stop, even if the task succeeded | Excluded from all splits |
 | **Recovered** | Passed the audit and completed the task with at most one backtrack | Candidate for imitation clips and optional world-model data |
 | **Failed (valid)** | Passed the audit but did not recover | Diagnostics or optional world-model data only |
 
 ## Contact-Load Rules
 
-Real manipulation naturally produces brief bumps when making contact or brushing a fixture. Sustained heavy pushing, however, signals a jam or simulator abuse.
+Brief bumps happen naturally when making contact or brushing a rim. Sustained heavy pushing, however, signals a jam or simulator abuse.
 
 For each touching body pair, the auditor compares mean contact force per control step against limits calibrated to the robot's morphology:
 
-- **Single-step hard ceiling:** Any single control step above the hard limit fails the audit.
-- **Sustained loading:** Brief spikes above the warning threshold stay eligible, but continuous loading above it on the same body pair fails the audit.
+- **Single-step hard ceiling:** Any single step above the hard limit fails the audit.
+- **Sustained loading:** Brief spikes above the warning threshold stay eligible, while continuous loading above it on the same body pair fails the audit.
 
-:::diagram assets/diagrams/stage5-contact-rules.svg Brief contact impulses remain eligible, whereas sustained heavy loading or a single extreme spike rejects the rollout. Plotted numbers show benchmark-robot examples.
+:::diagram assets/diagrams/stage5-contact-rules.svg Brief contact impulses remain eligible, whereas sustained heavy loading or a single extreme spike rejects the rollout.
 :::
 
 ## Physical & Numerical Invariants
 
-Every trajectory must also satisfy five physical and numerical rules:
+Every rollout must also satisfy five physical and numerical rules:
 
-1. **Interpenetration:** Peak overlap stays within the task's permitted depth.
+1. **Interpenetration:** Peak overlap between solid bodies stays within the task's permitted depth.
 2. **Forbidden collisions:** Repeated forbidden contacts, one severe forbidden contact, or any non-end-effector robot contact with the object fail the audit.
-3. **Workspace bounds:** Tool and object remain inside a safe region anchored to the initial scene.
-4. **Kinematic smoothness:** Acceleration and joint motion stay within limits (with extra allowance around the disturbance), rejecting violent swings, excessive non-backtrack rotation, and robot-driven object flings.
-5. **Numerical validity & deterministic replay:** Every control step must stay numerically valid, and the calibration and verification harness checks that replaying executed commands from the initial state reproduces the recorded trajectory.
+3. **Workspace bounds:** End effector and object remain inside a safe region anchored to the initial scene.
+4. **Kinematic smoothness:** Acceleration and joint motion stay within limits (with extra allowance around the disturbance), rejecting violent swings, excessive non-backtrack rotation, and movements that fling the object.
+5. **Numerical validity and deterministic replay:** Every control step stays numerically valid, and the calibration and verification harness checks that replaying executed commands from the initial state reproduces the recorded trajectory.
 
 ## Post-Trim Clip Quality
 
-Even a safe recovery teaches little if the robot sits still or drags on endlessly. Immediately after Stage 6 computes the trim interval $[t_{\text{handoff}}, t_{\text{trim}})$, a clip is discarded if any of four issues occurs:
+Even a physically safe recovery teaches little if the robot sits still or drags on endlessly. Immediately after Stage 6 computes the trim interval $[t_{\text{handoff}}, t_{\text{trim}})$, a clip is discarded if any of four requirements fails:
 
-- Too few valid training windows remain.
-- Handoff already lands in a terminal phase.
-- Robot and object sit effectively motionless for an extended stretch during active recovery.
-- Active recovery ($t_{\text{reconv}} - t_{\text{handoff}}$) exceeds **48 control steps**.
+- At least **5 valid training windows** must remain during data collection (Stage 2 cap calibration relaxes this check to 1 window).
+- Handoff must occur before any terminal phase begins.
+- Robot and object must not sit nearly motionless for an extended stretch during active recovery.
+- Active recovery must take at most **48 control steps** ($t_{\text{reconv}} - t_{\text{handoff}} \le 48$).
 
-Rejected clips are discarded outright rather than re-trimmed, since shortening a clip could chop off an unfinished backtrack.
+Rejected clips are discarded outright rather than shortened, because chopping a clip early could cut off an unfinished backtrack.
 
-## Pre-Collection Verification Gate
+## Pre-Collection Pilot Gate
 
-Before spending compute collecting thousands of clips, a mandatory **pilot verification gate** audits a small batch to confirm the data matches what you intended to teach:
+Before spending compute rendering thousands of clips, a fast headless **pilot batch** must pass automated red-flag checks so bad experts or mistuned phases are caught early:
 
-- **Visual storyboards:** One contact sheet per phase showing key frames from disturbance start through handoff to clip end.
-- **Phase-alignment check:** Compares targeted phases, actual handoff phases, and actual kept recovery frames—alongside real baseline policy failure stages when available.
-- **Automated pass/fail red flags:** Flags phase spillover between target and handoff, terminal-phase tails, bloated near-nominal clips, and—for parallel-jaw tasks—abnormal shifts in gripper opening/closing rates or direct state-action conflicts against clean demonstrations.
+| Automated gate check | Passing requirement |
+| --- | --- |
+| Terminal-phase handoffs | Zero |
+| Active recovery frames in terminal phases | At most 3% |
+| Bloated near-nominal clips | At most 5% |
+| 90th-percentile active recovery length | At most 48 control steps |
+| Gripper state-action conflicts against clean runs (where applicable) | At most 1% |
 
-Full data collection launches only after the pilot batch passes the gate.
+Alongside these pass/fail checks, the pilot report audits per-axis handoff error distributions, contact force levels, backtrack rates, phase alignment between target and kept recovery frames, and a small sample of rendered handoff inspection frames. Full data collection and dataset-wide RGB rendering launch only after the pilot passes.
 
 ## Example: Round Peg-in-Hole
 
-The accepted recovery below bumps the bore rim at 27.8 N—well within normal contact limits. The rejected rollout peaks at only 16.9 N, but that contact is a single severe forbidden collision. Which bodies collide matters as much as how hard they push.
+The harder bump passes inspection here because it occurs on the bore rim, while the lighter bump hits a forbidden contact pair.
+
+The accepted recovery below peaks at 27.8 N on the rim, well within normal contact limits. The rejected rollout peaks at only 16.9 N, but that contact is a single severe forbidden collision. Which bodies collide matters as much as how hard they push.
 
 :::video-gallery assets/data/stage5_round_insert_gallery.json Accepted rim-contact recovery beside a rollout rejected for a single severe forbidden collision.
 :::

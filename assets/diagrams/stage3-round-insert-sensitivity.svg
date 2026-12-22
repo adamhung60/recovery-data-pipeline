@@ -1,100 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
-  <rect width="900" height="320" fill="#ffffff" rx="8"/>
-  <text x="24" y="26" font-size="11" font-weight="700" fill="#0f766e" letter-spacing="0.6">ROUND PEG-IN-HOLE · AGENT PHASE WEIGHTS (√D × m)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 315" font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif">
+  <rect width="900" height="315" fill="#ffffff" rx="8"/>
+  <text x="24" y="26" font-size="11" font-weight="700" fill="#4338ca" letter-spacing="0.6">ROUND PEG-IN-HOLE · STAGE-FIRST BUDGET CONSENSUS</text>
 
-  <!-- Legend -->
-  <rect x="444" y="14" width="12" height="12" rx="3" fill="#3b82f6"/>
-  <text x="462" y="24" font-size="11" fill="#334155">Gemini</text>
-  <rect x="518" y="14" width="12" height="12" rx="3" fill="#f59e0b"/>
-  <text x="536" y="24" font-size="11" fill="#334155">GPT</text>
-  <rect x="578" y="14" width="12" height="12" rx="3" fill="#0f766e"/>
-  <text x="596" y="24" font-size="11" font-weight="600" fill="#0f172a">Consensus P(φ)</text>
-  <line x1="704" y1="20" x2="724" y2="20" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
-  <text x="730" y="24" font-size="11" fill="#64748b">Uniform (14.3%)</text>
+  <!-- Legend (matches left-to-right bar order: Gemini, Consensus, GPT) -->
+  <rect x="466" y="14" width="12" height="12" rx="3" fill="#93c5fd"/>
+  <text x="484" y="24" font-size="11" fill="#475569">Gemini</text>
+  <rect x="540" y="14" width="12" height="12" rx="3" fill="#059669"/>
+  <text x="558" y="24" font-size="11" font-weight="600" fill="#334155">Consensus</text>
+  <rect x="636" y="14" width="12" height="12" rx="3" fill="#c4b5fd"/>
+  <text x="654" y="24" font-size="11" fill="#475569">GPT</text>
+  <line x1="704" y1="20" x2="726" y2="20" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="732" y="24" font-size="11" fill="#64748b">Uniform (14.3%)</text>
 
-  <!-- Alternating phase bands (7 phases, width 116 px each starting x=64) -->
-  <rect x="180" y="56" width="116" height="200" fill="#f8fafc"/>
-  <rect x="412" y="56" width="116" height="200" fill="#f8fafc"/>
-  <rect x="644" y="56" width="116" height="200" fill="#f8fafc"/>
-
-  <!-- Y axis grid: 0% to 40% mapped from y=256 (0%) to y=56 (40%), 5.0 px per % -->
-  <line x1="64" y1="256" x2="876" y2="256" stroke="#94a3b8" stroke-width="1.3"/>
-  <text x="54" y="260" text-anchor="end" font-size="10.5" fill="#64748b">0%</text>
+  <!-- Y axis grid: 0% to 45% mapped from y=250 (0%) to y=52 (45%), 4.4 px per % -->
+  <line x1="64" y1="250" x2="876" y2="250" stroke="#94a3b8" stroke-width="1.3"/>
+  <text x="54" y="254" text-anchor="end" font-size="10.5" fill="#64748b">0%</text>
   <line x1="64" y1="206" x2="876" y2="206" stroke="#e2e8f0" stroke-width="1"/>
   <text x="54" y="210" text-anchor="end" font-size="10.5" fill="#64748b">10%</text>
-  <line x1="64" y1="156" x2="876" y2="156" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="54" y="160" text-anchor="end" font-size="10.5" fill="#64748b">20%</text>
-  <line x1="64" y1="106" x2="876" y2="106" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="54" y="110" text-anchor="end" font-size="10.5" fill="#64748b">30%</text>
-  <line x1="64" y1="56" x2="876" y2="56" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="54" y="60" text-anchor="end" font-size="10.5" fill="#64748b">40%</text>
-  <line x1="64" y1="56" x2="64" y2="256" stroke="#94a3b8" stroke-width="1.3"/>
+  <line x1="64" y1="162" x2="876" y2="162" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="166" text-anchor="end" font-size="10.5" fill="#64748b">20%</text>
+  <line x1="64" y1="118" x2="876" y2="118" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="122" text-anchor="end" font-size="10.5" fill="#64748b">30%</text>
+  <line x1="64" y1="74" x2="876" y2="74" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="54" y="78" text-anchor="end" font-size="10.5" fill="#64748b">40%</text>
+  <line x1="64" y1="52" x2="64" y2="250" stroke="#94a3b8" stroke-width="1.3"/>
 
-  <!-- Uniform 14.3% dashed line (y = 256 - 14.29*5.0 = 184.6) -->
-  <line x1="64" y1="184.6" x2="876" y2="184.6" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <!-- Alternating phase bands (7 phases, width 116 px each starting x=64) -->
+  <rect x="180" y="52" width="116" height="198" fill="#f8fafc"/>
+  <rect x="412" y="52" width="116" height="198" fill="#f8fafc"/>
+  <rect x="644" y="52" width="116" height="198" fill="#f8fafc"/>
 
-  <!-- Phase 1: approach (Gem 4.2%, GPT 4.9%, Cons 4.6%) center 122 -->
-  <rect x="82" y="235.0" width="24" height="21.0" rx="3" fill="#3b82f6"/>
-  <rect x="110" y="231.5" width="24" height="24.5" rx="3" fill="#f59e0b"/>
-  <rect x="138" y="233.0" width="24" height="23.0" rx="3" fill="#0f766e"/>
-  <text x="150" y="227.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">4.6%</text>
-  <text x="122" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">approach</text>
-  <text x="122" y="290" text-anchor="middle" font-size="9.5" fill="#94a3b8">11f · m=0.40</text>
+  <!-- Uniform 14.3% dashed line (y = 250 - 14.29*4.4 = 187.1) -->
+  <line x1="64" y1="187.1" x2="876" y2="187.1" stroke="#94a3b8" stroke-width="1.7" stroke-dasharray="5,3"/>
 
-  <!-- Phase 2: descend (Gem 10.5%, GPT 12.3%, Cons 11.6%) center 238 -->
-  <rect x="198" y="203.5" width="24" height="52.5" rx="3" fill="#3b82f6"/>
-  <rect x="226" y="194.5" width="24" height="61.5" rx="3" fill="#f59e0b"/>
-  <rect x="254" y="198.0" width="24" height="58.0" rx="3" fill="#0f766e"/>
-  <text x="268" y="192.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">11.6%</text>
-  <text x="238" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">descend</text>
-  <text x="238" y="290" text-anchor="middle" font-size="9.5" fill="#94a3b8">11f · m=1.00</text>
+  <!-- 1: approach (G 2.0, Cons 1.75, GPT 1.5) center 122 -->
+  <rect x="85" y="241.2" width="22" height="8.8" rx="3" fill="#93c5fd"/>
+  <rect x="111" y="242.3" width="22" height="7.7" rx="3" fill="#059669"/>
+  <rect x="137" y="243.4" width="22" height="6.6" rx="3" fill="#c4b5fd"/>
+  <text x="122" y="236" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">1.75%</text>
+  <text x="122" y="272" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">approach</text>
 
-  <!-- Phase 3: close (Gem 18.0%, GPT 20.9%, Cons 19.7%) center 354 -->
-  <rect x="314" y="166.0" width="24" height="90.0" rx="3" fill="#3b82f6"/>
-  <rect x="342" y="151.5" width="24" height="104.5" rx="3" fill="#f59e0b"/>
-  <rect x="370" y="157.5" width="24" height="98.5" rx="3" fill="#0f766e"/>
-  <text x="384" y="151.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">19.7%</text>
-  <text x="354" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">close</text>
-  <text x="354" y="290" text-anchor="middle" font-size="9.5" fill="#94a3b8">8f · m=2.00</text>
+  <!-- 2: descend (G 7.0, Cons 5.25, GPT 3.5) center 238 -->
+  <rect x="201" y="219.2" width="22" height="30.8" rx="3" fill="#93c5fd"/>
+  <rect x="227" y="226.9" width="22" height="23.1" rx="3" fill="#059669"/>
+  <rect x="253" y="234.6" width="22" height="15.4" rx="3" fill="#c4b5fd"/>
+  <text x="238" y="213" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">5.25%</text>
+  <text x="238" y="272" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">descend</text>
 
-  <!-- Phase 4: lift (Gem 7.4%, GPT 12.3%, Cons 9.7%) center 470 -->
-  <rect x="430" y="219.0" width="24" height="37.0" rx="3" fill="#3b82f6"/>
-  <rect x="458" y="194.5" width="24" height="61.5" rx="3" fill="#f59e0b"/>
-  <rect x="486" y="207.5" width="24" height="48.5" rx="3" fill="#0f766e"/>
-  <text x="498" y="201.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">9.7%</text>
-  <text x="470" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">lift</text>
-  <text x="470" y="290" text-anchor="middle" font-size="9.5" fill="#94a3b8">11f · m=0.84</text>
+  <!-- 3: close (G 13.0, Cons 15.5, GPT 18.0) center 354 -->
+  <rect x="317" y="192.8" width="22" height="57.2" rx="3" fill="#93c5fd"/>
+  <rect x="343" y="181.8" width="22" height="68.2" rx="3" fill="#059669"/>
+  <rect x="369" y="170.8" width="22" height="79.2" rx="3" fill="#c4b5fd"/>
+  <text x="354" y="164" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">15.5%</text>
+  <text x="354" y="272" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">close</text>
 
-  <!-- Phase 5: transfer (Gem 7.7%, GPT 12.8%, Cons 10.1%) center 586 -->
-  <rect x="546" y="217.5" width="24" height="38.5" rx="3" fill="#3b82f6"/>
-  <rect x="574" y="192.0" width="24" height="64.0" rx="3" fill="#f59e0b"/>
-  <rect x="602" y="205.5" width="24" height="50.5" rx="3" fill="#0f766e"/>
-  <text x="615" y="199.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">10.1%</text>
-  <text x="586" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">transfer</text>
-  <text x="586" y="290" text-anchor="middle" font-size="9.5" fill="#94a3b8">12f · m=0.84</text>
+  <!-- 4: lift (G 8.0, Cons 10.0, GPT 12.0) center 470 -->
+  <rect x="433" y="214.8" width="22" height="35.2" rx="3" fill="#93c5fd"/>
+  <rect x="459" y="206.0" width="22" height="44.0" rx="3" fill="#059669"/>
+  <rect x="485" y="197.2" width="22" height="52.8" rx="3" fill="#c4b5fd"/>
+  <text x="470" y="191" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">10.0%</text>
+  <text x="470" y="272" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">lift</text>
 
-  <!-- Phase 6: align (Gem 19.1%, GPT 11.1%, Cons 14.8%) center 702 -->
-  <rect x="662" y="160.5" width="24" height="95.5" rx="3" fill="#3b82f6"/>
-  <rect x="690" y="200.5" width="24" height="55.5" rx="3" fill="#f59e0b"/>
-  <rect x="718" y="182.0" width="24" height="74.0" rx="3" fill="#0f766e"/>
-  <text x="732" y="175.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f766e">14.8%</text>
-  <text x="702" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">align</text>
-  <text x="702" y="290" text-anchor="middle" font-size="9.5" fill="#94a3b8">9f · m=1.41</text>
+  <!-- 5: transfer (G 5.0, Cons 5.0, GPT 5.0) center 586 -->
+  <rect x="549" y="228.0" width="22" height="22.0" rx="3" fill="#93c5fd"/>
+  <rect x="575" y="228.0" width="22" height="22.0" rx="3" fill="#059669"/>
+  <rect x="601" y="228.0" width="22" height="22.0" rx="3" fill="#c4b5fd"/>
+  <text x="586" y="222" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065f46">5.0%</text>
+  <text x="586" y="272" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">transfer</text>
 
-  <!-- Phase 7: insert (Gem 33.1%, GPT 25.7%, Cons 29.6%) center 818 -->
-  <rect x="778" y="90.5" width="24" height="165.5" rx="3" fill="#3b82f6"/>
-  <rect x="806" y="127.5" width="24" height="128.5" rx="3" fill="#f59e0b"/>
-  <rect x="834" y="108.0" width="24" height="148.0" rx="3" fill="#0f766e"/>
-  <text x="846" y="101.5" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e">29.6%</text>
-  <text x="818" y="276" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">insert</text>
-  <text x="818" y="290" text-anchor="middle" font-size="9.5" fill="#94a3b8">12f · m=2.45</text>
+  <!-- 6: align (G 23.0, Cons 22.5, GPT 22.0) center 702 -->
+  <rect x="665" y="148.8" width="22" height="101.2" rx="3" fill="#93c5fd"/>
+  <rect x="691" y="151.0" width="22" height="99.0" rx="3" fill="#059669"/>
+  <rect x="717" y="153.2" width="22" height="96.8" rx="3" fill="#c4b5fd"/>
+  <text x="702" y="142" text-anchor="middle" font-size="10" font-weight="700" fill="#065f46">22.5%</text>
+  <text x="702" y="272" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">align</text>
 
-  <!-- Concise callout notes -->
-  <text x="354" y="124" text-anchor="middle" font-size="10" font-weight="600" fill="#0f766e">Short 8f grasp closure</text>
-  <text x="354" y="137" text-anchor="middle" font-size="10" fill="#475569">boosted to 19.7%</text>
-  <text x="618" y="80" text-anchor="middle" font-size="10" font-weight="600" fill="#0f766e">Insertion gets nearly 3× the weight</text>
-  <text x="618" y="93" text-anchor="middle" font-size="10" fill="#475569">of equal-length transfer (29.6% vs 10.1%)</text>
+  <!-- 7: insert (G 42.0, Cons 40.0, GPT 38.0) center 818 -->
+  <rect x="781" y="65.2" width="22" height="184.8" rx="3" fill="#93c5fd"/>
+  <rect x="807" y="74.0" width="22" height="176.0" rx="3" fill="#059669"/>
+  <rect x="833" y="82.8" width="22" height="167.2" rx="3" fill="#c4b5fd"/>
+  <text x="818" y="60" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065f46">40.0%</text>
+  <text x="818" y="272" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">insert</text>
 
-  <text x="18" y="156" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90 18 156)">Phase Share P(φ)</text>
-  <text x="470" y="311" text-anchor="middle" font-size="10" fill="#64748b">Labels beneath each phase show median clean duration (16 Hz frames) and geometric-mean consensus multiplier m</text>
+  <text x="18" y="151" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90 18 151)">Phase Share P(φ)</text>
+  <text x="470" y="300" text-anchor="middle" font-size="10.5" fill="#64748b">Zero policy rollouts: blind Gemini + GPT stage-first consensus focuses 62.5% on align &amp; insert and 25.5% on close &amp; lift</text>
 </svg>

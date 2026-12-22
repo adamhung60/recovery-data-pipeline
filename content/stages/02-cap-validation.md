@@ -1,48 +1,48 @@
 ---
-title: 2. Cap Validation & Combined Stress
+title: 2. Physics Cap Tightening
 eyebrow: Stage 2 · Calibration Part A
-subtitle: Before collecting data, we test how far the robot can stray without jamming a part or breaking physics—first one mistake at a time, then all together.
+subtitle: We test how far the robot can stray and still recover cleanly, lowering the shared limits only where tight contact jams.
 ---
 
-## Why Test the Limits?
+## Why Tighten Only Where Physics Jams?
 
-An offset that looks reasonable on paper can wedge a part against a wall or push a joint past its limits once real contact dynamics kick in. Stage 2 checks every proposed mistake limit in simulation before collection begins.
+Open-air motions leave plenty of room for error, while tight contact can jam after a small nudge. Rather than hand-tuning cap tables for every phase, Stage 2 lets the simulator tighten the shared ceilings only where recovery actually breaks down.
 
-Starting from clean scenes where the expert succeeds without backtracking and passes the physical audit, calibration computes a validated fraction $\lambda_{g,\phi}$ for each default-enabled `(phase, group)` pair:
+Starting from clean scenes where the expert succeeds with zero backtracks, calibration computes a retained fraction $\lambda_{g,\phi}$ for each eligible phase-and-group pair. Calibration can only lower a ceiling and never raises it above $\Delta_{\text{global}}(g)$:
 
 :::equation Effective Cap
-\Delta_{\text{eff}} = \lambda_{g,\phi}\,\Delta_{\text{nom}}
+\Delta_{\text{eff}}(g,\phi) = \lambda_{g,\phi}\,\Delta_{\text{global}}(g)
 chips:
-$\Delta_{\text{nom}}$ | Stage 1 nominal cap
-$\lambda_{g,\phi} \in [0, 1]$ | validated fraction (zero disables the pair)
-$\Delta_{\text{eff}}$ | calibrated sampling limit
+$\Delta_{\text{global}}(g)$ | Stage 1 shared global ceiling for control group $g$
+$\lambda_{g,\phi} \in [0, 1]$ | fraction retained after physics testing (zero disables the pair)
+$\Delta_{\text{eff}}(g,\phi)$ | final cap used during data collection
 :::
 
-Both Stage 3 phase-weighting methods reuse these exact validated caps $\Delta_{\text{eff}}$. A coverage check also warns when a non-terminal forward phase of substantial duration has no control groups enabled by default.
+## Step 1 · Single-Axis Tightening
 
-## Testing One Mistake at a Time
+First, we test one mistake direction at a time from full strength downward. Each test checks whether the expert recovers and produces a valid trimmed clip.
 
-We repeat the same mistake at four increasing strengths—25%, 50%, 75%, and 100% of its nominal cap—while holding the scene, timing, direction, and planned duration fixed so error size is the only variable.
+For every eligible `(phase, group)` pair, calibration evaluates five descending scales: **100%, 75%, 55%, 40%, and 25%** of the global ceiling. Every trial applies the disturbance at near-full strength (90% of the tested scale) and counts as passing only if the rollout recovers and the trimmed clip passes all Stage 5 validation checks.
 
-A strength rung fails only if physical violations during the injection window $[t_{\text{start}}, t_{\text{handoff}})$ occur repeatedly (at least two trials and at least one-third of applied trials). Calibration keeps the rung just below the first failure, or disables the pair if the 25% rung fails.
-
-:::callout invariant Single-Group Calibration Rule
-Only repeated physical violations **during injection** can shrink an individual cap. Failed recoveries after handoff or early safety stops never shrink a single-group limit, preventing calibration from quietly deleting hard, high-value recovery states.
+:::callout invariant Single-Axis Tightening Rule
+Keep the highest scale whose valid trimmed recovery pass rate is at least **55%**. If no scale reaches 55%, keep the best-performing scale unless its pass rate falls below **30%**, in which case disable the pair.
 :::
 
-:::diagram assets/diagrams/stage2-cap-ladder.svg Matched single-group ladder tests set per-pair fractions, followed by combined-group stress checks on multi-group phases.
+:::diagram assets/diagrams/stage2-cap-ladder.svg Step 1 tests five descending scales per axis to tighten only where single-axis recovery fails. Step 2 tests realistic multi-group pushes and scales failing phases down together.
 :::
 
-## Testing Mistakes Together
+## Step 2 · Realistic Multi-Group Joint Check
 
-Two errors that are harmless alone can combine in tight contact to wedge a part beyond recovery. For every phase with two or more enabled groups, Stage 2 tests all of them simultaneously at their current caps and flags the phase if:
+Two small errors that are harmless alone can combine in tight contact and wedge a part beyond recovery. Next, Stage 2 tests each phase under the exact combined-push distribution used during collection.
 
-- No trials could be applied.
-- Injection-window violations reach the same failure threshold as on the ladder.
-- At least four trials were applied and none ended in a valid recovery.
+Each joint check disturbs all enabled groups together in 80% of trials and isolates one group in 20%, sampling offset fractions from the collection draw (minimum 5% of cap, gentle downward power 1.15). For any multi-group phase whose valid trimmed recovery pass rate falls below **65%**, calibration shrinks its limits together:
 
-Flagged phases scale all of their enabled caps down together and retest on fresh scenes. Persistent failures stay flagged for engineering review before collection.
+1. Multiply every enabled cap in that phase by **0.80**.
+2. Keep each retained fraction at or above the **25%** floor.
+3. Retest on fresh scenes, repeating for up to two rounds until the phase clears 65%.
 
 ## Example: Round Peg-in-Hole
 
-Across all 15 enabled `(phase, group)` pairs, single-group ladders saw only one isolated violation at full strength, so every pair kept $\lambda_{g,\phi} = 1.0$. All six multi-group phases passed combined stress testing on the first pass. The coverage check flagged only `clear_start`, the initial lift intentionally left undisturbed.
+All 15 enabled `(phase, group)` pairs passed both single-axis tightening and realistic joint checks at 100% of their global ceilings. Zero pairs were tightened and zero were disabled.
+
+The final limits stay at **20 mm** for `XY`, **15 mm** for `Z`, and **9°** for `tilt` across every eligible phase.

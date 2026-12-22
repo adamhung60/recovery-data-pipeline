@@ -9,13 +9,13 @@
 
   <!-- Threshold lines -->
   <line x1="64" y1="92" x2="864" y2="92" stroke="#e11d48" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <text x="858" y="84" text-anchor="end" font-size="11" font-weight="700" fill="#be123c">Hard single-step ceiling (70 N YAM · 40 N LEAP) → Immediate reject</text>
+  <text x="858" y="84" text-anchor="end" font-size="11" font-weight="700" fill="#be123c">Hard single-step ceiling (calibrated to robot) → Immediate reject</text>
 
   <line x1="64" y1="158" x2="864" y2="158" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,3"/>
-  <text x="858" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">Warning threshold (35 N YAM · 20 N LEAP) → Reject if ≥ 4 consecutive steps (0.25 s)</text>
+  <text x="858" y="150" text-anchor="end" font-size="11" font-weight="700" fill="#b45309">Warning threshold (calibrated to robot) → Reject if sustained (≥ 4 steps / 0.25 s)</text>
 
   <line x1="64" y1="184" x2="864" y2="184" stroke="#4338ca" stroke-width="1.2" stroke-dasharray="3,3"/>
-  <text x="858" y="177" text-anchor="end" font-size="10.5" font-weight="600" fill="#4338ca">25 N online injection guard → Early handoff only (episode stays eligible)</text>
+  <text x="858" y="177" text-anchor="end" font-size="10.5" font-weight="600" fill="#4338ca">Online injection guard → Early handoff only (episode stays eligible)</text>
 
   <!-- Axes -->
   <line x1="64" y1="48" x2="64" y2="230" stroke="#94a3b8" stroke-width="1.4"/>
