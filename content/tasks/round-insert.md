@@ -28,7 +28,8 @@ Each mistake direction turns on only where it makes physical sense, and the grip
 
 - **Pause vertical nudges during grasping:** Excluding `Z` during `close_grasp` prevents driving fingers into the table; `Z` resumes in `lift_part`.
 - **Carry slip vs. rim contact:** During Stage 2 cap validation, keeping the 3.5 mm slip guard active on carry phases catches excessive grasp slip while leaving it off at the bore lets realistic rim catches occur.
-- **Stage 3 phase weights:** Multi-axis simulator probes highlight `close_grasp` (32%), `align_above_bore` (31%), and `insert_into_bore` (23%). Policy calibration concentrates 83% on `align_above_bore` and stops early at about 23% of full training. Both keep a 2.9% floor on every other enabled phase.
+- **v4 calibration comparison:** In the v4 study, multi-axis simulator probes highlighted `close_grasp` (32%), `align_above_bore` (31%), and `insert_into_bore` (23%), while policy calibration concentrated 83% on `align_above_bore` (stopping early at about 23% of full training), each keeping a 2.9% uniform floor on other phases.
+- **v4 empirical lesson (88.2% Sim / 77.8% Policy vs. 92.5% v2, 72.0% nominal):** Backward handoffs inside the short 8-step open-air hover (`align_above_bore`) often finished before the peg touched the rim, dropping 90th-percentile handoff force from 12.3 N (v2) to 5.6 N (Sim) and 4.6 N (Policy) and collapsing realign backtracks from 21.9% to 1.1% (Sim) and 0.16% (Policy). Excluding `insert_into_bore` from the alignment failure stage also starved insertion (2.9%) and grasping in policy calibration (21 vs. 6 grasp failures). Future insertion runs should anchor handoffs directly inside rim contact (`insert_into_bore`), group `align_above_bore` + `insert_into_bore` + `lift_for_realign` together, and enforce a minimum effective grasp mix ($\ge 0.85\times$ nominal).
 
 ## Visual Walkthrough
 

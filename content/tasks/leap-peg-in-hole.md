@@ -29,6 +29,7 @@ Separating arm transport from coordinated finger spread keeps high-DoF disturban
 - **Palm-frame tripod aperture:** During `approach` and `close`, one coupled aperture command spreads or closes all three fingertips radially in the palm frame; from `lift` onward, direct aperture disturbances stop while palm perturbations still challenge grasp stability.
 - **Multi-axis tilt sensitivity:** Multi-axis simulator probes catch critical palm-tilt fragility during `seat` without training a policy first, whereas policy calibration waits until about 58% of full training before its failure distribution stabilizes.
 - **Full-state dexterous trimming:** Requiring finger joint positions, palm pose, and peg position and tilt to match the clean twin prevents premature trimming when the peg sits crookedly inside the tripod grasp.
+- **v4 empirical outcome (97.5% new high):** Because LEAP grouped `refine` and `seat` together in failure classification, policy calibration preserved real rim-contact recovery and reached **97.5%** across 400 unseen resets (beating v4 Multi-Axis Sim at **95.0%**, v2 at **96.2%**, and clean nominal at **73.2%**).
 
 ## Visual Walkthrough
 

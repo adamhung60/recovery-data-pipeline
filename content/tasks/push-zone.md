@@ -28,7 +28,8 @@ Because the block is pushed rather than held, vertical nudges pause before table
 
 - **No vertical nudges while pushing:** Excluding `Z` during `push` prevents jamming the tool into the table, while `XY` and tool-heading `yaw` remain active.
 - **Steer first, back off if stuck:** During `push`, the expert steers continuously to cancel cross-track drift and triggers `reposition` only if the block stalls without closing distance to the target.
-- **Fast policy calibration:** Because baseline success is already high on the first evaluation checkpoint, Stage 3 policy calibration stops early at about 21% of full training.
+- **Fast v4 policy calibration:** Because baseline success is already high on the first evaluation checkpoint, v4 policy calibration stopped early at about 21% of full training.
+- **v4 empirical outcome:** Across 400 unseen resets per arm, Multi-Axis Sim matched the **99.0%** v2 ceiling (396/400) and Policy-Calibrated finished just below it at **98.5%** (394/400)—both well above **91.5%** clean nominal.
 
 ## Visual Walkthrough
 

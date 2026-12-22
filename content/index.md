@@ -44,6 +44,6 @@ Stages 1–6 follow one running example—**Round Peg-in-Hole**—on a fixed sce
 
 ## Benchmark Tasks
 
-See how the [four benchmark tasks](tasks/index.html) adapt the same six-stage pipeline across different robots, object shapes, and contact regimes.
+See how the [four benchmark tasks](tasks/index.html) adapt the same six-stage pipeline across different robots, object shapes, and contact regimes—along with a summary of the 18-run v4 study and its key lessons.
 
 :::task-cards
