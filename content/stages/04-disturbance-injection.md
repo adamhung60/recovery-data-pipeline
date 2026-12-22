@@ -40,10 +40,6 @@ $\Delta_{g,\max}$ | peak offset vector: downward-biased fraction × tightest $\D
 
 Ramping strictly over each group's allowed suffix avoids mid-ramp cliffs and prevents pushing into disallowed phases. At $t_{\text{handoff}}$, control returns immediately with **no ramp-back**—the expert must recover from wherever the robot ended up.
 
-:::callout note Anchor Inside Real Contact
-Handoff-anchored ramping prevents spillover across short grasping phases, but targeting a brief open-air hover right before contact can finish the push while the object is still floating. For tight contact tasks, include handoffs inside the actual contact phase so the policy sees real contact jams and learns how to escape them.
-:::
-
 :::diagram assets/diagrams/stage4-profiles.svg Left: smoothstep rise to peak error with immediate handoff and no ramp-back (early guard stops end below peak). Right: downward-biased magnitude draw favoring moderate mistakes over extremes.
 :::
 

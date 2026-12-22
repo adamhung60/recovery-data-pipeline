@@ -62,10 +62,6 @@ Before spending compute collecting thousands of clips, a mandatory **pilot verif
 
 Full data collection launches only after the pilot batch passes the gate.
 
-:::callout note Lesson for Contact-Rich Tasks
-On insertion and tight-contact tasks, also inspect pilot handoff contact forces and recovery backtrack rates—confirming that disturbances actually create real contact jams to recover from rather than ending in mid-air.
-:::
-
 ## Example: Round Peg-in-Hole
 
 The accepted recovery below bumps the bore rim at 27.8 N—well within normal contact limits. The rejected rollout peaks at only 16.9 N, but that contact is a single severe forbidden collision. Which bodies collide matters as much as how hard they push.
