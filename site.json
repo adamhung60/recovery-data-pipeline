@@ -1,6 +1,6 @@
 {
   "title": "Recovery & Diverse Data",
-  "tagline": "Plain-English guide to generating recovery data, diverse demonstrations, and early policy results across four contact-rich manipulation tasks.",
+  "tagline": "Concise guide to our recovery data pipeline, diverse demonstration pipeline, their combination, and early policy results.",
   "sections": [
     {
       "group": "Project Summary",
@@ -18,51 +18,20 @@
       "group": "Recovery Pipeline",
       "items": [
         {
-          "slug": "recovery/index",
-          "source": "content/recovery/index.md",
-          "output": "recovery/index.html",
-          "nav_title": "Overview",
-          "skip_card": true
+          "slug": "recovery/overview",
+          "source": "content/recovery/overview.md",
+          "output": "recovery/overview.html",
+          "nav_title": "Overview & Videos",
+          "badge": "Overview",
+          "card_summary": "What recovery data does, how a single clip is structured, and slow-motion examples across all four tasks."
         },
         {
-          "slug": "recovery/01-safe-push-sizes",
-          "source": "content/recovery/01-safe-push-sizes.md",
-          "output": "recovery/01-safe-push-sizes.html",
-          "nav_title": "1. Safe Push Sizes",
-          "badge": "Step 1",
-          "card_summary": "Split each task into 10 equal time slices with no stage labels and climb one 4-step push ladder in every robot direction."
-        },
-        {
-          "slug": "recovery/02-when-to-push",
-          "source": "content/recovery/02-when-to-push.md",
-          "output": "recovery/02-when-to-push.html",
-          "nav_title": "2. When to Push",
-          "badge": "Step 2",
-          "card_summary": "Focus extra pushes where Step 1 caused retries (No-Policy) or right where a clean-demo policy actually slips (Policy-Guided)."
-        },
-        {
-          "slug": "recovery/03-pushing-off-course",
-          "source": "content/recovery/03-pushing-off-course.md",
-          "output": "recovery/03-pushing-off-course.html",
-          "nav_title": "3. Pushing Off Course",
-          "badge": "Step 3",
-          "card_summary": "Pick position, rotation, and gripper nudges separately, ease off course over 0.25 to 0.75 seconds, and hand full control right back."
-        },
-        {
-          "slug": "recovery/04-filtering-bad-clips",
-          "source": "content/recovery/04-filtering-bad-clips.md",
-          "output": "recovery/04-filtering-bad-clips.html",
-          "nav_title": "4. Filtering Bad Clips",
-          "badge": "Step 4",
-          "card_summary": "Drop failed runs, physics red flags, freezes, and fake prying against locked parts while keeping genuine rim-jam escapes."
-        },
-        {
-          "slug": "recovery/05-trimming-and-dataset",
-          "source": "content/recovery/05-trimming-and-dataset.md",
-          "output": "recovery/05-trimming-and-dataset.html",
-          "nav_title": "5. Trimming & Dataset",
-          "badge": "Step 5",
-          "card_summary": "Hide the artificial push, trim once full motion rejoins the clean twin, match camera lighting, and mix 50/50 with clean demos."
+          "slug": "recovery/method",
+          "source": "content/recovery/method.md",
+          "output": "recovery/method.html",
+          "nav_title": "Method",
+          "badge": "Method",
+          "card_summary": "All five steps on one page: safe push sizes, when to push, smooth ramps, filtering bad clips, and 50/50 dataset packing."
         }
       ]
     },
@@ -70,43 +39,33 @@
       "group": "Diverse Demo Pipeline",
       "items": [
         {
-          "slug": "diverse/index",
-          "source": "content/diverse/index.md",
-          "output": "diverse/index.html",
-          "nav_title": "Overview & Overlays",
-          "skip_card": true
+          "slug": "diverse/overview",
+          "source": "content/diverse/overview.md",
+          "output": "diverse/overview.html",
+          "nav_title": "Overview & Videos",
+          "badge": "Overview",
+          "card_summary": "Why one stiff path is not enough, plus four-task branching overlay videos showing diverse runs from the same layout."
         },
         {
-          "slug": "diverse/01-physics-segmentation",
-          "source": "content/diverse/01-physics-segmentation.md",
-          "output": "diverse/01-physics-segmentation.html",
-          "nav_title": "1. Reading the Task from Physics",
-          "badge": "Step 1",
-          "card_summary": "Run one silent dry-run and split free moves from contact segments purely from forces and object motion, with zero task code."
-        },
+          "slug": "diverse/method",
+          "source": "content/diverse/method.md",
+          "output": "diverse/method.html",
+          "nav_title": "Method",
+          "badge": "Method",
+          "card_summary": "One-page walkthrough of physics segmentation, directional auto-calibration, virtual-frame execution, and realism gates."
+        }
+      ]
+    },
+    {
+      "group": "Combining Both",
+      "items": [
         {
-          "slug": "diverse/02-auto-calibration",
-          "source": "content/diverse/02-auto-calibration.md",
-          "output": "diverse/02-auto-calibration.html",
-          "nav_title": "2. Auto-Calibrating Safe Ranges",
-          "badge": "Step 2",
-          "card_summary": "Climb separate plus and minus ladders on each segment so asymmetric obstacles are capped automatically, then tighten jointly."
-        },
-        {
-          "slug": "diverse/03-sampling-and-execution",
-          "source": "content/diverse/03-sampling-and-execution.md",
-          "output": "diverse/03-sampling-and-execution.html",
-          "nav_title": "3. Smooth Branches & Gates",
-          "badge": "Step 3",
-          "card_summary": "Sample curved arcs, grasp offsets, and decoupled timing, execute smoothly in a virtual frame, and verify nine realism gates."
-        },
-        {
-          "slug": "diverse/04-diverse-plus-recovery",
-          "source": "content/diverse/04-diverse-plus-recovery.md",
-          "output": "diverse/04-diverse-plus-recovery.html",
-          "nav_title": "4. Diverse Demos + Recovery",
-          "badge": "Step 4",
-          "card_summary": "Treat each diverse demo as its own clean twin so recoveries fix the active diverse grasp instead of snapping back to the original path."
+          "slug": "combined/index",
+          "source": "content/combined/index.md",
+          "output": "combined/index.html",
+          "nav_title": "Diverse Demos + Recovery",
+          "badge": "Composition",
+          "card_summary": "Running recovery directly on top of diverse demos so the robot fixes its active diverse grasp instead of snapping back."
         }
       ]
     },
@@ -126,7 +85,7 @@
           "output": "results/in-distribution-sr.html",
           "nav_title": "In-Distribution Success Rate",
           "badge": "Experiment 1",
-          "card_summary": "Single-scene policy success rate with versus without recovery data at the exact same 1,000-demo training-window budget."
+          "card_summary": "Closed-loop success rate with versus without recovery data at the exact same 1,000-demo training-window budget."
         },
         {
           "slug": "results/full-dr-upcoming",
@@ -144,55 +103,7 @@
           "nav_title": "Diverse Demos + Recovery Training",
           "badge": "Coming Soon",
           "coming_soon": true,
-          "card_summary": "Evaluating policies trained on diverse human-like demonstrations combined with diverse recovery clips."
-        }
-      ]
-    },
-    {
-      "group": "Benchmark Tasks",
-      "items": [
-        {
-          "slug": "tasks/index",
-          "source": "content/tasks/index.md",
-          "output": "tasks/index.html",
-          "nav_title": "Four Benchmark Tasks",
-          "skip_card": true
-        },
-        {
-          "slug": "tasks/round-insert",
-          "source": "content/tasks/round-insert.md",
-          "output": "tasks/round-insert.html",
-          "nav_title": "Round Peg-in-Hole",
-          "task_id": "round_insert",
-          "robot": "YAM 6-DoF Arm + Parallel Jaws",
-          "card_summary": "Pick up a round peg and insert it straight into a tight hole; rim catches require lifting clear and re-centering."
-        },
-        {
-          "slug": "tasks/push-zone",
-          "source": "content/tasks/push-zone.md",
-          "output": "tasks/push-zone.html",
-          "nav_title": "Planar Push-to-Zone",
-          "task_id": "push_zone",
-          "robot": "YAM 6-DoF Arm + Closed Pusher",
-          "card_summary": "Slide a block across the table into a target circle without grasping it, correcting heading when it spins off-center."
-        },
-        {
-          "slug": "tasks/nut-on-bolt",
-          "source": "content/tasks/nut-on-bolt.md",
-          "output": "tasks/nut-on-bolt.html",
-          "nav_title": "Hex Nut Threading",
-          "task_id": "nut_on_bolt",
-          "robot": "YAM 6-DoF Arm + Parallel Jaws",
-          "card_summary": "Seat a six-sided nut onto a steel bolt, turn it one stroke, release and unwind the wrist, regrip, and thread it down."
-        },
-        {
-          "slug": "tasks/leap-peg-in-hole",
-          "source": "content/tasks/leap-peg-in-hole.md",
-          "output": "tasks/leap-peg-in-hole.html",
-          "nav_title": "LEAP Dexterous Peg-in-Hole",
-          "task_id": "leap_peg_in_hole",
-          "robot": "xArm7 + 16-DoF LEAP Hand (23 DoF)",
-          "card_summary": "Pinch a peg with three robotic fingers, carry it to a hole, and seat it while keeping palm motion and grip width separate."
+          "card_summary": "Evaluating policies trained on diverse demonstrations combined with diverse recovery clips."
         }
       ]
     }

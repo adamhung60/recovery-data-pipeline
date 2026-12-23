@@ -1,18 +1,16 @@
-# Recovery & Diverse Data Pipelines
+# Recovery & Diverse Data
 
-A self-contained, multi-page plain-English website documenting our manipulation data pipelines and controlled experiment results across four contact-rich MuJoCo tasks.
+A concise, plain-English website documenting our recovery data pipeline, diverse demonstration pipeline, how they combine, and our early policy results across four manipulation tasks.
 
-## Sections
+## Structure
 
 1. **Project Summary** — Motivation, objectives, and benchmark overview.
-2. **Recovery Pipeline** — Five-step method for generating, filtering, trimming, and packing recovery demonstrations, with slow-motion video examples.
-3. **Diverse Demo Pipeline** — Four-step physics-segmented method (`Black-Box v4`) for generating human-like demonstrations and combining them with recovery, with branching overlay videos.
-4. **Experiment Results** — Early single-scene in-distribution success rate comparison with versus without recovery data (with placeholders for upcoming full-DR and diverse-data campaigns).
-5. **Benchmark Tasks** — Concise reference cards for Round Peg-in-Hole, Planar Push-to-Zone, Hex Nut Threading, and LEAP Dexterous Peg-in-Hole.
+2. **Recovery Pipeline** — Overview + video examples, followed by one continuous Method page.
+3. **Diverse Demo Pipeline** — Overview + branching overlay videos, followed by one continuous Method page.
+4. **Combining Both** — Dedicated page explaining Diverse Demos + Recovery composition with overlay videos.
+5. **Experiment Results** — Early in-distribution success rate comparison with versus without recovery data.
 
 ## Local Build & Preview
-
-Zero third-party build dependencies are required (Python 3.10+ standard library only):
 
 ```bash
 python3 scripts/build.py
