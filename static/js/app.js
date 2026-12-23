@@ -247,17 +247,21 @@
   }
 
   function mountVideoGallery(el, spec, rootPrefix) {
+    const auto = spec.autoplay ? " autoplay" : "";
     const cards = (spec.items || [])
-      .map(
-        (it) =>
+      .map((it) => {
+        const poster = it.poster ? ` poster="${joinPath(rootPrefix, it.poster)}"` : "";
+        const badgeCls = it.status || "info";
+        return (
           `<div class="vg-card">` +
-          `<video muted playsinline loop controls preload="metadata" src="${joinPath(rootPrefix, it.src)}"></video>` +
+          `<video muted playsinline loop${auto} controls preload="metadata"${poster} src="${joinPath(rootPrefix, it.src)}"></video>` +
           `<div class="vg-meta">` +
-          `<span class="vg-badge ${it.status || "accepted"}">${it.badge || it.status || "Example"}</span>` +
+          `<span class="vg-badge ${badgeCls}">${it.badge || it.status || "Example"}</span>` +
           `<div class="vg-title">${it.title}</div>` +
           `<p class="vg-desc">${it.description || ""}</p>` +
           `</div></div>`
-      )
+        );
+      })
       .join("");
     el.innerHTML = `<div class="vg-grid">${cards}</div>`;
   }

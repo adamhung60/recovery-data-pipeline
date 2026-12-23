@@ -1,0 +1,37 @@
+{
+  "autoplay": true,
+  "items": [
+    {
+      "badge": "Round Peg-in-Hole",
+      "status": "accepted",
+      "title": "Rejoins Diverse Branch (0.8 mm vs 27.1 mm Original)",
+      "src": "assets/diverse/round_insert_rec.mp4",
+      "poster": "assets/diverse/round_insert_rec.png",
+      "description": "Cyan is the undisturbed diverse rollout, red is the 17.1 mm push, and green is the recovery. The arm lifts, fixes the mistake, and rejoins its own cyan diverse path instead of snapping back to the gold original path."
+    },
+    {
+      "badge": "Planar Push-to-Zone",
+      "status": "accepted",
+      "title": "Rejoins Diverse Branch (3.2 mm vs 35.0 mm Original)",
+      "src": "assets/diverse/push_zone_rec.mp4",
+      "poster": "assets/diverse/push_zone_rec.png",
+      "description": "After a 13.1 mm off-course push during the approach, the expert smoothly corrects back onto its curved cyan diverse path rather than jumping 35 mm back to the stiff gold line."
+    },
+    {
+      "badge": "Hex Nut Threading",
+      "status": "accepted",
+      "title": "Rejoins Diverse Branch (0.6 mm vs 7.0 mm Original)",
+      "src": "assets/diverse/nut_on_bolt_rec.mp4",
+      "poster": "assets/diverse/nut_on_bolt_rec.png",
+      "description": "Even during delicate nut alignment with a 13.5 mm push and a full retry, the arm keeps its diverse grasp offset intact and finishes right on its cyan diverse twin."
+    },
+    {
+      "badge": "LEAP Dexterous Hand",
+      "status": "accepted",
+      "title": "Rejoins Diverse Branch (3.8 mm vs 30.9 mm Original)",
+      "src": "assets/diverse/leap_peg_in_hole_rec.mp4",
+      "poster": "assets/diverse/leap_peg_in_hole_rec.png",
+      "description": "After a 15.6 mm palm push on the 23-DoF hand, the controller preserves its rotated three-finger tripod grasp and rejoins its own diverse path within 3.8 mm."
+    }
+  ]
+}

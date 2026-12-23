@@ -133,45 +133,43 @@ def render_markdown(
         seen_ids[base] = cnt + 1
         return base if cnt == 0 else f"{base}-{cnt}"
 
-    def render_stage_cards() -> str:
-        stage_group = next((g for g in site["sections"] if g["group"] == "Pipeline Stages"), None)
-        if not stage_group:
+    def render_section_cards(group_name: str, grid_cols: str = "") -> str:
+        group = next((g for g in site["sections"] if g["group"] == group_name), None)
+        if not group:
             return ""
         cards = []
-        for item in stage_group["items"]:
-            href = rel_url(current_output, item["output"])
-            badge = html.escape(item.get("badge", ""))
+        for item in group["items"]:
+            if item.get("skip_card") or item["output"] == current_output:
+                continue
+            badge = html.escape(item.get("badge") or item.get("robot") or "")
             title = html.escape(item["nav_title"])
             summary = html.escape(item.get("card_summary", ""))
-            cards.append(
-                f'<a class="nav-card" href="{href}">'
-                f'<div class="nav-card-badge">{badge}</div>'
-                f'<div class="nav-card-title">{title}</div>'
-                f'<p class="nav-card-desc">{summary}</p>'
-                f'</a>'
-            )
-        return '<div class="card-grid">' + "".join(cards) + "</div>"
+            badge_html = f'<div class="nav-card-badge">{badge}</div>' if badge else ""
+            if item.get("coming_soon"):
+                cards.append(
+                    f'<div class="nav-card coming-soon">'
+                    f'{badge_html}'
+                    f'<div class="nav-card-title">{title}</div>'
+                    f'<p class="nav-card-desc">{summary}</p>'
+                    f'</div>'
+                )
+            else:
+                href = rel_url(current_output, item["output"])
+                cards.append(
+                    f'<a class="nav-card" href="{href}">'
+                    f'{badge_html}'
+                    f'<div class="nav-card-title">{title}</div>'
+                    f'<p class="nav-card-desc">{summary}</p>'
+                    f'</a>'
+                )
+        extra_cls = f" {grid_cols}" if grid_cols else ""
+        return f'<div class="card-grid{extra_cls}">' + "".join(cards) + "</div>"
+
+    def render_stage_cards() -> str:
+        return render_section_cards("Recovery Pipeline")
 
     def render_task_cards() -> str:
-        task_group = next((g for g in site["sections"] if g["group"] == "Tasks Reference"), None)
-        if not task_group:
-            return ""
-        cards = []
-        for item in task_group["items"]:
-            if "task_id" not in item:
-                continue
-            href = rel_url(current_output, item["output"])
-            robot = html.escape(item.get("robot", ""))
-            title = html.escape(item["nav_title"])
-            summary = html.escape(item.get("card_summary", ""))
-            cards.append(
-                f'<a class="nav-card task-card" href="{href}">'
-                f'<div class="nav-card-badge">{robot}</div>'
-                f'<div class="nav-card-title">{title}</div>'
-                f'<p class="nav-card-desc">{summary}</p>'
-                f'</a>'
-            )
-        return '<div class="card-grid card-grid-2">' + "".join(cards) + "</div>"
+        return render_section_cards("Benchmark Tasks", "card-grid-2")
 
     def render_directive(header: str, inner_lines: list[str]) -> str:
         parts = header.split(None, 2)
@@ -183,6 +181,12 @@ def render_markdown(
             return render_stage_cards()
         if kind == "task-cards":
             return render_task_cards()
+        if kind == "section-cards":
+            grp = (arg1 + (" " + arg2 if arg2 else "")).strip()
+            return render_section_cards(grp)
+        if kind == "section-cards-2":
+            grp = (arg1 + (" " + arg2 if arg2 else "")).strip()
+            return render_section_cards(grp, "card-grid-2")
 
         if kind == "equation":
             # Supports display math followed by optional `chips:` lines (`symbol | meaning`)
@@ -257,20 +261,54 @@ def render_markdown(
             src = arg1.strip()
             caption = arg2.strip() or "\n".join(inner_lines).strip()
             asset_disk = ROOT / src
-            if asset_disk.is_file() and src.endswith(".svg"):
-                # Embed clean responsive <img> or inline SVG
-                svg_rel = rel_url(current_output, src)
-                body_html = f'<img class="diagram-img" src="{svg_rel}" alt="{html.escape(caption)}" loading="lazy" />'
+            if asset_disk.is_file() and src.lower().endswith((".svg", ".png", ".jpg", ".jpeg", ".webp")):
+                img_rel = rel_url(current_output, src)
+                body_html = f'<img class="diagram-img" src="{img_rel}" alt="{html.escape(caption)}" loading="lazy" />'
             else:
                 body_html = (
                     f'<div class="media-placeholder">'
-                    f'<div class="placeholder-tag">Planned SVG Diagram</div>'
+                    f'<div class="placeholder-tag">Planned Diagram</div>'
                     f'<div class="placeholder-title">{html.escape(caption or src)}</div>'
-                    f'<div class="placeholder-sub">To be rendered after pipeline sync · <code>{html.escape(src)}</code></div>'
+                    f'<div class="placeholder-sub">Asset pending · <code>{html.escape(src)}</code></div>'
                     f'</div>'
                 )
             cap_html = f'<figcaption>{inline.render(caption)}</figcaption>' if caption else ""
             return f'<figure class="doc-figure diagram-figure">{body_html}{cap_html}</figure>'
+
+        if kind == "video":
+            src = arg1.strip()
+            poster = ""
+            cap_lines: list[str] = []
+            if arg2.strip():
+                cap_lines.append(arg2.strip())
+            for ln in inner_lines:
+                s = ln.strip()
+                if s.lower().startswith("poster:"):
+                    poster = s.split(":", 1)[1].strip()
+                elif s:
+                    cap_lines.append(s)
+            caption = " ".join(cap_lines).strip()
+            asset_disk = ROOT / src
+            if asset_disk.is_file():
+                vid_rel = rel_url(current_output, src)
+                poster_attr = ""
+                if poster and (ROOT / poster).is_file():
+                    poster_attr = f' poster="{html.escape(rel_url(current_output, poster))}"'
+                body_html = (
+                    f'<div class="standalone-video">'
+                    f'<video muted playsinline loop autoplay controls preload="metadata"{poster_attr} src="{html.escape(vid_rel)}"></video>'
+                    f'</div>'
+                )
+            else:
+                body_html = (
+                    f'<div class="media-placeholder media-placeholder-video">'
+                    f'<div class="placeholder-tag">Video Example</div>'
+                    f'<div class="placeholder-title">{html.escape(caption or src)}</div>'
+                    f'<div class="placeholder-sub">Asset pending · <code>{html.escape(src)}</code></div>'
+                    f'</div>'
+                )
+            cap_html = f'<figcaption>{inline.render(caption)}</figcaption>' if caption else ""
+            return f'<figure class="doc-figure media-figure">{body_html}{cap_html}</figure>'
 
         if kind in {"video-sync", "video-triptych", "video-gallery"}:
             spec_path = arg1.strip()
@@ -310,8 +348,8 @@ def render_markdown(
             i += 1
             continue
 
-        # Self-closing single-line directives (:::stage-cards, :::task-cards)
-        if stripped in {":::stage-cards", ":::task-cards"}:
+        # Self-closing single-line directives
+        if stripped in {":::stage-cards", ":::task-cards"} or stripped.startswith((":::section-cards ", ":::section-cards-2 ")):
             out.append(render_directive(stripped[3:], []))
             i += 1
             continue
@@ -485,6 +523,8 @@ def render_page_html(
     for section in site["sections"]:
         links = []
         for nav_item in section["items"]:
+            if nav_item.get("coming_soon"):
+                continue
             href = rel_url(cur_out, nav_item["output"])
             active = " active" if nav_item["slug"] == item["slug"] else ""
             links.append(f'<li><a class="nav-link{active}" href="{href}">{html.escape(nav_item["nav_title"])}</a></li>')
@@ -609,7 +649,7 @@ def render_page_html(
     <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
       <div class="search-input-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="searchInput" placeholder="Search stages, equations, tasks..." autocomplete="off" />
+        <input type="text" id="searchInput" placeholder="Search pages, pipelines, results..." autocomplete="off" />
         <button class="search-esc" id="searchClose">Esc</button>
       </div>
       <div class="search-results" id="searchResults"></div>
@@ -639,7 +679,7 @@ def build() -> None:
 
     # Flatten ordered page list for prev/next pagination
     flat_items: list[dict[str, Any]] = [
-        item for section in site["sections"] for item in section["items"]
+        item for section in site["sections"] for item in section["items"] if not item.get("coming_soon")
     ]
 
     search_index: list[dict[str, str]] = []

@@ -1,0 +1,37 @@
+{
+  "autoplay": true,
+  "items": [
+    {
+      "badge": "Round Peg-in-Hole",
+      "status": "info",
+      "title": "Curved Approaches & Varied Grip Angles",
+      "src": "assets/diverse/round_insert_fan.mp4",
+      "poster": "assets/diverse/round_insert_fan.png",
+      "description": "Gold path: original stiff expert (7.3 s). Cyan, magenta, and green ghosts: 3 farthest-apart Black-box v4 runs from the exact same starting layout, fanning out in approach angle, height, grasp yaw, and speed (32/32 clean pass)."
+    },
+    {
+      "badge": "Planar Push-to-Zone",
+      "status": "info",
+      "title": "Wide Sweeping Reaches & Contact Angles",
+      "src": "assets/diverse/push_zone_fan.mp4",
+      "poster": "assets/diverse/push_zone_fan.png",
+      "description": "From the exact same block and target circle, branches sweep around from different sides and heights before lining up cleanly behind the block to push it home (31/32 clean pass)."
+    },
+    {
+      "badge": "Hex Nut Threading",
+      "status": "info",
+      "title": "Two-Stroke Threading with Free-Space Arcs",
+      "src": "assets/diverse/nut_on_bolt_fan.mp4",
+      "poster": "assets/diverse/nut_on_bolt_fan.png",
+      "description": "The pipeline automatically detects both contact epochs and the empty reset gap between strokes, bending each approach and reset arc without hitting the steel stud (32/32 clean pass)."
+    },
+    {
+      "badge": "LEAP Dexterous Hand",
+      "status": "info",
+      "title": "23-DoF Elbow Swivel & Finger Spread",
+      "src": "assets/diverse/leap_peg_in_hole_fan.mp4",
+      "poster": "assets/diverse/leap_peg_in_hole_fan.png",
+      "description": "Combines curved palm paths, rotated three-finger tripod grasps up to ±72 degrees, varied fingertip spreads, and 7-DoF elbow swivel while keeping the peg cleanly in view (31/32 clean pass)."
+    }
+  ]
+}

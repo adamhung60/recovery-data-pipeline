@@ -500,6 +500,21 @@ tr:last-child td { border-bottom: 0; }
   color: var(--text-muted);
 }
 
+.nav-card.coming-soon {
+  border-style: dashed;
+  background: var(--bg-subtle);
+  box-shadow: none;
+  opacity: 0.82;
+}
+.nav-card.coming-soon:hover {
+  border-color: var(--border);
+  transform: none;
+  box-shadow: none;
+}
+.nav-card.coming-soon .nav-card-badge {
+  color: var(--text-faint);
+}
+
 /* Figures, Diagrams, and Interactive Media */
 .doc-figure {
   margin: 26px 0 30px;
@@ -687,8 +702,22 @@ tr:last-child td { border-bottom: 0; }
   border-radius: 999px;
   margin-bottom: 6px;
 }
+.standalone-video {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0b0f17;
+  box-shadow: var(--shadow-sm);
+}
+.standalone-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .vg-badge.accepted { background: var(--teal-soft); color: var(--teal); }
 .vg-badge.rejected { background: var(--rose-soft); color: var(--rose); }
+.vg-badge.info { background: var(--accent-soft); color: var(--accent); }
 .vg-title { font-size: 14.5px; font-weight: 650; margin-bottom: 4px; }
 .vg-desc { font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5; }
 

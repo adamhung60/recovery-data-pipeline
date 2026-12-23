@@ -1,6 +1,14 @@
-# Recovery Data Pipeline — Technical Reference
+# Recovery & Diverse Data Pipelines
 
-A self-contained, multi-page technical documentation website explaining the end-to-end simulation pipeline for generating disturbance-recovery manipulation data.
+A self-contained, multi-page plain-English website documenting our manipulation data pipelines and controlled experiment results across four contact-rich MuJoCo tasks.
+
+## Sections
+
+1. **Project Summary** — Motivation, objectives, and benchmark overview.
+2. **Recovery Pipeline** — Five-step method for generating, filtering, trimming, and packing recovery demonstrations, with slow-motion video examples.
+3. **Diverse Demo Pipeline** — Four-step physics-segmented method (`Black-Box v4`) for generating human-like demonstrations and combining them with recovery, with branching overlay videos.
+4. **Experiment Results** — Early single-scene in-distribution success rate comparison with versus without recovery data (with placeholders for upcoming full-DR and diverse-data campaigns).
+5. **Benchmark Tasks** — Concise reference cards for Round Peg-in-Hole, Planar Push-to-Zone, Hex Nut Threading, and LEAP Dexterous Peg-in-Hole.
 
 ## Local Build & Preview
 
@@ -12,11 +20,3 @@ python3 -m http.server 8080 --directory dist
 ```
 
 Then open `http://localhost:8080`.
-
-## Structure
-
-- `content/` — Clean Markdown pages with semantic directives for equations, diagrams, pseudocode, and synchronized video-timeline players.
-- `static/` — Design system CSS and vanilla JS (theme toggle, scrollspy TOC, instant client-side search, interactive synchronized video-timeline player).
-- `assets/` — Custom SVG diagrams, empirical plots, high-resolution simulation videos, and synchronized telemetry JSON files.
-- `scripts/build.py` — Zero-dependency static site builder compiling everything into `dist/`.
-- `site.json` — Navigation hierarchy and site configuration.

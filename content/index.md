@@ -1,53 +1,49 @@
 ---
-title: Recovery Data Pipeline
-eyebrow: Method Reference
-subtitle: Recovery data shows a robot how to get back on track after a mistake.
+title: Project Summary
+eyebrow: Overview
+subtitle: Teaching robots to manipulate tightly fitting objects reliably by generating realistic recovery clips and diverse human-like demonstrations in simulation.
 ---
 
-## Why Recovery Data Is Hard
+## Bottom Line
 
-A robot trained only on flawless runs never learns what to do when something goes slightly wrong. Creating useful mistakes in simulation takes careful control.
+Robots trained only on perfect, repetitive demonstrations break down as soon as reality is slightly off. We build two simple, physics-driven simulation pipelines that fix both halves of the problem without hand-tuned task rules:
 
-A live controller fights back against random nudges right away, while unchecked pushes jam the physics. Picking disturbance times at random misses brief, delicate contact moments, and keeping whole episodes buries the short correction inside ordinary motion.
+1. A **Recovery Pipeline** that pushes a simulated robot smoothly off course and records how an expert fixes the mistake.
+2. A **Diverse Demo Pipeline** that turns one stiff scripted expert into a wide fan of smooth, human-like approaches, grips, and rhythms.
 
-## How the Six Stages Work
+In our first controlled experiment across four contact-rich tasks, swapping half of the clean training data for recovery clips lifted average policy success from **70.1% to 84.4%** at the exact same total data budget.
 
-First, we decide how far each movement can safely stray and which parts of the task need the most practice. Then we inject controlled mistakes backward from the target moment, audit the recoveries, and pack them evenly with normal demonstrations.
-
-1. **Reactive Expert & Control Groups:** One state-aware expert handles both normal motion and single-backtrack recovery under six design rules, while disjoint control groups start from shared realistic ceilings per axis.
-2. **Physics Cap Tightening:** Simulation tests each control group alone and in realistic combinations, tightening ceilings downward only where tight contact genuinely requires it.
-3. **Stage-First Phase Budget:** Gemini and GPT independently read clean-run physics statistics and the expert code, divide 100% across major physical stages first, and average their phase budgets with zero policy rollouts.
-4. **Handoff-Anchored Ramp-and-Hold:** Sample a target phase and handoff step, step backward 6 to 12 control steps, ramp the offset smoothly over 55% of the allowed stretch, and hold peak error into handoff.
-5. **Validation & Pilot Gate:** Audit contact forces, physical validity, and a 48-step active recovery ceiling, and require a headless pilot batch to pass automated checks before full collection and rendering.
-6. **Trimming & 50/50 Packing:** Trim each clip using full-state clean-twin re-convergence plus one action chunk, then pack whole clean demonstrations and trimmed clips directly to a 50/50 window split.
-
-:::callout note Anatomy of One Trial
-Every trial replays part of a clean run with one deliberate mistake so we can isolate the correction:
-
-- **Clean twin:** One undisturbed run per scene with zero backtracks, saving simulator state and pre-IK commands at every step.
-- **Ramp and hold $[t_{\text{start}}, t_{\text{handoff}})$:** Pick $t_{\text{handoff}}$ inside the target phase, count backward 6 to 12 steps to $t_{\text{start}} = \max(0, t_{\text{handoff}} - h)$, ramp smoothly over the first 55% of each group's allowed stretch, and hold peak error for the remaining 45%.
-- **Handoff $t_{\text{handoff}}$:** Control returns immediately to the live expert with no ramp-back.
-- **Trimmed clip $[t_{\text{handoff}}, t_{\text{trim}})$:** Training keeps only the recovery and a short follow-up tail, excluding the entire artificial push.
+:::video assets/videos/vid_why_recovery_round.mp4
+On the exact same unseen test layout, a robot trained only on perfect demonstrations gets stuck on the hole rim forever. A robot trained with our recovery data lifts clear, re-centers the peg, and inserts it cleanly.
 :::
 
-:::diagram assets/diagrams/pipeline-overview.svg The first three stages set up the expert, tighten disturbance limits where physics requires it, and allocate practice by stage. The final three inject ramp-and-hold mistakes, gate and filter recoveries, and pack 50/50 training windows.
-:::
+## Why Perfect Scripted Demos Fall Short
 
-## Example: Round Peg-in-Hole
+Training a vision-based robot policy on clean simulation data runs into two everyday failure modes.
 
-Stages 1 through 6 follow one running example, **Round Peg-in-Hole**. Watch the peg catch on the hole rim, lift clear, re-center, and finish the insertion.
+- **No practice fixing small errors.** During tight contact tasks like peg insertion or nut threading, being off by two millimeters catches the rim or jams the threads. A policy trained only on flawless runs has never seen how to back up, re-align, and try again.
+- **One stiff path every time.** A normal scripted expert approaches every object from the exact same height, angle, grip orientation, and speed. Real human demonstrations naturally vary across smooth curved paths, different wrist angles, and different speeds, which makes learned policies much less brittle.
 
-The stage-first phase budget assigns 22.5% of trials to alignment and 40.0% to insertion, focusing 62.5% of recovery practice right around the hole.
+## Project Objectives
 
-:::video-triptych assets/data/overview_triptych.json Left to right: the clean twin, the full disturbed rollout with a rim catch and recovery, and the trimmed recovery clip kept for training.
-:::
+Our goal is to generate high-quality manipulation training data for World-Action Models using plain physical rules that transfer cleanly to any new task or robot.
 
-## Pipeline Stages
+- **Keep both pipelines task-agnostic.** Neither pipeline relies on hand-written task rules, phase-name lists, or extra helper models. Both discover safe physical limits directly in the simulator.
+- **Make recoveries honest and clean.** Every recovery clip hides the artificial push from training, rejects fake prying or physics glitches, and matches the exact camera and lighting of clean demonstrations.
+- **Combine diversity and recovery seamlessly.** When a diverse demonstration gets pushed off course, the recovery repairs back onto that active diverse grasp and path instead of snapping back to one rigid default path.
+- **Verify gains fairly at matched data budgets.** When we test policies, clean-only models and recovery-trained models always receive the exact same total number of training windows and identical test layouts.
 
-Explore each stage to see how a clean run becomes a verified recovery clip.
+## How This Site Is Organized
 
-:::stage-cards
+| Section | What It Covers | Current Status |
+| --- | --- | --- |
+| **[Recovery Pipeline](recovery/index.html)** | Five-step method for generating, filtering, and packing recovery clips, with slow-motion videos. | Complete |
+| **[Diverse Demo Pipeline](diverse/index.html)** | Four-step method for generating varied human-like demonstrations and combining them with recovery, with branching overlay videos. | Complete |
+| **[Experiment Results](results/index.html)** | First controlled experiment comparing in-distribution success rate with versus without recovery data. | Experiment 1 ready; larger campaigns in progress |
+| **[Benchmark Tasks](tasks/index.html)** | Overview of the four contact-rich MuJoCo tasks used across both pipelines and all experiments. | Complete |
 
-## Benchmark Tasks
+## Four Contact-Rich Benchmark Tasks
 
-See how the [four benchmark tasks](tasks/index.html) apply the same six stages across different robots, object shapes, and contact regimes.
+Everything on this site is tested across four tasks spanning two different robots: a 6-joint arm with parallel jaws and a 23-joint arm with a four-finger dexterous hand.
+
+:::task-cards
