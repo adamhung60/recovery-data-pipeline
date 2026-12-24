@@ -68,6 +68,18 @@
           "card_summary": "Running recovery directly on top of diverse demos so the robot fixes its active diverse grasp instead of snapping back."
         }
       ]
+    },
+    {
+      "group": "Results",
+      "items": [
+        {
+          "slug": "results/index",
+          "source": "content/results/index.md",
+          "output": "results/index.html",
+          "nav_title": "Results",
+          "skip_card": true
+        }
+      ]
     }
   ]
 }

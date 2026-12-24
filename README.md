@@ -8,6 +8,7 @@ A concise, plain-English website documenting our recovery data pipeline, diverse
 2. **Recovery Pipeline** — Overview + full-width scrubbable videos, followed by one continuous Method page.
 3. **Diverse Demo Pipeline** — Overview + full-width branching overlay videos, followed by one continuous Method page.
 4. **Combining Both** — Dedicated page explaining Diverse Demos + Recovery composition with overlay videos.
+5. **Results** — Minimal in-distribution 3-task learning curves and upcoming real-world sim-to-real finetuning setup.
 
 ## Local Build & Preview
 
