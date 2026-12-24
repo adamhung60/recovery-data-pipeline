@@ -663,7 +663,7 @@ def render_page_html(
     <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search documentation">
       <div class="search-input-wrap">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="searchInput" placeholder="Search pages, pipelines, results..." autocomplete="off" />
+        <input type="text" id="searchInput" placeholder="Search pages and methods..." autocomplete="off" />
         <button class="search-esc" id="searchClose">Esc</button>
       </div>
       <div class="search-results" id="searchResults"></div>

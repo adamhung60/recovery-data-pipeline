@@ -1,6 +1,6 @@
 {
   "title": "Recovery & Diverse Data",
-  "tagline": "Concise guide to our recovery data pipeline, diverse demonstration pipeline, their combination, and early policy results.",
+  "tagline": "Concise guide to our recovery data pipeline, diverse demonstration pipeline, and how they combine.",
   "sections": [
     {
       "group": "Project Summary",
@@ -66,44 +66,6 @@
           "nav_title": "Diverse Demos + Recovery",
           "badge": "Composition",
           "card_summary": "Running recovery directly on top of diverse demos so the robot fixes its active diverse grasp instead of snapping back."
-        }
-      ]
-    },
-    {
-      "group": "Experiment Results",
-      "items": [
-        {
-          "slug": "results/index",
-          "source": "content/results/index.md",
-          "output": "results/index.html",
-          "nav_title": "Results Overview",
-          "skip_card": true
-        },
-        {
-          "slug": "results/in-distribution-sr",
-          "source": "content/results/in-distribution-sr.md",
-          "output": "results/in-distribution-sr.html",
-          "nav_title": "In-Distribution Success Rate",
-          "badge": "Experiment 1",
-          "card_summary": "Closed-loop success rate with versus without recovery data at the exact same 1,000-demo training-window budget."
-        },
-        {
-          "slug": "results/full-dr-upcoming",
-          "source": "",
-          "output": "",
-          "nav_title": "Full Domain Randomization",
-          "badge": "Coming Soon",
-          "coming_soon": true,
-          "card_summary": "Testing whether recovery data keeps its lead across randomized object shapes, textures, rooms, and lighting."
-        },
-        {
-          "slug": "results/diverse-training-upcoming",
-          "source": "",
-          "output": "",
-          "nav_title": "Diverse Demos + Recovery Training",
-          "badge": "Coming Soon",
-          "coming_soon": true,
-          "card_summary": "Evaluating policies trained on diverse demonstrations combined with diverse recovery clips."
         }
       ]
     }
