@@ -102,7 +102,8 @@ class InlineRenderer:
 
         text = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _link_repl, text)
 
-        # Bold **...** and Italic *...*
+        # Bold **...**, Italic *...*, and Red highlight {red:...}
+        text = re.sub(r"\{red:([^}]+)\}", r'<span class="text-red">\1</span>', text)
         text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
         text = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", text)
 

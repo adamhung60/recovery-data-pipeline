@@ -288,6 +288,7 @@ h2:hover .heading-anchor, h3:hover .heading-anchor { opacity: 1; }
 .doc-body li { margin: 6px 0; }
 .doc-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .doc-body a:hover { opacity: 0.85; }
+.text-red { color: var(--rose); font-weight: 600; }
 .doc-body hr { border: 0; border-top: 1px solid var(--border); margin: 32px 0; }
 
 .doc-body code {
