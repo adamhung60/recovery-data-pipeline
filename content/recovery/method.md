@@ -19,7 +19,7 @@ Manipulation tasks often involve free-space motions like moving towards or carry
 
 A probe automatically sets both **where** and **how hard** to perturb:
 
-- **Climb one shared 4-step ladder per chunk.** Across clean scenes, we test all 7 robot directions (X, Y, Z, roll, pitch, yaw, and gripper) from small to large inside every pre-contact and contact chunk. Climbing stops as soon as clean recovery drops below 80% or strict fake prying exceeds 20%.
+- **Climb one shared 4-step ladder per chunk.** Starting with nominal trajectories, we perturb the robot end-effector in all directions (X, Y, Z, roll, pitch, yaw, and gripper) from small to large inside every pre-contact and contact chunk. Climbing stops as soon as clean recovery drops below 80% or strict fake prying exceeds 20%.
 - **Dead and locked directions turn off automatically.** A direction stays enabled only if it produces real recoverable displacement or triggers genuine backtracking—so spinning a round peg or pushing sideways on a seated nut switches off on its own.
 - **Weight tricky chunks directly from the ladder.** Chunks where ladder pushes triggered more backtracks or failures automatically receive extra sampling weight on top of an even base across all enabled chunks. When a task has almost zero probing failures (like Push-to-Zone), the weights automatically shrink back toward uniform so tiny noise never skews the budget.
 
