@@ -15,6 +15,18 @@
       ]
     },
     {
+      "group": "Expert Controller",
+      "items": [
+        {
+          "slug": "expert/index",
+          "source": "content/expert/index.md",
+          "output": "expert/index.html",
+          "nav_title": "Reactive Expert",
+          "skip_card": true
+        }
+      ]
+    },
+    {
       "group": "Recovery Pipeline",
       "items": [
         {
