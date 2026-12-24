@@ -1,0 +1,43 @@
+{
+  "fps": 16,
+  "steps": 221,
+  "videos": [
+    {
+      "label": "Planar Push-to-Zone \u00b7 Diverse + Recovery",
+      "src": "assets/diverse/push_zone_rec.mp4",
+      "poster": "assets/diverse/push_zone_rec.png"
+    }
+  ],
+  "bands": [
+    {
+      "start": 0,
+      "end": 35,
+      "label": "Prefix",
+      "solidColor": "#94a3b8"
+    },
+    {
+      "start": 35,
+      "end": 43,
+      "label": "Perturbation",
+      "solidColor": "#e11d48"
+    },
+    {
+      "start": 43,
+      "end": 65,
+      "label": "Recovery",
+      "solidColor": "#059669"
+    },
+    {
+      "start": 65,
+      "end": 73,
+      "label": "Follow-up tail",
+      "solidColor": "#4338ca"
+    },
+    {
+      "start": 73,
+      "end": 220,
+      "label": "Dropped suffix",
+      "solidColor": "#cbd5e1"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "fps": 16,
+  "steps": 293,
+  "videos": [
+    {
+      "label": "Hex Nut Threading \u00b7 Recovery Rollout",
+      "src": "assets/videos/nut_on_bolt_disturbed.mp4"
+    }
+  ],
+  "bands": [
+    {
+      "start": 0,
+      "end": 91,
+      "label": "Prefix",
+      "solidColor": "#94a3b8"
+    },
+    {
+      "start": 91,
+      "end": 99,
+      "label": "Perturbation",
+      "solidColor": "#e11d48"
+    },
+    {
+      "start": 99,
+      "end": 105,
+      "label": "Recovery",
+      "solidColor": "#059669"
+    },
+    {
+      "start": 105,
+      "end": 113,
+      "label": "Follow-up tail",
+      "solidColor": "#4338ca"
+    },
+    {
+      "start": 113,
+      "end": 292,
+      "label": "Dropped suffix",
+      "solidColor": "#cbd5e1"
+    }
+  ]
+}

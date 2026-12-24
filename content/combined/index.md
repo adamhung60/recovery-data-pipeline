@@ -16,16 +16,41 @@ We compose our diverse engine (**Black-Box v4**) directly with our recovery pipe
 2. **Freeze extra bending during the push, keep the grasp offset locked.** While the open-loop push runs, pause the free-space arc filter so it does not wind up against the push, and keep the sampled grasp offset intact so the fingers never twist the held object.
 3. **Repair back onto the active diverse branch at handoff.** When control returns, smoothly re-anchor any remaining approach spline from the live pose toward the sampled diverse grasp target, gently decay extra outward free-space bending without jumps, and let the virtual frame guide recovery right back onto the active diverse grasp. The grasp offset only relaxes smoothly in mid-air if the expert explicitly lets go to re-grasp.
 
-## Diverse + Recovery Branching Overlays
-
-In every video below, **gold** is the stiff original expert, **cyan** is the undisturbed diverse demo, **red** is the artificial push, and **green** is the recovery. Watch each green recovery fix the error and land squarely back on its own cyan diverse branch.
-
-:::video-gallery assets/data/diverse_recovery_gallery.json Four-task Diverse + Recovery overlays: green recoveries consistently rejoin the cyan diverse twin rather than snapping back to the gold original path.
-:::
-
 ## Verification Summary
 
 | Suite | Clean Recovery Rate | Stays on Diverse Branch (No Snapback) | Fake Prying | Long Stalls |
 | --- | --- | --- | --- | --- |
 | **Single-Scene (128 rollouts)** | **93.0%** (119 / 128) | **100%** (48 / 48) | 0.0% | 0 |
 | **Full Domain Randomization (64 rollouts)** | **93.8%** (60 / 64) | **100%** (24 / 24) | 0.0% | 0 |
+
+## Diverse + Recovery Branching Overlays
+
+In every video below, **gold** is the stiff original expert, **cyan** is the undisturbed diverse demo, **red** is the artificial push, and **green** is the recovery. Scrub the colored timeline underneath each video to step right through the **Prefix**, **Perturbation**, **Recovery**, and **Follow-up tail**.
+
+### Round Peg-in-Hole
+
+After a 17.1 mm push during approach and grasp, the arm lifts, recovers, and rejoins its own cyan diverse branch within **0.8 mm** (versus 27.1 mm away from the stiff gold path).
+
+:::video-sync assets/data/combined_round_insert.json Round Peg-in-Hole Diverse + Recovery overlay with exact prefix, perturbation, recovery, and follow-up timeline.
+:::
+
+### Planar Push-to-Zone
+
+After a 13.1 mm off-course push, the arm corrects smoothly onto its curved cyan diverse path within **3.2 mm** instead of jumping 35.0 mm back to the gold spine.
+
+:::video-sync assets/data/combined_push_zone.json Planar Push-to-Zone Diverse + Recovery overlay with exact prefix, perturbation, recovery, and follow-up timeline.
+:::
+
+### Hex Nut Threading
+
+Even after a 13.5 mm push and a full retry during nut alignment, the arm preserves its diverse grasp offset and rejoins its cyan diverse twin within **0.6 mm** (versus 7.0 mm from original).
+
+:::video-sync assets/data/combined_nut_on_bolt.json Hex Nut Threading Diverse + Recovery overlay with exact prefix, perturbation, recovery, and follow-up timeline.
+:::
+
+### LEAP Dexterous Peg-in-Hole
+
+After a 15.6 mm palm push on the 23-DoF hand, the controller preserves its rotated three-finger tripod grasp and rejoins its diverse branch within **3.8 mm** (versus 30.9 mm from original).
+
+:::video-sync assets/data/combined_leap_peg_in_hole.json LEAP Dexterous Peg-in-Hole Diverse + Recovery overlay with exact prefix, perturbation, recovery, and follow-up timeline.
+:::

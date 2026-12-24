@@ -52,6 +52,8 @@ Every recovery rollout must pass four physical checks before entering the datase
 4. **Drop fake prying, keep real retries:** Pushing sideways against a locked bolt builds high force without moving the part and triggers zero backtracking—we drop that. Real peg rim jams also spike force, but the expert genuinely lifts and backtracks to escape, so we keep those.
 
 :::video assets/videos/vid_prying_vs_rimjam.mp4
+fps: 4
+steps: 41
 4x slow motion: fake prying against a locked nut (dropped) versus a genuine peg rim-jam escape (kept).
 :::
 
@@ -62,5 +64,8 @@ Every recovery rollout must pass four physical checks before entering the datase
 - **Match camera lighting:** Render each kept scene in a single fresh pass so recovery frames match clean demonstrations identically.
 - **Pack 50/50 by training windows:** Fill half of the fixed total training-window budget with whole clean demos and half with trimmed recovery clips.
 
-:::video-sync assets/data/stage6_round_insert_trim.json Full disturbed Round Peg-in-Hole rollout beside the short trimmed recovery clip kept for training.
+:::video-sync assets/data/recovery_round_insert.json Full Round Peg-in-Hole rollout showing which slice gets kept (green recovery + indigo follow-up tail) and what gets hidden (grey prefix, red perturbation, and light-grey suffix).
+:::
+
+:::video-sync assets/data/recovery_round_insert_trimmed.json The exact trimmed 18-action training clip cut from the rollout above. Click 0.25x or drag the bar to inspect every recovery step.
 :::

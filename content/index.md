@@ -15,6 +15,8 @@ Robots trained only on perfect, repetitive scripted demonstrations fail easily o
 In our first controlled experiment across four tasks, swapping half of the clean data for recovery clips raised average success from **70.1% to 84.4%** at the exact same data budget.
 
 :::video assets/videos/vid_why_recovery_round.mp4
+fps: 8
+steps: 76
 Same unseen test layout: a clean-only policy gets stuck on the hole rim forever, while a recovery-trained policy lifts clear, re-centers, and inserts cleanly.
 :::
 

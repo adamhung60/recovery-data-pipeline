@@ -1,0 +1,42 @@
+{
+  "fps": 16,
+  "steps": 222,
+  "videos": [
+    {
+      "label": "Planar Push-to-Zone \u00b7 Recovery Rollout",
+      "src": "assets/videos/push_zone_disturbed.mp4"
+    }
+  ],
+  "bands": [
+    {
+      "start": 0,
+      "end": 66,
+      "label": "Prefix",
+      "solidColor": "#94a3b8"
+    },
+    {
+      "start": 66,
+      "end": 78,
+      "label": "Perturbation",
+      "solidColor": "#e11d48"
+    },
+    {
+      "start": 78,
+      "end": 89,
+      "label": "Recovery",
+      "solidColor": "#059669"
+    },
+    {
+      "start": 89,
+      "end": 97,
+      "label": "Follow-up tail",
+      "solidColor": "#4338ca"
+    },
+    {
+      "start": 97,
+      "end": 221,
+      "label": "Dropped suffix",
+      "solidColor": "#cbd5e1"
+    }
+  ]
+}

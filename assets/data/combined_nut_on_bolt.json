@@ -1,0 +1,43 @@
+{
+  "fps": 16,
+  "steps": 311,
+  "videos": [
+    {
+      "label": "Hex Nut Threading \u00b7 Diverse + Recovery",
+      "src": "assets/diverse/nut_on_bolt_rec.mp4",
+      "poster": "assets/diverse/nut_on_bolt_rec.png"
+    }
+  ],
+  "bands": [
+    {
+      "start": 0,
+      "end": 63,
+      "label": "Prefix",
+      "solidColor": "#94a3b8"
+    },
+    {
+      "start": 63,
+      "end": 74,
+      "label": "Perturbation",
+      "solidColor": "#e11d48"
+    },
+    {
+      "start": 74,
+      "end": 88,
+      "label": "Recovery",
+      "solidColor": "#059669"
+    },
+    {
+      "start": 88,
+      "end": 96,
+      "label": "Follow-up tail",
+      "solidColor": "#4338ca"
+    },
+    {
+      "start": 96,
+      "end": 310,
+      "label": "Dropped suffix",
+      "solidColor": "#cbd5e1"
+    }
+  ]
+}

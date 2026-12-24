@@ -42,9 +42,13 @@ Recovery-trained models pull ahead early in training and keep climbing cleanly t
 Left: **Clean-Only** policy. Right: **Recovery-Trained** policy on the exact same unseen test layout.
 
 :::video assets/videos/vid_why_recovery_round.mp4
+fps: 8
+steps: 76
 Round Peg-in-Hole: Clean-Only catches the rim and stalls, while Recovery-Trained lifts clear, re-centers, and inserts.
 :::
 
 :::video assets/videos/vid_rollout_nut_paired.mp4
+fps: 10
+steps: 155
 Hex Nut Threading: Clean-Only fails after slipping on the stud, while Recovery-Trained adjusts its grip and threads the nut all the way down.
 :::

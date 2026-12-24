@@ -1,0 +1,42 @@
+{
+  "fps": 16,
+  "steps": 216,
+  "videos": [
+    {
+      "label": "LEAP Dexterous Peg-in-Hole \u00b7 Recovery Rollout",
+      "src": "assets/videos/leap_peg_in_hole_disturbed.mp4"
+    }
+  ],
+  "bands": [
+    {
+      "start": 0,
+      "end": 113,
+      "label": "Prefix",
+      "solidColor": "#94a3b8"
+    },
+    {
+      "start": 113,
+      "end": 123,
+      "label": "Perturbation",
+      "solidColor": "#e11d48"
+    },
+    {
+      "start": 123,
+      "end": 139,
+      "label": "Recovery",
+      "solidColor": "#059669"
+    },
+    {
+      "start": 139,
+      "end": 147,
+      "label": "Follow-up tail",
+      "solidColor": "#4338ca"
+    },
+    {
+      "start": 147,
+      "end": 215,
+      "label": "Dropped suffix",
+      "solidColor": "#cbd5e1"
+    }
+  ]
+}

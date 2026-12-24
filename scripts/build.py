@@ -278,13 +278,23 @@ def render_markdown(
         if kind == "video":
             src = arg1.strip()
             poster = ""
+            label = ""
+            fps_val = ""
+            steps_val = ""
             cap_lines: list[str] = []
             if arg2.strip():
                 cap_lines.append(arg2.strip())
             for ln in inner_lines:
                 s = ln.strip()
-                if s.lower().startswith("poster:"):
+                low = s.lower()
+                if low.startswith("poster:"):
                     poster = s.split(":", 1)[1].strip()
+                elif low.startswith("label:"):
+                    label = s.split(":", 1)[1].strip()
+                elif low.startswith("fps:"):
+                    fps_val = s.split(":", 1)[1].strip()
+                elif low.startswith("steps:"):
+                    steps_val = s.split(":", 1)[1].strip()
                 elif s:
                     cap_lines.append(s)
             caption = " ".join(cap_lines).strip()
@@ -293,10 +303,14 @@ def render_markdown(
                 vid_rel = rel_url(current_output, src)
                 poster_attr = ""
                 if poster and (ROOT / poster).is_file():
-                    poster_attr = f' poster="{html.escape(rel_url(current_output, poster))}"'
+                    poster_attr = f' data-poster="{html.escape(rel_url(current_output, poster))}"'
+                label_attr = f' data-label="{html.escape(label)}"' if label else ""
+                fps_attr = f' data-fps="{html.escape(fps_val)}"' if fps_val else ""
+                steps_attr = f' data-steps="{html.escape(steps_val)}"' if steps_val else ""
                 body_html = (
-                    f'<div class="standalone-video">'
-                    f'<video muted playsinline loop autoplay controls preload="metadata"{poster_attr} src="{html.escape(vid_rel)}"></video>'
+                    f'<div class="interactive-media" data-widget="video-player" '
+                    f'data-src="{html.escape(vid_rel)}"{poster_attr}{label_attr}{fps_attr}{steps_attr}>'
+                    f'<div class="media-loading">Loading video player...</div>'
                     f'</div>'
                 )
             else:

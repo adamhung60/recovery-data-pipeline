@@ -1,0 +1,43 @@
+{
+  "fps": 16,
+  "steps": 136,
+  "videos": [
+    {
+      "label": "Round Peg-in-Hole \u00b7 Diverse + Recovery",
+      "src": "assets/diverse/round_insert_rec.mp4",
+      "poster": "assets/diverse/round_insert_rec.png"
+    }
+  ],
+  "bands": [
+    {
+      "start": 0,
+      "end": 37,
+      "label": "Prefix",
+      "solidColor": "#94a3b8"
+    },
+    {
+      "start": 37,
+      "end": 43,
+      "label": "Perturbation",
+      "solidColor": "#e11d48"
+    },
+    {
+      "start": 43,
+      "end": 55,
+      "label": "Recovery",
+      "solidColor": "#059669"
+    },
+    {
+      "start": 55,
+      "end": 63,
+      "label": "Follow-up tail",
+      "solidColor": "#4338ca"
+    },
+    {
+      "start": 63,
+      "end": 135,
+      "label": "Dropped suffix",
+      "solidColor": "#cbd5e1"
+    }
+  ]
+}

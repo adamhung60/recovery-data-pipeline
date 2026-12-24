@@ -124,126 +124,296 @@
     }
   });
 
-  // 5. Interactive Synchronized Video + Telemetry Timeline Player & Triptych / Gallery
+  // 5. Unified Scrubbable Video + Colored Timeline Player
   async function initInteractiveMedia() {
-    const nodes = document.querySelectorAll(".interactive-media[data-spec]");
+    const nodes = document.querySelectorAll(".interactive-media[data-widget]");
     for (const el of nodes) {
       const kind = el.getAttribute("data-widget");
       const specUrl = el.getAttribute("data-spec");
       const rootPrefix = el.getAttribute("data-root") || ".";
       try {
-        const spec = await (await fetch(specUrl)).json();
-        if (kind === "video-sync") mountVideoSync(el, spec, rootPrefix);
-        else if (kind === "video-triptych") mountVideoTriptych(el, spec, rootPrefix);
-        else if (kind === "video-gallery") mountVideoGallery(el, spec, rootPrefix);
+        if (kind === "video-player") {
+          const fps = parseFloat(el.getAttribute("data-fps") || "0") || null;
+          const steps = parseInt(el.getAttribute("data-steps") || "0", 10) || null;
+          const spec = {
+            fps: fps,
+            steps: steps,
+            videos: [
+              {
+                src: el.getAttribute("data-src"),
+                poster: el.getAttribute("data-poster") || "",
+                label: el.getAttribute("data-label") || "",
+              },
+            ],
+            bands: [],
+            directSrc: true,
+          };
+          mountScrubPlayer(el, spec, rootPrefix);
+        } else if (specUrl) {
+          const spec = await (await fetch(specUrl)).json();
+          if (kind === "video-sync") mountScrubPlayer(el, spec, rootPrefix);
+          else if (kind === "video-triptych") mountScrubPlayer(el, spec, rootPrefix);
+          else if (kind === "video-gallery") mountVideoGallery(el, spec, rootPrefix);
+        }
       } catch (err) {
-        el.innerHTML = `<div class="media-placeholder"><div class="placeholder-sub">Could not load media spec: ${specUrl}</div></div>`;
+        el.innerHTML = `<div class="media-placeholder"><div class="placeholder-sub">Could not load media spec: ${specUrl || ""}</div></div>`;
       }
     }
   }
 
   function joinPath(prefix, rel) {
+    if (!rel) return "";
     if (!prefix || prefix === ".") return rel;
     return prefix.replace(/\/$/, "") + "/" + rel.replace(/^\//, "");
   }
 
-  function mountVideoSync(el, spec, rootPrefix) {
-    // 5B Minimalist Video Strip + Slim Click-to-Scrub Phase Progress Bar
-    const fps = spec.fps || 16;
-    const nSteps = Math.max(1, spec.steps || 1);
-    const panes = (spec.videos || [])
-      .map(
-        (v) =>
-          `<div class="vs-pane"><video muted playsinline loop autoplay preload="metadata" src="${joinPath(rootPrefix, v.src)}"></video>` +
-          `<span class="vs-pane-label">${v.label}</span></div>`
-      )
-      .join("");
+  function formatSec(sec) {
+    if (!isFinite(sec) || sec < 0) return "0.0s";
+    return `${sec.toFixed(1)}s`;
+  }
+
+  function mountScrubPlayer(el, spec, rootPrefix) {
+    const fps = spec.fps || null;
+    const nSteps = spec.steps ? Math.max(1, spec.steps) : null;
     const bands = spec.bands || [];
-    const segsHtml = bands
-      .map((b) => {
-        const left = (b.start / Math.max(1, nSteps - 1)) * 100;
-        const width = Math.max(1, ((b.end - b.start) / Math.max(1, nSteps - 1)) * 100);
-        return `<span class="vs-phase-seg" style="left:${left}%;width:${width}%;background:${b.solidColor || b.color || '#94a3b8'};"></span>`;
+    const videosList = spec.videos || [];
+    const singleCls = videosList.length <= 1 ? " vs-video-row-single" : "";
+
+    const panes = videosList
+      .map((v) => {
+        const src = spec.directSrc ? v.src : joinPath(rootPrefix, v.src);
+        const poster = v.poster
+          ? ` poster="${spec.directSrc ? v.poster : joinPath(rootPrefix, v.poster)}"`
+          : "";
+        const labelHtml = v.label ? `<span class="vs-pane-label">${v.label}</span>` : "";
+        return `<div class="vs-pane"><video muted playsinline loop autoplay preload="metadata"${poster} src="${src}"></video>${labelHtml}</div>`;
       })
       .join("");
+
+    const segsHtml =
+      bands.length > 0 && nSteps
+        ? bands
+            .map((b) => {
+              const denom = Math.max(1, nSteps - 1);
+              const left = (b.start / denom) * 100;
+              const width = Math.max(0.8, ((b.end - b.start) / denom) * 100);
+              return `<span class="vs-phase-seg" style="left:${left}%;width:${width}%;background:${b.solidColor || b.color || "#94a3b8"};"></span>`;
+            })
+            .join("")
+        : `<span class="vs-phase-fill" style="width:0%;"></span>`;
+
     const legendHtml = bands
       .filter((b) => b.label)
       .map(
         (b) =>
-          `<span class="vs-legend-item"><span class="vs-legend-dot" style="background:${b.solidColor || b.color || '#94a3b8'};"></span>${b.label}</span>`
+          `<span class="vs-legend-item"><span class="vs-legend-dot" style="background:${b.solidColor || b.color || "#94a3b8"};"></span>${b.label}</span>`
       )
       .join("");
 
     el.innerHTML =
       `<div class="vs-shell">` +
-      `<div class="vs-video-row">${panes}</div>` +
+      `<div class="vs-video-row${singleCls}">${panes}</div>` +
       `<div class="vs-strip-footer">` +
-      `<div class="vs-phase-bar" title="Click or drag to scrub">${segsHtml}<span class="vs-phase-head" style="left:0%;"></span></div>` +
+      `<div class="vs-scrub-wrap" role="slider" aria-label="Video timeline" tabindex="0">` +
+      `<div class="vs-phase-bar">${segsHtml}<span class="vs-phase-head" style="left:0%;"></span></div>` +
+      `</div>` +
       `<div class="vs-controls">` +
-      `<div class="vs-controls-left"><button class="vs-btn" data-act="toggle">Pause</button><div class="vs-legend">${legendHtml}</div></div>` +
-      `<span class="vs-readout">step 0 / ${nSteps - 1}</span>` +
+      `<div class="vs-controls-left">` +
+      `<button class="vs-btn" data-act="toggle" type="button">Pause</button>` +
+      `<button class="vs-btn vs-btn-speed" data-act="speed" type="button" title="Playback speed">1x</button>` +
+      `<div class="vs-legend">${legendHtml}</div>` +
+      `</div>` +
+      `<div class="vs-readout-wrap">` +
+      `<span class="vs-active-pill" hidden></span>` +
+      `<span class="vs-readout">0.0s</span>` +
+      `</div>` +
       `</div>` +
       `</div>` +
       `</div>`;
 
     const videos = Array.from(el.querySelectorAll("video"));
-    const btn = el.querySelector('[data-act="toggle"]');
+    const lead = videos[0];
+    const toggleBtn = el.querySelector('[data-act="toggle"]');
+    const speedBtn = el.querySelector('[data-act="speed"]');
+    const scrubWrap = el.querySelector(".vs-scrub-wrap");
     const bar = el.querySelector(".vs-phase-bar");
     const head = el.querySelector(".vs-phase-head");
+    const fill = el.querySelector(".vs-phase-fill");
     const readout = el.querySelector(".vs-readout");
+    const activePill = el.querySelector(".vs-active-pill");
 
-    function setHead(step) {
-      const pct = (step / Math.max(1, nSteps - 1)) * 100;
+    const speeds = [1, 0.5, 0.25];
+    let speedIdx = 0;
+    let dragging = false;
+    let wasPlayingBeforeDrag = false;
+    let rafId = null;
+
+    function findBand(step) {
+      for (let i = 0; i < bands.length; i++) {
+        const b = bands[i];
+        if (step >= b.start && (step < b.end || (i === bands.length - 1 && step <= b.end))) {
+          return b;
+        }
+      }
+      return null;
+    }
+
+    function updateUI(frac) {
+      const f = Math.max(0, Math.min(1, isFinite(frac) ? frac : 0));
+      const pct = f * 100;
       head.style.left = `${pct}%`;
-      const ph = spec.phases && spec.phases[step] ? ` · ${spec.phases[step]}` : "";
-      readout.textContent = `step ${step} / ${nSteps - 1}${ph}`;
+      if (fill) fill.style.width = `${pct}%`;
+
+      if (nSteps && fps) {
+        const step = Math.min(nSteps - 1, Math.round(f * (nSteps - 1)));
+        const b = findBand(step);
+        if (b && b.label) {
+          activePill.hidden = false;
+          activePill.textContent = b.label;
+          activePill.style.setProperty("--pill-color", b.solidColor || b.color || "#64748b");
+        } else {
+          activePill.hidden = true;
+        }
+        readout.textContent = `step ${step} / ${nSteps - 1} · ${formatSec(step / fps)}`;
+      } else if (lead && isFinite(lead.duration) && lead.duration > 0) {
+        activePill.hidden = true;
+        readout.textContent = `${formatSec(f * lead.duration)} / ${formatSec(lead.duration)}`;
+      } else {
+        activePill.hidden = true;
+        readout.textContent = "0.0s";
+      }
     }
 
-    function seekStep(step) {
-      const clamped = Math.max(0, Math.min(nSteps - 1, step));
-      const t = clamped / fps;
+    function seekFrac(frac) {
+      const f = Math.max(0, Math.min(1, frac));
       videos.forEach((v) => {
-        if (Math.abs(v.currentTime - t) > 0.04) v.currentTime = t;
+        const dur = nSteps && fps ? (nSteps - 1) / fps : v.duration;
+        if (isFinite(dur) && dur > 0) {
+          const target = Math.min(dur, f * dur);
+          if (Math.abs(v.currentTime - target) > 0.015) v.currentTime = target;
+        }
       });
-      setHead(clamped);
+      updateUI(f);
     }
 
-    btn.addEventListener("click", () => {
-      const lead = videos[0];
+    function currentFrac() {
+      if (!lead) return 0;
+      if (nSteps && fps) {
+        return Math.max(0, Math.min(1, (lead.currentTime * fps) / Math.max(1, nSteps - 1)));
+      }
+      if (isFinite(lead.duration) && lead.duration > 0) {
+        return Math.max(0, Math.min(1, lead.currentTime / lead.duration));
+      }
+      return 0;
+    }
+
+    function tick() {
+      if (!dragging && lead && !lead.paused) {
+        updateUI(currentFrac());
+      }
+      if (lead && !lead.paused) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function startRaf() {
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    function togglePlay() {
       if (!lead) return;
       if (lead.paused) {
-        videos.forEach((v) => v.play());
-        btn.textContent = "Pause";
+        videos.forEach((v) => v.play().catch(() => {}));
+        toggleBtn.textContent = "Pause";
+        startRaf();
       } else {
         videos.forEach((v) => v.pause());
-        btn.textContent = "Play";
+        toggleBtn.textContent = "Play";
+      }
+    }
+
+    toggleBtn.addEventListener("click", togglePlay);
+    videos.forEach((v) => {
+      v.addEventListener("click", togglePlay);
+    });
+
+    speedBtn.addEventListener("click", () => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      const rate = speeds[speedIdx];
+      videos.forEach((v) => {
+        v.playbackRate = rate;
+      });
+      speedBtn.textContent = `${rate}x`;
+    });
+
+    function fracFromClientX(clientX) {
+      const rect = bar.getBoundingClientRect();
+      return Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+    }
+
+    scrubWrap.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      dragging = true;
+      wasPlayingBeforeDrag = lead ? !lead.paused : false;
+      videos.forEach((v) => v.pause());
+      scrubWrap.setPointerCapture(e.pointerId);
+      seekFrac(fracFromClientX(e.clientX));
+    });
+
+    scrubWrap.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      seekFrac(fracFromClientX(e.clientX));
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      if (scrubWrap.hasPointerCapture && scrubWrap.hasPointerCapture(e.pointerId)) {
+        scrubWrap.releasePointerCapture(e.pointerId);
+      }
+      if (wasPlayingBeforeDrag) {
+        videos.forEach((v) => v.play().catch(() => {}));
+        toggleBtn.textContent = "Pause";
+        startRaf();
+      } else {
+        toggleBtn.textContent = "Play";
+      }
+    }
+
+    scrubWrap.addEventListener("pointerup", endDrag);
+    scrubWrap.addEventListener("pointercancel", endDrag);
+
+    scrubWrap.addEventListener("keydown", (e) => {
+      const delta = nSteps ? 1 / Math.max(1, nSteps - 1) : 0.05;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        seekFrac(currentFrac() + delta);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        seekFrac(currentFrac() - delta);
+      } else if (e.key === " ") {
+        e.preventDefault();
+        togglePlay();
       }
     });
 
-    bar.addEventListener("click", (e) => {
-      const rect = bar.getBoundingClientRect();
-      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
-      seekStep(Math.round(frac * (nSteps - 1)));
-    });
-
-    if (videos[0]) {
-      videos[0].addEventListener("timeupdate", () => {
-        const step = Math.min(nSteps - 1, Math.round(videos[0].currentTime * fps));
-        setHead(step);
+    if (lead) {
+      lead.addEventListener("loadedmetadata", () => updateUI(currentFrac()));
+      lead.addEventListener("play", () => {
+        toggleBtn.textContent = "Pause";
+        startRaf();
+      });
+      lead.addEventListener("pause", () => {
+        if (!dragging) toggleBtn.textContent = "Play";
+      });
+      lead.addEventListener("timeupdate", () => {
+        if (!dragging) updateUI(currentFrac());
       });
     }
-    setHead(0);
-  }
-
-  function mountVideoTriptych(el, spec, rootPrefix) {
-    const panes = (spec.videos || [])
-      .map(
-        (v) =>
-          `<div class="vs-pane"><video muted playsinline loop autoplay preload="metadata" src="${joinPath(rootPrefix, v.src)}"></video>` +
-          `<span class="vs-pane-label">${v.label}</span></div>`
-      )
-      .join("");
-    el.innerHTML = `<div class="vs-shell"><div class="vs-video-row">${panes}</div></div>`;
+    updateUI(0);
+    startRaf();
   }
 
   function mountVideoGallery(el, spec, rootPrefix) {

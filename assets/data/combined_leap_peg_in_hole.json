@@ -1,0 +1,43 @@
+{
+  "fps": 16,
+  "steps": 215,
+  "videos": [
+    {
+      "label": "LEAP Dexterous Peg-in-Hole \u00b7 Diverse + Recovery",
+      "src": "assets/diverse/leap_peg_in_hole_rec.mp4",
+      "poster": "assets/diverse/leap_peg_in_hole_rec.png"
+    }
+  ],
+  "bands": [
+    {
+      "start": 0,
+      "end": 16,
+      "label": "Prefix",
+      "solidColor": "#94a3b8"
+    },
+    {
+      "start": 16,
+      "end": 20,
+      "label": "Perturbation",
+      "solidColor": "#e11d48"
+    },
+    {
+      "start": 20,
+      "end": 47,
+      "label": "Recovery",
+      "solidColor": "#059669"
+    },
+    {
+      "start": 47,
+      "end": 55,
+      "label": "Follow-up tail",
+      "solidColor": "#4338ca"
+    },
+    {
+      "start": 55,
+      "end": 214,
+      "label": "Dropped suffix",
+      "solidColor": "#cbd5e1"
+    }
+  ]
+}

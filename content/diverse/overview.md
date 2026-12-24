@@ -16,9 +16,54 @@ Our diverse demonstration engine (**Black-Box v4**) wraps any reactive expert an
 
 ## Branching Overlay Videos Across All Four Tasks
 
-Each video plays the exact same starting layout. The **gold line** is the original scripted expert. The **cyan, magenta, and green ghosts** are the three farthest-apart diverse runs (out of 8 sampled) fanning out in sync from the same fixed home pose.
+Each full-width video replays the exact same starting layout. The **gold line** is the original scripted expert. The **cyan, magenta, and green ghosts** are the three farthest-apart diverse runs (out of 8 sampled) fanning out in sync from the same fixed home pose.
 
-:::video-gallery assets/data/diverse_fan_gallery.json Four-task branching overlays: gold is the original stiff expert, while cyan, magenta, and green show smooth Black-Box v4 variations fanning out in path, grip angle, and speed.
+### Round Peg-in-Hole
+
+Curved reaches, varied carry arcs, grasp yaw rotation, and different speeds from the same starting pose (32/32 clean pass).
+
+:::video assets/diverse/round_insert_fan.mp4
+poster: assets/diverse/round_insert_fan.png
+label: Round Peg-in-Hole · Branching Overlay
+fps: 16
+steps: 118
+Gold is the original stiff expert (7.3 s); cyan, magenta, and green are three farthest-apart Black-Box v4 runs.
+:::
+
+### Planar Push-to-Zone
+
+Wide sweeping approaches from both sides and varied heights before lining up cleanly behind the block (31/32 clean pass).
+
+:::video assets/diverse/push_zone_fan.mp4
+poster: assets/diverse/push_zone_fan.png
+label: Planar Push-to-Zone · Branching Overlay
+fps: 16
+steps: 233
+Wide sweeping reaches and varied pushing speeds from the exact same starting layout.
+:::
+
+### Hex Nut Threading
+
+Automatically detects both contact strokes and the empty wrist-reset gap in between, bending every free-space arc without clipping the steel stud (32/32 clean pass).
+
+:::video assets/diverse/nut_on_bolt_fan.mp4
+poster: assets/diverse/nut_on_bolt_fan.png
+label: Hex Nut Threading · Branching Overlay
+fps: 16
+steps: 259
+Multi-stroke nut threading with diverse approach, carry, reset, and retreat arcs.
+:::
+
+### LEAP Dexterous Peg-in-Hole
+
+Combines curved palm paths, rotated three-finger tripod grasps up to ±72°, varied fingertip spreads, and 7-DoF elbow swivel while staying inside the camera frame (31/32 clean pass).
+
+:::video assets/diverse/leap_peg_in_hole_fan.mp4
+poster: assets/diverse/leap_peg_in_hole_fan.png
+label: LEAP Dexterous Peg-in-Hole · Branching Overlay
+fps: 16
+steps: 203
+23-DoF dexterous hand branching overlay with rotated tripod grasps and curved palm arcs.
 :::
 
 Next: read the concise one-page walkthrough of the [Diverse Demo Method](diverse/method.html).
