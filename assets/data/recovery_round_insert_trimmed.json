@@ -1,9 +1,11 @@
 {
   "fps": 16,
   "steps": 19,
+  "stepOffset": 87,
+  "defaultRate": 0.5,
   "videos": [
     {
-      "label": "Kept Training Clip (steps 87\u2013105)",
+      "label": "Steps 87\u2013105 (18 actions)",
       "src": "assets/videos/round_insert_trimmed.mp4"
     }
   ],

@@ -64,8 +64,5 @@ steps: 41
 - **Match camera lighting:** Render each kept scene in a single fresh pass so recovery frames match clean demonstrations identically.
 - **Pack 50/50 by training windows:** Fill half of the fixed total training-window budget with whole clean demos and half with trimmed recovery clips.
 
-:::video-sync assets/data/recovery_round_insert.json Full Round Peg-in-Hole rollout showing which slice gets kept (green recovery + indigo follow-up tail) and what gets hidden (grey prefix, red perturbation, and light-grey suffix).
-:::
-
-:::video-sync assets/data/recovery_round_insert_trimmed.json The exact trimmed 18-action training clip cut from the rollout above. Click 0.25x or drag the bar to inspect every recovery step.
+:::video-pair assets/data/recovery_round_insert.json assets/data/recovery_round_insert_trimmed.json Round Peg-in-Hole: full rollout on the left showing every segment, beside the exact 18-action window (steps 87–105) kept for the final training dataset on the right.
 :::

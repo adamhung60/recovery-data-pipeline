@@ -243,10 +243,18 @@
     const activePill = el.querySelector(".vs-active-pill");
 
     const speeds = [1, 0.5, 0.25];
-    let speedIdx = 0;
+    const initRate = spec.defaultRate && speeds.includes(spec.defaultRate) ? spec.defaultRate : 1;
+    let speedIdx = speeds.indexOf(initRate);
     let dragging = false;
     let wasPlayingBeforeDrag = false;
     let rafId = null;
+
+    if (initRate !== 1) {
+      videos.forEach((v) => {
+        v.playbackRate = initRate;
+      });
+      speedBtn.textContent = `${initRate}x`;
+    }
 
     function findBand(step) {
       for (let i = 0; i < bands.length; i++) {
@@ -266,6 +274,7 @@
 
       if (nSteps && fps) {
         const step = Math.min(nSteps - 1, Math.round(f * (nSteps - 1)));
+        const stepOffset = spec.stepOffset || 0;
         const b = findBand(step);
         if (b && b.label) {
           activePill.hidden = false;
@@ -274,7 +283,7 @@
         } else {
           activePill.hidden = true;
         }
-        readout.textContent = `step ${step} / ${nSteps - 1} · ${formatSec(step / fps)}`;
+        readout.textContent = `step ${step + stepOffset} / ${nSteps - 1 + stepOffset} · ${formatSec(step / fps)}`;
       } else if (lead && isFinite(lead.duration) && lead.duration > 0) {
         activePill.hidden = true;
         readout.textContent = `${formatSec(f * lead.duration)} / ${formatSec(lead.duration)}`;

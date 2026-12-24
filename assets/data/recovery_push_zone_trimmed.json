@@ -1,0 +1,26 @@
+{
+  "fps": 16,
+  "steps": 20,
+  "stepOffset": 78,
+  "defaultRate": 0.5,
+  "videos": [
+    {
+      "label": "Steps 78\u201397 (19 actions)",
+      "src": "assets/videos/push_zone_trimmed.mp4"
+    }
+  ],
+  "bands": [
+    {
+      "start": 0,
+      "end": 11,
+      "label": "Recovery",
+      "solidColor": "#059669"
+    },
+    {
+      "start": 11,
+      "end": 19,
+      "label": "Follow-up tail",
+      "solidColor": "#4338ca"
+    }
+  ]
+}

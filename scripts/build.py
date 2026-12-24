@@ -324,6 +324,38 @@ def render_markdown(
             cap_html = f'<figcaption>{inline.render(caption)}</figcaption>' if caption else ""
             return f'<figure class="doc-figure media-figure">{body_html}{cap_html}</figure>'
 
+        if kind == "video-pair":
+            left_spec = arg1.strip()
+            rest_parts = arg2.split(None, 1) if arg2 else []
+            right_spec = rest_parts[0].strip() if rest_parts else ""
+            caption = (rest_parts[1].strip() if len(rest_parts) > 1 else "") or "\n".join(inner_lines).strip()
+            left_disk, right_disk = ROOT / left_spec, ROOT / right_spec
+            if left_disk.is_file() and right_disk.is_file():
+                left_rel = rel_url(current_output, left_spec)
+                right_rel = rel_url(current_output, right_spec)
+                root_rel = rel_url(current_output, ".")
+                widget = (
+                    f'<div class="vs-pair-grid">'
+                    f'<div class="vs-pair-col vs-pair-full">'
+                    f'<div class="vs-pair-hdr"><span class="vs-pair-tag">Full Rollout</span><span class="vs-pair-sub">Prefix · Perturbation · Recovery · Suffix</span></div>'
+                    f'<div class="interactive-media" data-widget="video-sync" data-spec="{html.escape(left_rel)}" data-root="{html.escape(root_rel)}">'
+                    f'<div class="media-loading">Loading video...</div></div></div>'
+                    f'<div class="vs-pair-col vs-pair-kept">'
+                    f'<div class="vs-pair-hdr"><span class="vs-pair-tag vs-pair-tag-kept">Included in Final Dataset</span><span class="vs-pair-sub">Recovery + Follow-up Tail Only</span></div>'
+                    f'<div class="interactive-media" data-widget="video-sync" data-spec="{html.escape(right_rel)}" data-root="{html.escape(root_rel)}">'
+                    f'<div class="media-loading">Loading video...</div></div></div>'
+                    f'</div>'
+                )
+            else:
+                widget = (
+                    f'<div class="media-placeholder media-placeholder-video">'
+                    f'<div class="placeholder-tag">Side-by-Side Video Pair</div>'
+                    f'<div class="placeholder-title">{html.escape(caption or left_spec)}</div>'
+                    f'</div>'
+                )
+            cap_html = f'<figcaption>{inline.render(caption)}</figcaption>' if caption else ""
+            return f'<figure class="doc-figure media-figure">{widget}{cap_html}</figure>'
+
         if kind in {"video-sync", "video-triptych", "video-gallery"}:
             spec_path = arg1.strip()
             caption = arg2.strip() or "\n".join(inner_lines).strip()
@@ -359,6 +391,13 @@ def render_markdown(
         stripped = line.strip()
 
         if not stripped:
+            i += 1
+            continue
+
+        # HTML comments <!-- ... -->
+        if stripped.startswith("<!--"):
+            while i < n and "-->" not in lines[i]:
+                i += 1
             i += 1
             continue
 
@@ -504,7 +543,7 @@ def render_markdown(
         while (
             i < n
             and lines[i].strip()
-            and not lines[i].strip().startswith(("#", "```", "$$", ":::", ">", "---"))
+            and not lines[i].strip().startswith(("#", "```", "$$", ":::", ">", "---", "<!--"))
             and not re.match(r"^([-*]|\d+\.)\s+", lines[i].strip())
         ):
             para_lines.append(lines[i].strip())
