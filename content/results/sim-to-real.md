@@ -10,7 +10,10 @@ This experiment is in progress. Real-world evaluation numbers will be added here
 
 Our next experiment tests whether broader behavioral and contact diversity during simulation pretraining improves real-world transfer. We will pretrain two models in simulation under matched budgets—one on **diverse demonstrations plus recovery data**, and a baseline on **nominal demonstrations only**—then finetune both on real-world teleoperation demonstrations for the same task and compare real-world closed-loop success rates.
 
-## Real-World Workspace
+## Simulation vs. Real-World Setup
 
-:::diagram assets/figures/real_setup_tulip.jpg Live view from the ZED stereo camera on our real-world YAM left-arm workspace used for teleoperation data collection and upcoming sim-to-real evaluation.
+:::image-pair assets/figures/sim_setup_yam.jpg assets/figures/real_setup_tulip.jpg
+left: Simulation (MuJoCo)
+right: Real World (Live ZED Camera)
+Matched 16:9 camera framing between our simulated YAM left-arm workspace (left) and a live frame from the ZED stereo camera on our physical setup (right).
 :::

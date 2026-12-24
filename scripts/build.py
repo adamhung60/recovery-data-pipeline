@@ -324,6 +324,50 @@ def render_markdown(
             cap_html = f'<figcaption>{inline.render(caption)}</figcaption>' if caption else ""
             return f'<figure class="doc-figure media-figure">{body_html}{cap_html}</figure>'
 
+        if kind == "image-pair":
+            left_src = arg1.strip()
+            rest_parts = arg2.split(None, 1) if arg2 else []
+            right_src = rest_parts[0].strip() if rest_parts else ""
+            left_label = "Simulation"
+            right_label = "Real World"
+            cap_lines: list[str] = []
+            if len(rest_parts) > 1 and rest_parts[1].strip():
+                cap_lines.append(rest_parts[1].strip())
+            for ln in inner_lines:
+                s = ln.strip()
+                low = s.lower()
+                if low.startswith("left:"):
+                    left_label = s.split(":", 1)[1].strip()
+                elif low.startswith("right:"):
+                    right_label = s.split(":", 1)[1].strip()
+                elif s:
+                    cap_lines.append(s)
+            caption = " ".join(cap_lines).strip()
+            if (ROOT / left_src).is_file() and (ROOT / right_src).is_file():
+                left_rel = rel_url(current_output, left_src)
+                right_rel = rel_url(current_output, right_src)
+                widget = (
+                    f'<div class="vs-pair-grid">'
+                    f'<div class="vs-pair-col">'
+                    f'<div class="vs-pair-hdr"><span class="vs-pair-tag">{html.escape(left_label)}</span></div>'
+                    f'<img class="pair-img" src="{html.escape(left_rel)}" alt="{html.escape(left_label)}" loading="lazy" />'
+                    f'</div>'
+                    f'<div class="vs-pair-col vs-pair-kept">'
+                    f'<div class="vs-pair-hdr"><span class="vs-pair-tag vs-pair-tag-kept">{html.escape(right_label)}</span></div>'
+                    f'<img class="pair-img" src="{html.escape(right_rel)}" alt="{html.escape(right_label)}" loading="lazy" />'
+                    f'</div>'
+                    f'</div>'
+                )
+            else:
+                widget = (
+                    f'<div class="media-placeholder">'
+                    f'<div class="placeholder-tag">Image Pair</div>'
+                    f'<div class="placeholder-title">{html.escape(caption or left_src)}</div>'
+                    f'</div>'
+                )
+            cap_html = f'<figcaption>{inline.render(caption)}</figcaption>' if caption else ""
+            return f'<figure class="doc-figure diagram-figure">{widget}{cap_html}</figure>'
+
         if kind == "video-pair":
             left_spec = arg1.strip()
             rest_parts = arg2.split(None, 1) if arg2 else []

@@ -611,6 +611,19 @@ tr:last-child td { border-bottom: 0; }
 .vs-pair-kept .vs-shell {
   border-color: color-mix(in srgb, var(--teal) 45%, var(--border));
 }
+.pair-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #0b0f17;
+  box-shadow: var(--shadow-sm);
+}
+.vs-pair-kept .pair-img {
+  border-color: color-mix(in srgb, var(--teal) 45%, var(--border));
+}
 @media (max-width: 780px) {
   .vs-pair-grid {
     grid-template-columns: 1fr;
