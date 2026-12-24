@@ -1,7 +1,7 @@
 ---
 title: Recovery Pipeline: Method
 eyebrow: Recovery Pipeline
-subtitle: Four simple physical steps that generate, filter, trim, and pack recovery data with no task-specific rules.
+subtitle: Four simple physical steps that generate, filter, and trim recovery data with no task-specific rules.
 ---
 
 ## 1. Find Safe Push Sizes
@@ -42,8 +42,7 @@ If the live expert stays in charge during a nudge, it fights back right away and
 :::diagram assets/figures/step3_ramp.png The artificial push eases in smoothly over 0.25 to 0.75 seconds, then stops abruptly at peak error so the expert must recover on its own.
 :::
 
-## 4. Filter, Trim, and Pack
+## 4. Filter and Trim
 
 - **Filter bad clips:** Drop failed runs, physics glitches, stalls, and fake prying (high force against a locked object with no movement and no backtracking), while keeping genuine rim-jam recoveries.
 - **Keep only the recovery:** Hide the artificial push completely—start training windows at handoff and trim shortly after the robot and object rejoin the clean twin.
-- **Pack 50/50:** Mix trimmed recovery clips 50/50 by training windows with whole clean demonstrations under the same total data budget.
