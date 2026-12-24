@@ -1,7 +1,7 @@
 ---
 title: Recovery Pipeline: Method
 eyebrow: Recovery Pipeline
-subtitle: Five simple physical steps that generate, filter, trim, and pack recovery data with no task-specific rules.
+subtitle: Four simple physical steps that generate, filter, trim, and pack recovery data with no task-specific rules.
 ---
 
 ## 1. Find Safe Push Sizes
@@ -42,27 +42,8 @@ If the live expert stays in charge during a nudge, it fights back right away and
 :::diagram assets/figures/step3_ramp.png The artificial push eases in smoothly over 0.25 to 0.75 seconds, then stops abruptly at peak error so the expert must recover on its own.
 :::
 
-## 4. Filter Out Bad or Fake Clips
+## 4. Filter, Trim, and Pack
 
-Every recovery rollout must pass four physical checks before entering the dataset:
-
-1. **Clean completion:** Task succeeds cleanly within time limits and with at most one full retry.
-2. **Physics safety:** No unsafe penetration, extreme force spikes, table or self-collisions, joint jumps, or wild wrist spins.
-3. **No stalls or slow crawls:** No long freezes, rejoins the clean path promptly, and leaves at least one valid training window.
-4. **Drop fake prying, keep real retries:** Pushing sideways against a locked bolt builds high force without moving the part and triggers zero backtracking—we drop that. Real peg rim jams also spike force, but the expert genuinely lifts and backtracks to escape, so we keep those.
-
-:::video assets/videos/vid_prying_vs_rimjam.mp4
-fps: 4
-steps: 41
-4x slow motion: fake prying against a locked nut (dropped) versus a genuine peg rim-jam escape (kept).
-:::
-
-## 5. Trim and Pack the Training Set
-
-- **Hide the artificial push:** Training windows begin at or after handoff, so the policy only learns how to fix mistakes and never how to cause them.
-- **Trim on full-state re-convergence:** Compare both robot hand and object against the clean twin. Once motion rejoins (capped at object settlement), keep one short 8-step action chunk of smooth follow-through and drop the routine tail.
-- **Match camera lighting:** Render each kept scene in a single fresh pass so recovery frames match clean demonstrations identically.
-- **Pack 50/50 by training windows:** Fill half of the fixed total training-window budget with whole clean demos and half with trimmed recovery clips.
-
-:::video-pair assets/data/recovery_round_insert.json assets/data/recovery_round_insert_trimmed.json Round Peg-in-Hole: full rollout on the left showing every segment, beside the exact 18-action window (steps 87–105) kept for the final training dataset on the right.
-:::
+- **Filter bad clips:** Drop failed runs, physics glitches, stalls, and fake prying (high force against a locked object with no movement and no backtracking), while keeping genuine rim-jam recoveries.
+- **Keep only the recovery:** Hide the artificial push completely—start training windows at handoff and trim shortly after the robot and object rejoin the clean twin.
+- **Pack 50/50:** Mix trimmed recovery clips 50/50 by training windows with whole clean demonstrations under the same total data budget.

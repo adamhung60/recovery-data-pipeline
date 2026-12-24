@@ -31,7 +31,7 @@
           "output": "recovery/method.html",
           "nav_title": "Method",
           "badge": "Method",
-          "card_summary": "All five steps on one page: safe push sizes, when to push, smooth ramps, filtering bad clips, and 50/50 dataset packing."
+          "card_summary": "All four steps on one page: safe push sizes, when to push, smooth ramps, and filtering, trimming, and packing."
         }
       ]
     },
