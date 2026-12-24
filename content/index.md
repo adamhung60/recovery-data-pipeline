@@ -1,33 +1,15 @@
 ---
 title: Project Summary
-eyebrow: Overview
-subtitle: Generating realistic recovery clips and diverse human-like demonstrations in simulation so robots handle tight contact tasks reliably.
+eyebrow: Abstract
+subtitle: Scaling behavioral and contact-dynamics diversity in procedural simulation for robot-native pretraining.
 ---
 
-## Bottom Line
+Robot-native pretraining is the future, and procedural simulation is its most scalable source of data. Yet data quantity means little without diversity. Procedural simulation has largely solved visual diversity through rich asset libraries and task diversity through agent-written scripts, but it still lacks **behavioral and contact-dynamics diversity**. Typical scripted demonstrations follow a narrow slice of states for each task, failing to capture the wide range of paths, grasps, speeds, and contact interactions seen in the real world.
 
-Robots trained only on perfect, repetitive scripted demonstrations fail easily on tight contact tasks. We solve both halves of this problem with two task-agnostic simulation pipelines:
+Covering a broader set of states and actions is essential for generalizing across new tasks, robots, demonstrators, and scenes—and for giving downstream reinforcement learning a diverse action base to build on. To unlock this diversity scalably for any task, we propose a task-agnostic simulation pipeline built around two complementary strategies:
 
-1. **[Recovery Pipeline](recovery/overview.html):** Gently push a simulated robot off course, let a reactive expert fix the mistake, and train only on the recovery.
-2. **[Diverse Demo Pipeline](diverse/overview.html):** Turn one stiff scripted expert into a wide fan of smooth, human-like paths, grips, and rhythms.
-3. **[Combining Both](combined/index.html):** Run recovery directly on top of diverse demos so the robot fixes mistakes without snapping back to one rigid path.
+- **[Diverse Demonstrations](diverse/overview.html):** turn a single scripted expert into a wide fan of smooth, human-like trajectories by varying free-space arcs, object-frame grasp poses, arm posture, and timing directly from physics.
+- **[Perturbation & Recovery](recovery/overview.html):** smoothly push nominal runs off course into realistic contact errors and record reactive recoveries, exposing contact-rich states that clean demonstrations never visit.
+- **[Combining Both](combined/index.html):** run recovery directly on top of diverse demonstrations so the robot fixes mistakes onto its active diverse grasp rather than snapping back to one rigid path.
 
-## Motivation
-
-- **Perfect demos teach no recovery.** When a peg catches a rim or a nut slips by two millimeters, a robot trained only on flawless runs has never seen how to back up and try again.
-- **Scripted demos are too repetitive.** A standard expert approaches every layout along one identical line, angle, and speed. Real human demonstrations vary smoothly across arcs, wrist angles, grip widths, and timing.
-
-## Objectives
-
-- **Zero task-specific rules.** Both pipelines discover safe limits directly from simulator physics, with no hand-tuned cap tables or hardcoded stage lists.
-- **Clean, honest data.** Artificial pushes are hidden from policy training, physics glitches and fake prying are filtered out, and camera lighting matches clean demos identically.
-- **Seamless composition.** Running recovery on top of diverse demonstrations repairs back onto the active diverse grasp and path instead of snapping back to one rigid default trajectory.
-
-## Four Benchmark Tasks
-
-Everything on this site is built and verified across four contact-rich MuJoCo tasks spanning two robots:
-
-- **Round Peg-in-Hole** (YAM 6-DoF arm + parallel jaws): pick up a round peg and insert it straight into a tight hole.
-- **Planar Push-to-Zone** (YAM 6-DoF arm + closed pusher): slide a block across the table into a target circle without grasping it.
-- **Hex Nut Threading** (YAM 6-DoF arm + parallel jaws): seat a hex nut on a threaded steel bolt, turn one stroke, release and unwind the wrist, regrip, and thread it down.
-- **LEAP Dexterous Peg-in-Hole** (xArm7 + 16-DoF four-finger LEAP Hand): pinch a peg with three fingers and seat it into a hole.
+Our goal is to show that broader behavioral coverage during pretraining makes downstream post-training—such as sim-to-real fine-tuning via SFT or RL—substantially more effective. Unlike prior agentic DAgger methods that use recovery data mainly as a post-training boost, we expect RL to dominate post-training. The real pretraining bottleneck is no longer raw data volume, but **data quality, state coverage, and efficiency per FLOP**.
