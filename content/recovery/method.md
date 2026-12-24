@@ -1,48 +1,43 @@
 ---
 title: Recovery Pipeline: Method
 eyebrow: Recovery Pipeline
-subtitle: Four simple physical steps that generate, filter, and trim recovery data with no task-specific rules.
+subtitle: Four physics-driven steps that focus recovery practice directly on contact moments—with zero task rules and no baseline policy required.
 ---
 
-## 1. Find Safe Push Sizes
+## 1. Slice by Contact Physics
 
-A large push is safe in open air, while the same push jams violently inside a tight hole. Rather than writing cap tables by hand, we measure safe push limits directly in the simulator.
+Most of a manipulation episode is easy open-air reaching or carrying where policies rarely fail. Instead of spreading pushes across a fixed time grid, we use the same physics contact detector as our diverse demo pipeline to keep **only contact moments and the brief approach right before them**:
 
-- **10 equal time slices, no stage labels.** Take the active task (from start until the object settles in its goal) and split it into 10 equal progress slices.
-- **One shared 4-step ladder.** In every slice, climb the same small-to-large ladder across all 7 robot directions (X, Y, Z, roll, pitch, yaw, and gripper). Stop climbing a direction as soon as clean recovery drops below 80% or pushes turn into fake prying.
-- **Useless or locked axes turn off automatically.** Open-air slices get wide limits, tight insertion slices shrink automatically, spinning a round peg turns off because it does nothing, and pushing sideways on a seated nut turns off because the nut is locked on the bolt.
+- **Skip free reach and mid-air carry.** Empty-air transit is ignored so 100% of recovery budget goes to contact-rich interactions.
+- **Keep a 0.5 s pre-contact buffer as its own chunk.** Right before each contact epoch begins, we carve out a short entry buffer and probe it separately so wide approach and rim-entry limits never collide with tight in-contact limits.
+- **Split long contacts evenly.** Any contact epoch longer than ~2 seconds (such as a long push or nut-threading stroke) splits automatically into equal sub-chunks, stopping just before the object settles so post-settle release is excluded.
 
-:::diagram assets/figures/step1_ladder.png Real limits discovered automatically across the 10 time slices without any task or stage labels.
+:::diagram assets/figures/step1_contact_chunks.png Pure-physics contact chunks discovered automatically with zero phase labels. Free reach and mid-air carry are skipped, each contact gets its own 0.5 s pre-contact entry chunk, and long contacts split evenly.
 :::
 
-## 2. Choose When to Push
+## 2. Measure Safe Push Sizes and Focus on Tricky Chunks
 
-Most of a task is easy transit; failures cluster around brief contact moments. We support two ways to focus pushes on hard moments:
+Using no baseline policy at all, one shared simulator probe automatically sets both **how hard to push** and **where to push more**:
 
-### No-Policy Method (Zero Extra Training)
-Reuse Step 1 directly: keep a **35% even floor** across all 10 slices so nothing is starved, and put **65% extra weight** on slices where Step 1 pushes actually caused retries or failures.
+- **Climb one shared 4-step ladder per chunk.** Across clean scenes, we test all 7 robot directions (X, Y, Z, roll, pitch, yaw, and gripper) from small to large inside every pre-contact and contact chunk. Climbing stops as soon as clean recovery drops below 80% or strict fake prying exceeds 20%.
+- **Dead and locked directions turn off automatically.** A direction stays enabled only if it produces real recoverable displacement or triggers genuine backtracking—so spinning a round peg or pushing sideways on a seated nut switches off on its own.
+- **Weight tricky chunks directly from the ladder.** Chunks where ladder pushes triggered more backtracks or failures automatically receive extra sampling weight on top of an even base across all enabled chunks. When a task has almost zero probing failures (like Push-to-Zone), the weights automatically shrink back toward uniform so tiny noise never skews the budget.
 
-:::diagram assets/figures/step2_no_policy_dist.png No-Policy timing: 35% even coverage plus 65% focus on slices where Step 1 triggered real retries or failures.
-:::
-
-### Policy-Guided Method (Using a Clean-Demo Baseline)
-Run a baseline policy trained on clean demos alongside the ideal clean twin on hundreds of unseen layouts. For every failed run, mark the furthest step where the robot was still on track, ignore everything after it went off course, and focus **75% of pushes** right around those slip points plus a **25% even floor**.
-
-:::diagram assets/figures/step2_policy_dist.png Policy-Guided timing: red dots show the last on-track moment of failed baseline rollouts. Pushes concentrate directly around those slip points.
+:::diagram assets/figures/step2_contact_weights.png Real chunk weights discovered without a baseline policy: an even base covers every contact chunk while extra weight automatically concentrates on harder moments like insertion and nut pickup.
 :::
 
 ## 3. Push the Arm Off Course
 
-If the live expert stays in charge during a nudge, it fights back right away and cancels the mistake. Instead:
+If the live expert stays in charge during a nudge, it fights back immediately and cancels the mistake. Instead:
 
-- **Sample position, rotation, and gripper separately.** Picking translation, rotation (half the time, with tilt kept gentle when combined with translation), and gripper (when active) independently ensures realistic combined mistakes instead of sideways pushes drowning out tilts and grip errors.
-- **Smooth open-loop ramp.** Step backward 0.25 to 0.75 seconds from the target handoff, restore the exact clean snapshot, and ease the offset smoothly into peak error before inverse kinematics. The live expert watches real frames to keep its memory current, but its corrections are ignored during the push.
-- **Instant handoff.** At peak error, drop the artificial push immediately with no pull-back and return full control to the expert. Live force, penetration, and collision guards end the push early if anything gets unsafe.
+- **Sample position, rotation, and gripper separately.** Picking 3D translation, rotation (half the time, with gentle tilt when combined with translation), and gripper (when active) independently creates realistic combined errors instead of sideways pushes drowning out tilts and grip mistakes.
+- **Smooth open-loop ramp inside the chunk.** Pick the target handoff frame inside the chosen contact chunk, step backward 0.25 to 0.75 seconds (never crossing back into an earlier contact epoch), restore the exact clean snapshot, and ease smoothly into peak error before inverse kinematics. The live expert watches real frames to keep its memory current while its corrections are ignored.
+- **Instant handoff with strict chunk matching.** At peak error, drop the artificial push immediately with no pull-back and hand full control back to the expert. Live force, penetration, and collision guards end the push early if anything gets unsafe, and any early cutoff that lands outside the planned chunk is rejected so every kept clip matches its calibrated limits.
 
 :::diagram assets/figures/step3_ramp.png The artificial push eases in smoothly over 0.25 to 0.75 seconds, then stops abruptly at peak error so the expert must recover on its own.
 :::
 
 ## 4. Filter and Trim
 
-- **Filter bad clips:** Drop failed runs, physics glitches, stalls, and fake prying (high force against a locked object with no movement and no backtracking), while keeping genuine rim-jam recoveries.
+- **Filter bad clips:** Drop failed runs, physics glitches, stalls, and strict fake prying (sustained high force against a locked object with almost no movement and zero post-handoff backtracking), while keeping genuine rim-jam recoveries.
 - **Keep only the recovery:** Hide the artificial push completely—start training windows at handoff and trim shortly after the robot and object rejoin the clean twin.

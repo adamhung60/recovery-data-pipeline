@@ -6,7 +6,7 @@ subtitle: Push a simulated robot smoothly off course, let a reactive expert fix 
 
 ## What It Does
 
-A robot trained only on flawless runs freezes whenever it catches a rim or misses slightly. Our recovery pipeline creates realistic, recoverable mistakes in simulation and records clean expert corrections—with **zero task names, zero stage labels, and zero hand-tuned cap tables**.
+A robot trained only on flawless runs freezes whenever it catches a rim or misses slightly. Our recovery pipeline focuses pushes directly on **contact moments and the brief approaches right before them**, recording clean expert corrections—with **zero task names, zero stage labels, and no baseline policy required**.
 
 For each task below, the **left video** shows the full simulated rollout and the **right video** shows only the trimmed recovery clip included in the final training dataset (playing at 0.5x by default). Drag either colored timeline to scrub frame by frame:
 
