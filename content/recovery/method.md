@@ -17,7 +17,7 @@ Manipulation tasks often involve free-space motions like moving towards or carry
 
 ## 2. Measure Safe Push Sizes and Focus on Tricky Chunks
 
-A probe automatically sets both **where to to inject perturbations, and how hard to perturb**:
+A probe automatically sets both **where** and **how hard** to perturb:
 
 - **Climb one shared 4-step ladder per chunk.** Across clean scenes, we test all 7 robot directions (X, Y, Z, roll, pitch, yaw, and gripper) from small to large inside every pre-contact and contact chunk. Climbing stops as soon as clean recovery drops below 80% or strict fake prying exceeds 20%.
 - **Dead and locked directions turn off automatically.** A direction stays enabled only if it produces real recoverable displacement or triggers genuine backtracking—so spinning a round peg or pushing sideways on a seated nut switches off on its own.
