@@ -373,20 +373,42 @@ def render_markdown(
             left_spec = arg1.strip()
             rest_parts = arg2.split(None, 1) if arg2 else []
             right_spec = rest_parts[0].strip() if rest_parts else ""
-            caption = (rest_parts[1].strip() if len(rest_parts) > 1 else "") or "\n".join(inner_lines).strip()
+            left_tag = "Full Rollout"
+            left_sub = "Prefix · Perturbation · Recovery · Suffix"
+            right_tag = "Included in Final Dataset"
+            right_sub = "Recovery + Follow-up Tail Only"
+            cap_lines: list[str] = []
+            if len(rest_parts) > 1 and rest_parts[1].strip():
+                cap_lines.append(rest_parts[1].strip())
+            for ln in inner_lines:
+                s = ln.strip()
+                low = s.lower()
+                if low.startswith("left:"):
+                    left_tag = s.split(":", 1)[1].strip()
+                elif low.startswith("left-sub:"):
+                    left_sub = s.split(":", 1)[1].strip()
+                elif low.startswith("right:"):
+                    right_tag = s.split(":", 1)[1].strip()
+                elif low.startswith("right-sub:"):
+                    right_sub = s.split(":", 1)[1].strip()
+                elif s:
+                    cap_lines.append(s)
+            caption = " ".join(cap_lines).strip()
             left_disk, right_disk = ROOT / left_spec, ROOT / right_spec
             if left_disk.is_file() and right_disk.is_file():
                 left_rel = rel_url(current_output, left_spec)
                 right_rel = rel_url(current_output, right_spec)
                 root_rel = rel_url(current_output, ".")
+                lsub_html = f'<span class="vs-pair-sub">{html.escape(left_sub)}</span>' if left_sub else ""
+                rsub_html = f'<span class="vs-pair-sub">{html.escape(right_sub)}</span>' if right_sub else ""
                 widget = (
                     f'<div class="vs-pair-grid">'
                     f'<div class="vs-pair-col vs-pair-full">'
-                    f'<div class="vs-pair-hdr"><span class="vs-pair-tag">Full Rollout</span><span class="vs-pair-sub">Prefix · Perturbation · Recovery · Suffix</span></div>'
+                    f'<div class="vs-pair-hdr"><span class="vs-pair-tag">{html.escape(left_tag)}</span>{lsub_html}</div>'
                     f'<div class="interactive-media" data-widget="video-sync" data-spec="{html.escape(left_rel)}" data-root="{html.escape(root_rel)}">'
                     f'<div class="media-loading">Loading video...</div></div></div>'
                     f'<div class="vs-pair-col vs-pair-kept">'
-                    f'<div class="vs-pair-hdr"><span class="vs-pair-tag vs-pair-tag-kept">Included in Final Dataset</span><span class="vs-pair-sub">Recovery + Follow-up Tail Only</span></div>'
+                    f'<div class="vs-pair-hdr"><span class="vs-pair-tag vs-pair-tag-kept">{html.escape(right_tag)}</span>{rsub_html}</div>'
                     f'<div class="interactive-media" data-widget="video-sync" data-spec="{html.escape(right_rel)}" data-root="{html.escape(root_rel)}">'
                     f'<div class="media-loading">Loading video...</div></div></div>'
                     f'</div>'
