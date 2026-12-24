@@ -1,42 +1,42 @@
 {
   "fps": 16,
-  "steps": 134,
+  "steps": 125,
   "videos": [
     {
-      "label": "Full Episode \u00b7 steps 0\u2013133",
+      "label": "Full Episode \u00b7 steps 0\u2013124",
       "src": "assets/videos/round_insert_disturbed.mp4"
     }
   ],
   "bands": [
     {
       "start": 0,
-      "end": 75,
+      "end": 73,
       "label": "Prefix",
-      "solidColor": "#94a3b8"
+      "solidColor": "#1d9bf0"
     },
     {
-      "start": 75,
-      "end": 87,
+      "start": 73,
+      "end": 81,
       "label": "Perturbation",
-      "solidColor": "#e11d48"
+      "solidColor": "#ef4444"
     },
     {
-      "start": 87,
-      "end": 97,
+      "start": 81,
+      "end": 88,
       "label": "Recovery",
-      "solidColor": "#059669"
+      "solidColor": "#22c55e"
     },
     {
-      "start": 97,
-      "end": 105,
+      "start": 88,
+      "end": 96,
       "label": "Follow-up tail",
       "solidColor": "#4338ca"
     },
     {
-      "start": 105,
-      "end": 133,
+      "start": 96,
+      "end": 124,
       "label": "Dropped suffix",
-      "solidColor": "#cbd5e1"
+      "solidColor": "#94a3b8"
     }
   ]
 }

@@ -13,19 +13,19 @@
       "start": 0,
       "end": 63,
       "label": "Prefix",
-      "solidColor": "#94a3b8"
+      "solidColor": "#1d9bf0"
     },
     {
       "start": 63,
       "end": 74,
       "label": "Perturbation",
-      "solidColor": "#e11d48"
+      "solidColor": "#ef4444"
     },
     {
       "start": 74,
       "end": 88,
       "label": "Recovery",
-      "solidColor": "#059669"
+      "solidColor": "#22c55e"
     },
     {
       "start": 88,
@@ -37,7 +37,7 @@
       "start": 96,
       "end": 310,
       "label": "Dropped suffix",
-      "solidColor": "#cbd5e1"
+      "solidColor": "#94a3b8"
     }
   ]
 }

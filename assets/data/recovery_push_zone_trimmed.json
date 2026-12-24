@@ -1,24 +1,24 @@
 {
   "fps": 16,
-  "steps": 20,
-  "stepOffset": 78,
+  "steps": 27,
+  "stepOffset": 116,
   "defaultRate": 0.5,
   "videos": [
     {
-      "label": "Steps 78\u201397 (19 actions)",
+      "label": "Steps 116\u2013142 (26 actions)",
       "src": "assets/videos/push_zone_trimmed.mp4"
     }
   ],
   "bands": [
     {
       "start": 0,
-      "end": 11,
+      "end": 18,
       "label": "Recovery",
-      "solidColor": "#059669"
+      "solidColor": "#22c55e"
     },
     {
-      "start": 11,
-      "end": 19,
+      "start": 18,
+      "end": 26,
       "label": "Follow-up tail",
       "solidColor": "#4338ca"
     }

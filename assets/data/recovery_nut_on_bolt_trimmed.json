@@ -1,24 +1,24 @@
 {
   "fps": 16,
-  "steps": 15,
-  "stepOffset": 99,
+  "steps": 19,
+  "stepOffset": 167,
   "defaultRate": 0.5,
   "videos": [
     {
-      "label": "Steps 99\u2013113 (14 actions)",
+      "label": "Steps 167\u2013185 (18 actions)",
       "src": "assets/videos/nut_on_bolt_trimmed.mp4"
     }
   ],
   "bands": [
     {
       "start": 0,
-      "end": 6,
+      "end": 10,
       "label": "Recovery",
-      "solidColor": "#059669"
+      "solidColor": "#22c55e"
     },
     {
-      "start": 6,
-      "end": 14,
+      "start": 10,
+      "end": 18,
       "label": "Follow-up tail",
       "solidColor": "#4338ca"
     }

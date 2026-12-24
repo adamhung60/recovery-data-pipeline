@@ -23,34 +23,34 @@ We compose our diverse engine (**Black-Box v4**) directly with our recovery pipe
 | **Single-Scene (128 rollouts)** | **93.0%** (119 / 128) | **100%** (48 / 48) | 0.0% | 0 |
 | **Full Domain Randomization (64 rollouts)** | **93.8%** (60 / 64) | **100%** (24 / 24) | 0.0% | 0 |
 
-## Diverse + Recovery Branching Overlays
+## Diverse + Recovery Video Examples
 
-In every video below, **gold** is the stiff original expert, **cyan** is the undisturbed diverse demo, **red** is the artificial push, and **green** is the recovery. Each task shows the **full rollout** on the left beside the exact **recovery window included in the final dataset** on the right.
+Each left video shows the full rollout with progressive path traces (**solid blue**: diverse nominal path, **dotted blue**: skipped nominal segment, **red**: perturbation, **green**: recovery back onto solid blue, **thin dashed gold**: stiff original expert for reference). Each right video shows the raw un-overlaid training clip included in the final dataset.
 
 ### Round Peg-in-Hole
 
-After a 17.1 mm push during approach and grasp, the arm lifts, recovers, and rejoins its own cyan diverse branch within **0.8 mm** (versus 27.1 mm away from the stiff gold path). Steps 43–63 enter the dataset.
+After a 17.1 mm push during approach and grasp, the arm lifts, recovers, and rejoins its own blue diverse branch within **0.8 mm** (versus 27.1 mm away from the stiff gold path). Steps 43–63 enter the dataset.
 
-:::video-pair assets/data/combined_round_insert.json assets/data/combined_round_insert_trimmed.json Round Peg-in-Hole Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 43–63) on the right.
+:::video-pair assets/data/combined_round_insert.json assets/data/combined_round_insert_trimmed.json Round Peg-in-Hole Diverse + Recovery: full rollout with progressive path traces on the left beside the raw kept training clip (steps 43–63) on the right.
 :::
 
 ### Planar Push-to-Zone
 
-After a 13.1 mm off-course push, the arm corrects smoothly onto its curved cyan diverse path within **3.2 mm** instead of jumping 35.0 mm back to the gold spine. Steps 43–73 enter the dataset.
+After a 13.1 mm off-course push, the arm corrects smoothly onto its curved blue diverse path within **3.2 mm** instead of jumping 35.0 mm back to the gold spine. Steps 43–73 enter the dataset.
 
-:::video-pair assets/data/combined_push_zone.json assets/data/combined_push_zone_trimmed.json Planar Push-to-Zone Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 43–73) on the right.
+:::video-pair assets/data/combined_push_zone.json assets/data/combined_push_zone_trimmed.json Planar Push-to-Zone Diverse + Recovery: full rollout with progressive path traces on the left beside the raw kept training clip (steps 43–73) on the right.
 :::
 
 ### Hex Nut Threading
 
-Even after a 13.5 mm push and a full retry during nut alignment, the arm preserves its diverse grasp offset and rejoins its cyan diverse twin within **0.6 mm** (versus 7.0 mm from original). Steps 74–96 enter the dataset.
+Even after a 13.5 mm push and a full retry during nut alignment, the arm preserves its diverse grasp offset and rejoins its blue diverse twin within **0.6 mm** (versus 7.0 mm from original). Steps 74–96 enter the dataset.
 
-:::video-pair assets/data/combined_nut_on_bolt.json assets/data/combined_nut_on_bolt_trimmed.json Hex Nut Threading Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 74–96) on the right.
+:::video-pair assets/data/combined_nut_on_bolt.json assets/data/combined_nut_on_bolt_trimmed.json Hex Nut Threading Diverse + Recovery: full rollout with progressive path traces on the left beside the raw kept training clip (steps 74–96) on the right.
 :::
 
 ### LEAP Dexterous Peg-in-Hole
 
-After a 15.6 mm palm push on the 23-DoF hand, the controller preserves its rotated three-finger tripod grasp and rejoins its diverse branch within **3.8 mm** (versus 30.9 mm from original). Steps 20–55 enter the dataset.
+After a 15.6 mm palm push on the 23-DoF hand, the controller preserves its rotated three-finger tripod grasp and rejoins its blue diverse branch within **3.8 mm** (versus 30.9 mm from original). Steps 20–55 enter the dataset.
 
-:::video-pair assets/data/combined_leap_peg_in_hole.json assets/data/combined_leap_peg_in_hole_trimmed.json LEAP Dexterous Peg-in-Hole Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 20–55) on the right.
+:::video-pair assets/data/combined_leap_peg_in_hole.json assets/data/combined_leap_peg_in_hole_trimmed.json LEAP Dexterous Peg-in-Hole Diverse + Recovery: full rollout with progressive path traces on the left beside the raw kept training clip (steps 20–55) on the right.
 :::
