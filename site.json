@@ -7,7 +7,7 @@
       "items": [
         {
           "slug": "index",
-          "source": "content/index.md",
+          "source": "content/00-summary/index.md",
           "output": "index.html",
           "nav_title": "Project Summary",
           "skip_card": true
@@ -19,7 +19,7 @@
       "items": [
         {
           "slug": "expert/index",
-          "source": "content/expert/index.md",
+          "source": "content/01-expert/index.md",
           "output": "expert/index.html",
           "nav_title": "Reactive Expert",
           "skip_card": true
@@ -31,7 +31,7 @@
       "items": [
         {
           "slug": "diverse/overview",
-          "source": "content/diverse/overview.md",
+          "source": "content/02-diverse/overview.md",
           "output": "diverse/overview.html",
           "nav_title": "Overview & Videos",
           "badge": "Overview",
@@ -39,7 +39,7 @@
         },
         {
           "slug": "diverse/method",
-          "source": "content/diverse/method.md",
+          "source": "content/02-diverse/method.md",
           "output": "diverse/method.html",
           "nav_title": "Method",
           "badge": "Method",
@@ -52,7 +52,7 @@
       "items": [
         {
           "slug": "recovery/overview",
-          "source": "content/recovery/overview.md",
+          "source": "content/03-recovery/overview.md",
           "output": "recovery/overview.html",
           "nav_title": "Overview & Videos",
           "badge": "Overview",
@@ -60,7 +60,7 @@
         },
         {
           "slug": "recovery/method",
-          "source": "content/recovery/method.md",
+          "source": "content/03-recovery/method.md",
           "output": "recovery/method.html",
           "nav_title": "Method",
           "badge": "Method",
@@ -73,7 +73,7 @@
       "items": [
         {
           "slug": "combined/index",
-          "source": "content/combined/index.md",
+          "source": "content/04-combined/index.md",
           "output": "combined/index.html",
           "nav_title": "Diverse Demos + Recovery",
           "badge": "Composition",
@@ -86,7 +86,7 @@
       "items": [
         {
           "slug": "results/in-distribution-sr",
-          "source": "content/results/in-distribution-sr.md",
+          "source": "content/05-results/in-distribution-sr.md",
           "output": "results/in-distribution-sr.html",
           "nav_title": "In-Distribution Success Rate",
           "badge": "Experiment 1",
@@ -94,7 +94,7 @@
         },
         {
           "slug": "results/sim-to-real",
-          "source": "content/results/sim-to-real.md",
+          "source": "content/05-results/sim-to-real.md",
           "output": "results/sim-to-real.html",
           "nav_title": "Real-World Finetuning (Upcoming)",
           "badge": "Upcoming",
