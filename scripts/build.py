@@ -92,6 +92,15 @@ class InlineRenderer:
         # Unescape escaped dollar signs \$
         text = text.replace("\\$", "$")
 
+        # Footnote asterisk links [*](#fn-...) or [\*](#fn-...) protected from italic parsing
+        def _fn_link_repl(m: re.Match[str]) -> str:
+            href = "#" + m.group(1)
+            return hold(f'<a class="fn-ref" href="{html.escape(href, quote=True)}" aria-label="Footnote">*</a>')
+
+        text = re.sub(r"\[\\?\*\]\(#([^)]+)\)", _fn_link_repl, text)
+        # Literal escaped asterisks \* protected from italic parsing
+        text = re.sub(r"\\\*", lambda _: hold("*"), text)
+
         # Markdown links [label](href)
         def _link_repl(m: re.Match[str]) -> str:
             label = m.group(1)
@@ -230,6 +239,12 @@ def render_markdown(
                 f'{chip_html}'
                 f'</div>'
             )
+
+        if kind == "footnote":
+            fid = arg1.strip() or "fn"
+            text = (arg2.strip() + " " + " ".join(ln.strip() for ln in inner_lines)).strip()
+            plain_parts.append(text)
+            return f'<div class="doc-footnote" id="{html.escape(fid)}">{inline.render(text)}</div>'
 
         if kind == "callout":
             variant = arg1 if arg1 in {"note", "insight", "invariant", "caution", "status"} else "note"

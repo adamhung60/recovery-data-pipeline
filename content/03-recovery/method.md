@@ -1,44 +1,45 @@
 ---
 title: Recovery Pipeline: Method
 eyebrow: Recovery Pipeline
-subtitle: Four physics-driven steps that focus recovery practice directly on contact moments—with zero task rules and no baseline policy required.
+subtitle: Four physics-driven steps that focus recovery practice directly on contact phases—with zero task rules and no baseline policy required.
 ---
 
 ## 1. Slice by Contact Physics
 
-Manipulation tasks often involve free-space motions like moving towards or carrying an object, which are not contact-rich or failure-dense. We focus our recovery data generation pipeline on the contact-rich portions of tasks.
+Manipulation tasks often involve free-space motions like reaching toward or carrying an object, which are not contact-rich or failure-dense. We slice each nominal trajectory into **phases** purely from live simulator physics—zero task labels required—so recovery data concentrates on contact-rich interactions:
 
-- **Skip free reach and mid-air carry.** Empty-air transit is ignored so 100% of recovery budget goes to contact-rich interactions.
-- **Keep a 0.5 s pre-contact buffer as its own chunk.** Right before each contact epoch begins, we carve out a short entry buffer and probe it separately so wide approach and rim-entry limits never collide with tight in-contact limits.
-- **Split long contacts evenly.** Any contact epoch longer than ~2 seconds (such as a long push or nut-threading stroke) splits automatically into equal sub-chunks, stopping just before the object settles so post-settle release is excluded.
+- **Classify every step from contact forces and lift height.** Checking robot–object contact force alongside whether the object is touching the environment or lifted above the table automatically labels every step as **free motion** (no robot–object contact), **mid-air carry** (grasped and lifted clear of the table/fixtures), or **contact** (robot and object interacting against a surface or fixture).
+- **Build ordered pre-contact and contact phases.** We skip standalone free motion and mid-air carry, stop just before the object settles (excluding post-settle release), and slice the remaining contact spans into ordered phases: a short **0.5 s pre-contact phase** right before each contact span (so wide approach limits stay separate from tight in-contact limits) followed by the **contact span** itself (bridging brief contact flicker, and subdividing long continuous contacts evenly).
 
-:::diagram assets/figures/step1_contact_chunks.png Pure-physics contact chunks discovered automatically with zero phase labels. Free reach and mid-air carry are skipped, each contact gets its own 0.5 s pre-contact entry chunk, and long contacts split evenly.
+:::diagram assets/figures/step1_contact_chunks.png Pure-physics contact phases discovered automatically with zero task labels. Free motion and mid-air carry are skipped, each contact span gets a 0.5 s pre-contact approach phase, and long contacts split evenly.
 :::
 
-## 2. Measure Safe Push Sizes and Focus on Tricky Chunks
+## 2. Calibrate Safe Push Sizes and Phase Weights
 
-A probe automatically sets both **where** and **how hard** to perturb:
+Safe perturbation sizes vary sharply across a task: a 20 mm offset is harmless during approach, whereas the same push inside a tight hole or on threads breaks physics or leaves the expert unable to recover. A single simulator probe automatically calibrates both **how hard** and **where** to perturb—without needing a baseline policy:
 
-- **Climb one shared 4-step ladder per chunk.** Starting with nominal trajectories, we perturb the robot end-effector in all directions (X, Y, Z, roll, pitch, yaw, and gripper) from small to large inside every pre-contact and contact chunk. Climbing stops as soon as clean recovery drops below 80% or jamming exceeds 20%.
-- **How perturbations work on grippers and dexterous hands.** All perturbations are applied **before inverse kinematics** in this same 7-D command space—never directly to raw finger joints. On a parallel-jaw gripper, the gripper axis simply opens or closes the jaw width. On a dexterous hand, position and rotation move the **palm** as a unit in world coordinates, while the gripper axis perturbs the **fingertip end-effector targets in the palm frame** radially outward or inward from the center of the active fingertips—widening or tightening the pinch as one coupled aperture—and fingertip IK converts those shifted fingertip positions into finger joint commands.
-- **Dead and locked directions turn off automatically.** A direction stays enabled only if it produces real recoverable displacement or triggers genuine backtracking—so spinning a round peg or pushing sideways on a seated nut switches off on its own.
-- **Weight tricky chunks directly from the ladder.** Chunks where ladder pushes triggered more backtracks or failures automatically receive extra sampling weight on top of an even base across all enabled chunks. When a task has almost zero probing failures (like Push-to-Zone), the weights automatically shrink back toward uniform so tiny noise never skews the budget.
+- **Calibrate each axis separately per phase.** Inside every pre-contact and contact phase, we perturb nominal trajectories along a 4-step magnitude ladder **one axis at a time** across all 7 robot directions (X, Y, Z, roll, pitch, yaw, and gripper). Climbing stops for that axis as soon as clean recovery drops below 80% or **jamming**[\*](#fn-jamming) exceeds 20%. Any axis that neither produces meaningful recoverable displacement nor triggers retries turns off automatically (for example, spinning a round peg or pushing sideways on a seated nut). All perturbations act **before inverse kinematics** in this 7-D command space rather than directly on finger joints: on a parallel-jaw gripper, the gripper axis opens or closes jaw width; on a dexterous hand, position and rotation move the **palm** in world coordinates while the gripper axis scales **fingertip end-effector targets** radially outward or inward in the palm frame before fingertip IK computes finger joint commands.
+- **Weight tricky phases directly from the probe.** Phases where ladder perturbations triggered more retries or failures receive higher sampling weight on top of an even base across all enabled phases. When a task has near-zero probing failures (such as Push-to-Zone), the weights shrink smoothly back toward uniform so noise does not skew the budget.
 
-:::diagram assets/figures/step2_contact_weights.png Real chunk weights discovered without a baseline policy: an even base covers every contact chunk while extra weight automatically concentrates on harder moments like insertion and nut pickup.
+:::diagram assets/figures/step2_contact_weights.png Real phase weights discovered without a baseline policy: an even base covers every contact phase while extra weight automatically concentrates on harder phases like insertion and nut pickup.
 :::
 
-## 3. Push the Arm Off Course
+## 3. Perturb the Trajectory
 
-If the live expert stays in charge during a nudge, it fights back immediately and cancels the mistake. Instead:
+If the live expert stayed in control during a nudge, it would immediately push back and cancel the mistake. Instead, we inject one short, smooth **open-loop** perturbation forward into the target phase:
 
-- **Sample position, rotation, and gripper separately.** Picking 3D translation, rotation (half the time, with gentle tilt when combined with translation), and gripper (when active) independently creates realistic combined errors instead of sideways pushes drowning out tilts and grip mistakes.
-- **Smooth open-loop ramp inside the chunk.** Pick the target handoff frame inside the chosen contact chunk, step backward 0.25 to 0.75 seconds (never crossing back into an earlier contact epoch), restore the exact clean snapshot, and ease smoothly into peak error before inverse kinematics. The live expert watches real frames to keep its memory current while its corrections are ignored.
-- **Instant handoff with strict chunk matching.** At peak error, drop the artificial push immediately with no pull-back and hand full control back to the expert. Live force, penetration, and collision guards end the push early if anything gets unsafe, and any early cutoff that lands outside the planned chunk is rejected so every kept clip matches its calibrated limits.
+- **Sample translation, rotation, and gripper as separate physical groups.** Rather than perturbing one scalar axis at a time, we draw a 3D translation direction, an optional 3D rotation direction, and an optional gripper offset independently within the phase's calibrated per-axis limits. Because those limits were calibrated one axis at a time, stacking full translation, full rotation, and full grip on every trial would often compound into unrecoverable states; keeping rotation and grip optional and capping simultaneous tilts keeps combined 3D errors (such as arriving off-center and slightly tilted) realistic and recoverable.
+- **Ramp smoothly forward into the target phase.** We pick a target handoff frame inside the chosen phase and start the ramp 0.25 to 0.75 seconds earlier—allowed to begin in the preceding free-space or pre-contact motion, just not back inside an earlier completed contact span so we do not disrupt an earlier interaction. Restoring the exact clean snapshot at that start frame, we replay **forward in time**, smoothly easing the offset from 0% to 100% before inverse kinematics. During this ramp, the expert watches live frames to keep its internal state updated, while its corrective commands are ignored.
+- **Hand off cleanly with live safety guards.** At the target handoff frame, we drop the artificial offset immediately (with no pull-back) and return full control to the reactive expert. While the ramp runs, live force, penetration, and collision guards stop the push early and hand control back right away if contact gets unsafe. If a guard ends the ramp early *before* the robot even reaches the planned phase, we discard that trial so every kept clip actually tests the planned phase under its calibrated limits.
 
-:::diagram assets/figures/step3_ramp.png The artificial push eases in smoothly over 0.25 to 0.75 seconds, then stops abruptly at peak error so the expert must recover on its own.
+:::diagram assets/figures/step3_ramp.png The artificial push eases smoothly forward over 0.25 to 0.75 seconds, then stops abruptly at peak error so the reactive expert must recover on its own.
 :::
 
 ## 4. Filter and Trim
 
-- **Filter bad clips:** Drop failed runs, physics glitches, stalls, and jamming (sustained high force against a locked object with almost no movement and zero post-handoff backtracking), while keeping genuine rim-jam recoveries.
-- **Keep only the recovery:** Hide the artificial push completely—start training windows at handoff and trim shortly after the robot and object rejoin the clean twin.
+- **Filter bad clips while keeping genuine contact escapes:** We drop failed runs, physics glitches, stalls, and **jamming**[\*](#fn-jamming). Because jamming requires zero post-handoff backtracking, we keep **genuine high-force contact escapes**—cases where a part catches or wedges against a surface and spikes force, but the expert detects the block, backtracks to free it, and finishes cleanly.
+- **Keep only the recovery window:** We hide the artificial push completely by starting training windows at handoff. To detect when recovery finishes, we compare the rollout against its undisturbed clean twin at every step after handoff (and after any backtracking ends) and mark recovery complete once both robot hand and object stay closely aligned with the clean twin for several consecutive steps (or once the object settles in its goal), keeping one short **action chunk** afterward for smooth follow-through.
+
+:::footnote fn-jamming
+\* **Jamming:** sustained high force against a locked object with almost no movement and zero post-handoff backtracking.
+:::
