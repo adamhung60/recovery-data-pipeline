@@ -6,7 +6,7 @@ subtitle: Four physics-driven steps that focus recovery practice directly on con
 
 ## 1. Slice by Contact Physics
 
-Most of a manipulation episode is easy open-air reaching or carrying where policies rarely fail. Instead of spreading pushes across a fixed time grid, we use the same physics contact detector as our diverse demo pipeline to keep **only contact moments and the brief approach right before them**:
+Manipulation tasks often involve free-space motions like moving towards or carrying an object, which are not contact-rich or failure-dense. We focus our recovery data generation pipeline on the contact-rich portions of tasks.
 
 - **Skip free reach and mid-air carry.** Empty-air transit is ignored so 100% of recovery budget goes to contact-rich interactions.
 - **Keep a 0.5 s pre-contact buffer as its own chunk.** Right before each contact epoch begins, we carve out a short entry buffer and probe it separately so wide approach and rim-entry limits never collide with tight in-contact limits.
@@ -17,7 +17,7 @@ Most of a manipulation episode is easy open-air reaching or carrying where polic
 
 ## 2. Measure Safe Push Sizes and Focus on Tricky Chunks
 
-Using no baseline policy at all, one shared simulator probe automatically sets both **how hard to push** and **where to push more**:
+A probe automatically sets both **where to to inject perturbations, and how hard to perturb**:
 
 - **Climb one shared 4-step ladder per chunk.** Across clean scenes, we test all 7 robot directions (X, Y, Z, roll, pitch, yaw, and gripper) from small to large inside every pre-contact and contact chunk. Climbing stops as soon as clean recovery drops below 80% or strict fake prying exceeds 20%.
 - **Dead and locked directions turn off automatically.** A direction stays enabled only if it produces real recoverable displacement or triggers genuine backtracking—so spinning a round peg or pushing sideways on a seated nut switches off on its own.
