@@ -73,11 +73,20 @@
       "group": "Results",
       "items": [
         {
-          "slug": "results/index",
-          "source": "content/results/index.md",
-          "output": "results/index.html",
-          "nav_title": "Results",
-          "skip_card": true
+          "slug": "results/in-distribution-sr",
+          "source": "content/results/in-distribution-sr.md",
+          "output": "results/in-distribution-sr.html",
+          "nav_title": "In-Distribution Success Rate",
+          "badge": "Experiment 1",
+          "card_summary": "In-distribution success rate with nominal data only versus with recovery data across three arm tasks."
+        },
+        {
+          "slug": "results/sim-to-real",
+          "source": "content/results/sim-to-real.md",
+          "output": "results/sim-to-real.html",
+          "nav_title": "Real-World Finetuning (Upcoming)",
+          "badge": "Upcoming",
+          "card_summary": "Pretraining on diverse plus recovery sim data versus nominal-only demos, then finetuning on real-world teleop data."
         }
       ]
     }
