@@ -18,7 +18,7 @@ We compose our diverse engine (**Black-Box v4**) directly with our recovery pipe
 
 ## Verification Summary
 
-| Suite | Clean Recovery Rate | Stays on Diverse Branch (No Snapback) | Fake Prying | Long Stalls |
+| Suite | Clean Recovery Rate | Stays on Diverse Branch (No Snapback) | Jamming | Long Stalls |
 | --- | --- | --- | --- | --- |
 | **Single-Scene (128 rollouts)** | **93.0%** (119 / 128) | **100%** (48 / 48) | 0.0% | 0 |
 | **Full Domain Randomization (64 rollouts)** | **93.8%** (60 / 64) | **100%** (24 / 24) | 0.0% | 0 |

@@ -19,7 +19,8 @@ Manipulation tasks often involve free-space motions like moving towards or carry
 
 A probe automatically sets both **where** and **how hard** to perturb:
 
-- **Climb one shared 4-step ladder per chunk.** Starting with nominal trajectories, we perturb the robot end-effector in all directions (X, Y, Z, roll, pitch, yaw, and gripper) from small to large inside every pre-contact and contact chunk. Climbing stops as soon as clean recovery drops below 80% or strict fake prying exceeds 20%.
+- **Climb one shared 4-step ladder per chunk.** Starting with nominal trajectories, we perturb the robot end-effector in all directions (X, Y, Z, roll, pitch, yaw, and gripper) from small to large inside every pre-contact and contact chunk. Climbing stops as soon as clean recovery drops below 80% or jamming exceeds 20%.
+- **How perturbations work on grippers and dexterous hands.** All perturbations are applied **before inverse kinematics** in this same 7-D command space—never directly to raw finger joints. On a parallel-jaw gripper, the gripper axis simply opens or closes the jaw width. On a dexterous hand, position and rotation move the **palm** as a unit in world coordinates, while the gripper axis perturbs the **fingertip end-effector targets in the palm frame** radially outward or inward from the center of the active fingertips—widening or tightening the pinch as one coupled aperture—and fingertip IK converts those shifted fingertip positions into finger joint commands.
 - **Dead and locked directions turn off automatically.** A direction stays enabled only if it produces real recoverable displacement or triggers genuine backtracking—so spinning a round peg or pushing sideways on a seated nut switches off on its own.
 - **Weight tricky chunks directly from the ladder.** Chunks where ladder pushes triggered more backtracks or failures automatically receive extra sampling weight on top of an even base across all enabled chunks. When a task has almost zero probing failures (like Push-to-Zone), the weights automatically shrink back toward uniform so tiny noise never skews the budget.
 
@@ -39,5 +40,5 @@ If the live expert stays in charge during a nudge, it fights back immediately an
 
 ## 4. Filter and Trim
 
-- **Filter bad clips:** Drop failed runs, physics glitches, stalls, and strict fake prying (sustained high force against a locked object with almost no movement and zero post-handoff backtracking), while keeping genuine rim-jam recoveries.
+- **Filter bad clips:** Drop failed runs, physics glitches, stalls, and jamming (sustained high force against a locked object with almost no movement and zero post-handoff backtracking), while keeping genuine rim-jam recoveries.
 - **Keep only the recovery:** Hide the artificial push completely—start training windows at handoff and trim shortly after the robot and object rejoin the clean twin.

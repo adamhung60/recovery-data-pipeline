@@ -1,6 +1,6 @@
 {
-  "title": "Recovery & Diverse Data",
-  "tagline": "Concise guide to our recovery data pipeline, diverse demonstration pipeline, and how they combine.",
+  "title": "Diverse & Recovery Data",
+  "tagline": "Concise guide to our diverse demonstration pipeline, recovery data pipeline, and how they combine.",
   "sections": [
     {
       "group": "Project Summary",
@@ -27,27 +27,6 @@
       ]
     },
     {
-      "group": "Recovery Pipeline",
-      "items": [
-        {
-          "slug": "recovery/overview",
-          "source": "content/recovery/overview.md",
-          "output": "recovery/overview.html",
-          "nav_title": "Overview & Videos",
-          "badge": "Overview",
-          "card_summary": "What recovery data does, how a single clip is structured, and slow-motion examples across all four tasks."
-        },
-        {
-          "slug": "recovery/method",
-          "source": "content/recovery/method.md",
-          "output": "recovery/method.html",
-          "nav_title": "Method",
-          "badge": "Method",
-          "card_summary": "Contact-only no-policy method on one page: physics contact chunks, per-chunk ladders and weights, smooth ramps, and filtering and trimming."
-        }
-      ]
-    },
-    {
       "group": "Diverse Demo Pipeline",
       "items": [
         {
@@ -65,6 +44,27 @@
           "nav_title": "Method",
           "badge": "Method",
           "card_summary": "One-page walkthrough of physics segmentation, directional auto-calibration, virtual-frame execution, and realism gates."
+        }
+      ]
+    },
+    {
+      "group": "Recovery Pipeline",
+      "items": [
+        {
+          "slug": "recovery/overview",
+          "source": "content/recovery/overview.md",
+          "output": "recovery/overview.html",
+          "nav_title": "Overview & Videos",
+          "badge": "Overview",
+          "card_summary": "What recovery data does, how a single clip is structured, and slow-motion examples across all four tasks."
+        },
+        {
+          "slug": "recovery/method",
+          "source": "content/recovery/method.md",
+          "output": "recovery/method.html",
+          "nav_title": "Method",
+          "badge": "Method",
+          "card_summary": "Contact-only no-policy method on one page: physics contact chunks, per-chunk ladders and weights, smooth ramps, and filtering and trimming."
         }
       ]
     },

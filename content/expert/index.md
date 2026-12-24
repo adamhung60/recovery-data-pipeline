@@ -21,4 +21,4 @@ Because the expert checks live physical progress before every move, it can alrea
 
 ## Why We Still Need the Data Pipelines
 
-On clean scenes, this expert finishes cleanly with **zero backtracks**, so nominal demonstrations never expose its recovery behaviors and always follow one stiff path. Our [Recovery Pipeline](recovery/overview.html) deliberately perturbs the robot so the reactive expert demonstrates how to recover from contact errors, while our [Diverse Demo Pipeline](diverse/overview.html) wraps the exact same expert to generate varied, human-like trajectories.
+On clean scenes, this expert finishes cleanly with **zero backtracks**, so nominal demonstrations never expose its recovery behaviors and always follow one stiff path. Our [Diverse Demo Pipeline](diverse/overview.html) wraps this expert to generate varied, human-like trajectories, while our [Recovery Pipeline](recovery/overview.html) deliberately perturbs the robot so the reactive expert demonstrates how to recover from contact errors.
