@@ -43,7 +43,7 @@
           "output": "diverse/method.html",
           "nav_title": "Method",
           "badge": "Method",
-          "card_summary": "One-page walkthrough of physics segmentation, directional auto-calibration, virtual-frame execution, and realism gates."
+          "card_summary": "One-page walkthrough of physics contact-phase slicing, directional signed calibration, virtual-frame execution, and realism gates."
         }
       ]
     },
@@ -64,7 +64,7 @@
           "output": "recovery/method.html",
           "nav_title": "Method",
           "badge": "Method",
-          "card_summary": "Contact-only no-policy method on one page: physics contact phases, per-phase ladders and weights, smooth ramps, and filtering and trimming."
+          "card_summary": "Contact-only no-policy method (R1) on one page: physics contact phases, signed per-axis calibration, ellipsoid pushes, and filtering and trimming."
         }
       ]
     },

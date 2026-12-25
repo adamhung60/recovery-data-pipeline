@@ -5,9 +5,9 @@ eyebrow: Diverse Demo Pipeline
 
 ## What It Does
 
-A typical scripted expert solves every layout along one deterministic path. Real motions naturally much more diverse, with varied motion arcs, grasps, and tempo.
+A typical scripted expert solves every layout along one deterministic path. Real motions are naturally much more diverse, with varied motion arcs, grasps, and tempo.
 
-Our diverse demonstration engine wraps an existing reactive scripted policy and generates diverse smooth branches purely from simulator physics, without per-task engineering.
+Our diverse demonstration engine wraps an existing reactive scripted policy and generates diverse smooth branches purely from simulator physics, without per-task engineering. This forms the first layer of our data stack—broadening clean, on-manifold motions and grasps before our [Recovery Pipeline](recovery/overview.html) adds off-manifold contact error corrections.
 
 ## Branching Overlay Videos Across All Four Tasks
 
@@ -20,7 +20,7 @@ poster: assets/diverse/round_insert_fan.png
 label: Round Peg-in-Hole · Branching Overlay
 fps: 16
 steps: 118
-Gold is the original stiff expert (7.3 s); cyan, magenta, and green are three farthest-apart Black-Box v4 runs.
+Gold is the original stiff expert (7.3 s); cyan, magenta, and green are three farthest-apart diverse runs.
 :::
 
 ### Planar Push-to-Zone

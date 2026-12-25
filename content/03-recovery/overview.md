@@ -6,7 +6,7 @@ subtitle: Push a simulated robot smoothly off course, let a reactive expert fix 
 
 ## What It Does
 
-Flawless demonstrations cover a small fraction of the states and contact interactions that happen in the real world, where mistakes are inevitable. As shown by method like Dagger, policies benefit greatly from exposure to common error states and the actions that can fix them. Our recovery pipeline perturbs contact-rich interactions towards failure, and then generates recoveries trajectories from those states. For maximum generality and scalability, the pipeline avoids task-phase labels and also doesn't require an already-trained policy to generate rollouts.
+Flawless demonstrations—even diverse ones—cover only a small fraction of the states and contact interactions that happen in the real world, where mistakes are inevitable. As shown by methods like DAgger, policies benefit greatly from exposure to common error states and the actions that can fix them. Building on the same reactive expert and physics-based phase slicing as our [Diverse Demo Pipeline](diverse/overview.html), our recovery pipeline perturbs contact-rich interactions toward failure and records reactive recovery trajectories from those off-manifold states. For maximum generality and scalability, the pipeline avoids task-phase labels and does not require an already-trained policy to generate rollouts.
 
 For each task below, the **left video** shows the full simulated rollout and the **right video** shows only the trimmed recovery clip included in the final training dataset.
 

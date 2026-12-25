@@ -21,4 +21,4 @@ Because the expert checks live physical progress before every move, it can alrea
 
 ## Why We Still Need the Data Pipelines
 
-Without any perturbations, the experts typically just follow one stiff nominal path, and don't expose the recovery behaviors it is capable of. Our [Diverse Demo Pipeline](diverse/overview.html) wraps this expert to generate varied, human-like trajectories, while our [Recovery Pipeline](recovery/overview.html) deliberately perturbs the robot so the reactive expert demonstrates how to recover from contact errors.
+Without any perturbations, the experts typically just follow one stiff nominal path, and don't expose the recovery behaviors it is capable of. Our [Diverse Demo Pipeline](diverse/overview.html) wraps this expert to broaden its clean motions, grasps, and timing, while our [Recovery Pipeline](recovery/overview.html) reuses the same physics-based contact slicing and directional calibration to push contact interactions off manifold so the expert demonstrates mistake corrections. [Combining both](combined/index.html) layers those recoveries directly on top of diverse demonstrations.
