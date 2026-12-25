@@ -11,11 +11,10 @@ However, our recovery pipeline was built to recover to a specific nominal path, 
 
 ## The Fix
 
-Because both pipelines share the same physics-based contact-phase slicing and reactive expert interface, we run our contact-phase recovery pipeline directly on top of diverse rollouts as follows:
+Both pipelines share the same reactive expert and physics-based contact-phase slicing, so we run our recovery pipeline directly on top of diverse demonstrations (reusing the calibrated perturbation limits from nominal demos, or optionally re-probing on diverse rollouts):
 
-1. **Use the diverse demo as the clean twin.** First generate a diverse demo, then measure recovery against that demo, instead of the original nominal path.
-2. **Freeze extra bending during the push, keep the grasp offset locked.** While the open-loop push runs, pause the free-space arc filter so it does not wind up against the push, and keep the sampled grasp offset intact so the fingers never twist the held object. If a pre-contact push crosses from the diverse free-space approach directly into contact, handoff transitions cleanly into the contact controller rather than replanning a free-space arc.
-3. **Repair back onto the active diverse branch at handoff.** When control returns, smoothly re-anchor any remaining approach spline from the live pose toward the sampled diverse grasp target, gently decay extra outward free-space bending without jumps, and apply the virtual frame (including equivariant fingertip and joint offsets on dexterous hands) so recovery steers right back onto the active diverse grasp. The grasp offset only relaxes smoothly in mid-air if the expert explicitly lets go to re-grasp.
+1. **Use the diverse demo as the clean twin.** Because a diverse rollout runs at its own speed and grasp angle, we slice active contact phases on that diverse rollout, apply the open-loop perturbation to its actions, and compare against it to detect when recovery finishes and trim the clip.
+2. **Recover onto the diverse trajectory instead of the stiff path.** Because the coordinate-shift wrapper stays active for the diverse grasp during and after the push, the reactive expert steers mistakes back onto the active diverse trajectory and grasp—never snapping back to the stiff original path.
 
 ## Diverse + Recovery Video Examples
 
