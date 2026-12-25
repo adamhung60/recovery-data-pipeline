@@ -1,20 +1,19 @@
 ---
 title: Combining Diverse Demos + Recovery
 eyebrow: Combining Both Pipelines
-subtitle: Running recovery directly on top of diverse demonstrations so the robot fixes mistakes onto its active diverse grasp instead of snapping back to the stiff original path.
 ---
 
 ## Why Naive Combination Breaks
 
-Our [Diverse Demo Pipeline](diverse/overview.html) broadens clean, on-manifold motions and grasps, while our [Recovery Pipeline](recovery/overview.html) adds off-manifold contact error corrections. Putting them together gives the pretrained model both behavioral variety and mistake recovery across the full diverse motion distribution—not just around one stiff path.
+Our [Diverse Demo Pipeline](diverse/overview.html) broadens the clean motions and grasps the expert can generate, while our [Recovery Pipeline](recovery/overview.html) adds coverage of error states, as well as recovery actions. We want to combine both of these data distributions to get the widest and richest possible coverage of task executions.
 
-However, if you inject a recovery push onto a diverse demonstration and hand control back naively, the expert tries to snap the arm straight back to the stiff original path. While holding an object at a rotated grasp or carrying it along a wide arc, snapping back twists the part, drops it, or creates unnatural jumps.
+However, our recovery pipeline was built to recover to a specific nominal path, so we must make some small adjustments to combine the two pipelines.
 
-## Three Simple Rules That Make Composition Clean
+## The Fix
 
-Because both pipelines share the same physics-based contact-phase slicing and reactive expert interface, we run our contact-phase recovery pipeline directly on top of diverse rollouts using three rules:
+Because both pipelines share the same physics-based contact-phase slicing and reactive expert interface, we run our contact-phase recovery pipeline directly on top of diverse rollouts as follows:
 
-1. **Use the diverse demo as the clean twin.** Snapshot the full simulator, adapter, 7-DoF elbow solver, arc smoother, and expert before every step of the diverse rollout. Every contact phase, push, guard, and re-convergence trim is measured against that **diverse clean twin**—never the stiff original path.
+1. **Use the diverse demo as the clean twin.** First generate a diverse demo, then measure recovery against that demo, instead of the original nominal path.
 2. **Freeze extra bending during the push, keep the grasp offset locked.** While the open-loop push runs, pause the free-space arc filter so it does not wind up against the push, and keep the sampled grasp offset intact so the fingers never twist the held object. If a pre-contact push crosses from the diverse free-space approach directly into contact, handoff transitions cleanly into the contact controller rather than replanning a free-space arc.
 3. **Repair back onto the active diverse branch at handoff.** When control returns, smoothly re-anchor any remaining approach spline from the live pose toward the sampled diverse grasp target, gently decay extra outward free-space bending without jumps, and apply the virtual frame (including equivariant fingertip and joint offsets on dexterous hands) so recovery steers right back onto the active diverse grasp. The grasp offset only relaxes smoothly in mid-air if the expert explicitly lets go to re-grasp.
 
