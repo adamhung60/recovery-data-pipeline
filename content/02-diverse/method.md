@@ -7,11 +7,10 @@ eyebrow: Diverse Demo Pipeline
 
 We first run the expert once and classify every step as either:
 
-- **Free motion:** no robot–object contact.
-- **Mid-air carry:** grasped and lifted clear of the table and fixtures with no active in-hand motion.
-- **Contact:** robot and object interacting against a surface or fixture, or actively moving relative to the palm during in-hand manipulation (such as in-hand reorientation).
+- **Free motion:** moving freely through open space—either empty-handed or carrying a rigidly held object clear of the table and fixtures with no active in-hand motion.
+- **Active contact:** robot and object interacting against a surface or fixture, or actively moving relative to the palm during in-hand manipulation (such as in-hand reorientation).
 
-We then aggregate these labels into a few phases. For example a pick and place task might start with free motion, then contact grasping phase, then mid-air carry, then contact to let go, then a final free motion retreat.
+We then aggregate these labels into a few phases. For example, a pick-and-place task starts with free motion, then an active contact grasping phase, then free motion while carrying the object, then active contact to place and release it, then a final free motion retreat.
 
 ## 2. Calibrate Safe Variation Ranges
 

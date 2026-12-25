@@ -6,12 +6,12 @@ eyebrow: Recovery Pipeline
 
 ## 1. Slice by Contact Physics
 
-Manipulation tasks often involve free-space motions like moving towards or carrying an object, which are not contact-rich or failure-dense. We reuse the exact same per-step physics classifier from the [Diverse Demo Pipeline](diverse/method.html#1-slice-by-contact-physics) (**free motion**, **mid-air carry**, and **contact**) and keep only the contact-rich portions:
+Manipulation tasks often involve free-space motions like moving towards or carrying an object, which are not contact-rich or failure-dense. We reuse the exact same per-step physics classifier from the [Diverse Demo Pipeline](diverse/method.html#1-slice-by-contact-physics) (**free motion** vs. **active contact**) and keep only the contact-rich portions:
 
-- **Skip free motion and mid-air carry.** Empty-air transit and rigid carry are excluded so recovery focuses on contact-rich interactions.
-- **Slice contact spans into ordered phases.** We aggregate the remaining contact steps into ordered contact phases (splitting long continuous spans evenly) and prepend short **0.5 s pre-contact phases**. Pre-contact phases capture approach mistakes right before contact starts—such as arriving off-center, tilted, or with the wrong grip opening—while keeping wide approach ranges separate from tight in-contact limits.
+- **Skip free motion.** Empty-hand movement and rigid mid-air carry are excluded so recovery focuses on active contact interactions.
+- **Slice contact spans into ordered phases.** We aggregate the remaining active contact steps into ordered contact phases (splitting long continuous spans evenly) and prepend short **0.5 s pre-contact phases**. Pre-contact phases capture approach mistakes right before contact starts—such as arriving off-center, tilted, or with the wrong grip opening—while keeping wide approach ranges separate from tight in-contact limits.
 
-:::diagram assets/figures/step1_contact_chunks.png Pure-physics contact phases discovered automatically with zero task labels. Free motion and mid-air carry are skipped, each contact span gets a 0.5 s pre-contact approach phase, and long contacts split evenly.
+:::diagram assets/figures/step1_contact_chunks.png Pure-physics contact phases discovered automatically with zero task labels. Free motion (including rigid carry) is skipped, each active contact span gets a 0.5 s pre-contact approach phase, and long contacts split evenly.
 :::
 
 ## 2. Calibrate Perturbation Magnitudes
