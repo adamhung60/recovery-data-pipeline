@@ -1,14 +1,11 @@
 ---
 title: Diverse Demo Pipeline: Method
 eyebrow: Diverse Demo Pipeline
-subtitle: Four physics-driven steps that discover a task's structure, calibrate safe variation limits, execute smooth branches in a virtual frame, and verify realism.
 ---
 
 ## 1. Read the Task from Physics Alone
 
-Before varying a layout, we take an exact snapshot of the simulator and expert, run the original expert once silently, and restore back to step zero.
-
-Using only contact forces and object motion—never phase names—we automatically slice the episode into an alternating chain of segments:
+Before adding variation, we run the original expert once, and use contact forces and object motion to automatically slice the episode into an alternating chain of segments:
 
 - **Initial free reach** from the fixed robot home pose to first contact.
 - **Contact epochs** where the robot grasps, slides, threads, or inserts the object (multi-stroke tasks like Hex Nut Threading split into two contact epochs automatically).
