@@ -17,13 +17,6 @@ Because both pipelines share the same physics-based contact-phase slicing and re
 2. **Freeze extra bending during the push, keep the grasp offset locked.** While the open-loop push runs, pause the free-space arc filter so it does not wind up against the push, and keep the sampled grasp offset intact so the fingers never twist the held object. If a pre-contact push crosses from the diverse free-space approach directly into contact, handoff transitions cleanly into the contact controller rather than replanning a free-space arc.
 3. **Repair back onto the active diverse branch at handoff.** When control returns, smoothly re-anchor any remaining approach spline from the live pose toward the sampled diverse grasp target, gently decay extra outward free-space bending without jumps, and apply the virtual frame (including equivariant fingertip and joint offsets on dexterous hands) so recovery steers right back onto the active diverse grasp. The grasp offset only relaxes smoothly in mid-air if the expert explicitly lets go to re-grasp.
 
-## Verification Summary (4-Task Benchmark)
-
-| Suite | Clean Recovery Rate | Stays on Diverse Branch (No Snapback) | Jamming | Long Stalls |
-| --- | --- | --- | --- | --- |
-| **Single-Scene (128 rollouts)** | **93.0%** (119 / 128) | **100%** (48 / 48) | 0.0% | 0 |
-| **Full Domain Randomization (64 rollouts)** | **93.8%** (60 / 64) | **100%** (24 / 24) | 0.0% | 0 |
-
 ## Diverse + Recovery Video Examples
 
 Each task shows the **full rollout** on the left beside the exact **recovery window included in the final dataset** on the right. Drag the colored timeline underneath either video to scrub through **Prefix** (blue), **Perturbation** (red), **Recovery** (green), and **Follow-up tail** (indigo).
