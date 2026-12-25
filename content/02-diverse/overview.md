@@ -17,40 +17,35 @@ Videos show different generated executions from the same starting state.
 
 :::video assets/diverse/round_insert_fan.mp4
 poster: assets/diverse/round_insert_fan.png
-label: Round Peg-in-Hole · Branching Overlay
+label: Round Peg-in-Hole · Diverse Rollouts
 fps: 16
 steps: 118
-Gold is the original stiff expert (7.3 s); cyan, magenta, and green are three farthest-apart diverse runs.
 :::
 
 ### Planar Push-to-Zone
 
 :::video assets/diverse/push_zone_fan.mp4
 poster: assets/diverse/push_zone_fan.png
-label: Planar Push-to-Zone · Branching Overlay
+label: Planar Push-to-Zone · Diverse Rollouts
 fps: 16
 steps: 233
-Wide sweeping reaches and varied pushing speeds from the exact same starting layout.
 :::
 
 ### Hex Nut Threading
 
 :::video assets/diverse/nut_on_bolt_fan.mp4
 poster: assets/diverse/nut_on_bolt_fan.png
-label: Hex Nut Threading · Branching Overlay
+label: Hex Nut Threading · Diverse Rollouts
 fps: 16
-steps: 259
-Multi-stroke nut threading with diverse approach, carry, reset, and retreat arcs.
 :::
 
 ### LEAP Dexterous Peg-in-Hole
 
 :::video assets/diverse/leap_peg_in_hole_fan.mp4
 poster: assets/diverse/leap_peg_in_hole_fan.png
-label: LEAP Dexterous Peg-in-Hole · Branching Overlay
+label: LEAP Dexterous Peg-in-Hole · Diverse Rollouts
 fps: 16
 steps: 203
-23-DoF dexterous hand branching overlay with rotated tripod grasps and curved palm arcs.
 :::
 
 Next: read the concise one-page walkthrough of the [Diverse Demo Method](diverse/method.html).
