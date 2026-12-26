@@ -14,8 +14,9 @@ We then aggregate these labels into a few phases. For example, a pick-and-place 
 
 ## 2. Calibrate Safe Variation Ranges
 
-We then calibrate how much variation is safe for each phase of each task. 
-- **Per-axis calibration:** We independently calibrate across many axes: grasp yaw, height, side and forward offsets, tilt, jaw width or auto-detected active fingertip spread and offsets, approach cone angle, free-space side bows, height arches, mid-air orientation sway, retreat poses, and per-phase speeds. Where clearances are asymmetric, we calibrate positive and negative directions separately; climbing stops in each direction as soon as a test fails a physical or naturalness check.
+Different tasks, phases, and directions have very different safe ranges, and obstacle clearances are rarely symmetric. Before collecting data, we automatically probe nominal trajectories in simulation one axis at a time—testing positive and negative directions separately where clearances are asymmetric—and increase each magnitude until tests start failing:
+
+- **Per-axis calibration:** Across all phases, we independently calibrate grasp yaw, height, side and forward offsets, tilt, jaw width or auto-detected active fingertip spread and offsets, approach cone angle, free-space side bows, height arches, mid-air orientation sway, retreat poses, and per-phase speeds. Climbing stops in each direction as soon as a test fails task success, triggers a backtrack, or fails a physics or human-motion check.
 - **Joint tightening:** Next, all variations are turned on together. Whenever a combined run fails, we shrink the calibrated grasp-offset, approach-cone, and interior-curve ranges slightly and retest until every combined run passes cleanly.
 
 ## 3. Sample varied natural motions

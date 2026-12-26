@@ -1,5 +1,5 @@
 ---
-title: Recovery Pipeline: 4-Step Method
+title: Recovery Pipeline: Method
 eyebrow: Recovery Pipeline
 # subtitle: Four physics-driven steps that focus recovery practice directly on contact moments—with zero task rules and no baseline policy required.
 ---
@@ -16,9 +16,9 @@ Manipulation tasks often involve free-space motions like moving towards or carry
 
 ## 2. Calibrate Perturbation Magnitudes
 
-A probe automatically sets **how hard** to perturb in all directions:
+Like the [Diverse Demo Pipeline](diverse/method.html#2-calibrate-safe-variation-ranges), we probe nominal trajectories one axis and one direction (`+` or `-`) at a time per phase to find safe limits. The difference is the goal: instead of staying error-free, we want the largest mistakes the reactive expert can still recover from.
 
-- **Calibrate perturbation magnitudes independently per phase and per signed direction.** Different phases and directions of a task can handle very different perturbation magnitudes, so we calibrate positive and negative directions separately—matching the directional calibration used in our [Diverse Demo Pipeline](diverse/method.html). For every pre-contact and contact phase, we run a coarse-to-fine binary search on nominal end-effector pose trajectories **one axis and one sign (`+` or `-`) at a time** across all 7 directions (X, Y, Z, roll, pitch, yaw, and gripper) up to hardcoded workspace ceilings (50 mm translation, 30° rotation, 20 mm grip). Search stops as soon as clean recovery drops below 80% or **jamming**[\*](#fn-jamming) exceeds 20%. We disable any direction that produces no meaningful recoverable displacement (for example, spinning a round peg or pushing sideways on a seated nut).
+- **Recovery-specific axes and stop rules:** Only on pre-contact and active contact phases, we run a coarse-to-fine binary search on 7-D end-effector pose perturbations (X, Y, Z, roll, pitch, yaw, and gripper) up to workspace ceilings (50 mm translation, 30° rotation, 20 mm grip). Backtracking is allowed here; search stops when clean recovery drops below 80% or **jamming**[\*](#fn-jamming) exceeds 20%, and we disable any direction that produces no meaningful recoverable displacement (for example, spinning a round peg or pushing sideways on a seated nut). Unlike diverse calibration, we skip joint tightening because sampling normalizes multi-axis pushes to unit length.
 - **Extending to dexterous hands.** For dexterous hands, position and rotation apply to the **palm**, while active fingers are detected automatically from the expert's fingertip commands (leaving idle fingers untouched). Alongside the 6 palm axes and shared symmetric grip opening, each active finger gets its own local 3D palm-frame basis—**radial** (open or pinch), **axial** (slide up or down along the object), and **tangential** (sideways around the object)—calibrated independently.
 - **Uniform coverage across enabled phases.** Every enabled pre-contact and contact phase receives equal sampling weight, keeping coverage balanced across all contact moments without extra weighting heuristics (weighting can help but is difficult to keep simple and task-general).
 
