@@ -15,14 +15,14 @@ We then aggregate these labels into a few phases. For example, a pick-and-place 
 ## 2. Calibrate Safe Variation Ranges
 
 We then calibrate how much variation is safe for each phase of each task. 
-- **Per-axis calibration:** We independently calibrate across many axes: grasp yaw, height, side and forward offsets, tilt, jaw width or auto-detected active fingertip spread and offsets, approach cone angle, free-space side bows and height arches, and overall speed. Where clearances are asymmetric, we calibrate positive and negative directions separately; climbing stops in each direction as soon as a test fails a physical or naturalness check.
+- **Per-axis calibration:** We independently calibrate across many axes: grasp yaw, height, side and forward offsets, tilt, jaw width or auto-detected active fingertip spread and offsets, approach cone angle, free-space side bows, height arches, mid-air orientation sway, retreat poses, and per-phase speeds. Where clearances are asymmetric, we calibrate positive and negative directions separately; climbing stops in each direction as soon as a test fails a physical or naturalness check.
 - **Joint tightening:** Next, all variations are turned on together. Whenever a combined run fails, we shrink the calibrated grasp-offset, approach-cone, and interior-curve ranges slightly and retest until every combined run passes cleanly.
 
 ## 3. Sample varied natural motions
 
-- **Smooth motion variation:** We use smooth splines to bend the initial reach into an oblique approach cone, and one jerk-bounded smooth filter curves carry, reset, and retreat paths while staying inside camera bounds.
+- **Smooth motion variation:** We use smooth splines to bend the initial reach into an oblique approach cone, and one jerk-bounded smooth filter curves carry, reset, and retreat paths in both position and orientation—covering low-skimming to high-lifting arches, gentle mid-air orientation sway, gradual yaw drift on symmetric grasps, and broad retreat end poses while staying inside camera bounds.
 - **Contact variation:** For contact phases, we vary the posture of the approach, as well as the points at which contact is made.
-- **Timing variation:** We vary overall motion speed, contact-entry speed, and the relative timing between arm translation, wrist rotation, and gripper opening.
+- **Timing variation:** We sample an independent speed multiplier for each phase (smoothly blended across boundaries) alongside relative timing between arm translation, wrist rotation, and gripper opening.
 - **Keeping the expert from fighting back:** Because the original expert is closed-loop, simply adding a grasp or path offset to its commands would cause it to steer back and undo the variation. Instead, before each step we subtract our chosen grasp offset from the hand pose shown to the expert (and subtract any mid-air curve offset from both the hand and held object), let the expert compute its normal action, and add the exact same offset back onto its output command. The expert runs unmodified while the robot smoothly executes the varied grasp and curved path.
 
 ## 4. Verify with Hard Realism Gates

@@ -14,7 +14,7 @@ However, our recovery pipeline was built to recover to a specific nominal path, 
 Both pipelines share the same reactive expert and physics-based contact-phase slicing, so we run our recovery pipeline directly on top of diverse demonstrations (reusing the calibrated perturbation limits from nominal demos, or optionally re-probing on diverse rollouts):
 
 1. **Use the diverse demo as the clean twin.** Because a diverse rollout runs at its own speed and grasp angle, we slice active contact phases on that diverse rollout, apply the open-loop perturbation to its actions, and compare against it to detect when recovery finishes and trim the clip.
-2. **Recover onto the diverse trajectory instead of the stiff path.** Because the coordinate-shift wrapper stays active for the diverse grasp during and after the push, the reactive expert steers mistakes back onto the active diverse trajectory and grasp—never snapping back to the stiff original path.
+2. **Recover onto the diverse trajectory instead of the stiff path.** Because the coordinate-shift wrapper stays anchored to the live held diverse grasp during and after the push (even across release-and-regrasp retries), the reactive expert steers mistakes back onto the active diverse trajectory and grasp—never snapping back to the stiff original path.
 
 ## Diverse + Recovery Video Examples
 
