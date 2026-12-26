@@ -24,7 +24,7 @@ A probe automatically sets **how hard** to perturb in all directions:
 
 ## 3. Sampling Perturbations
 
-- **Sample phase and perturbation.** We first pick an enabled phase uniformly at random. Next, we draw a random direction across all enabled axes (respecting each axis's enabled `+` or `-` signs) and normalize that vector to unit length so all axes do not max out at the same time. We then multiply by a random overall strength between 35% and 100% (avoiding tiny nudges) and scale each axis by its own calibrated `+` or `-` limit. On dexterous hands with per-finger axes, we draw a balanced mix of finger-only, palm-only, and combined pushes scaled by axis count so multi-axis errors stay recoverable.
+- **Sample phase and perturbation.** First, we pick an enabled phase uniformly at random. Next, we sample a random direction across all enabled axes and normalize it to a unit vector. We rescale that vector to a random length between 35% and 100%—the 35% floor prevents uselessly small perturbations—and multiply each axis by its calibrated `+` or `-` limit. On dexterous hands with per-finger axes, we draw a balanced mix of finger-only, palm-only, and combined pushes scaled by axis count so multi-axis errors stay recoverable.
 
 ## 4. Executing Perturbations
 
