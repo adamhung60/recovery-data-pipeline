@@ -16,10 +16,10 @@ Manipulation tasks often involve free-space motions like moving towards or carry
 
 ## 2. Calibrate Perturbation Magnitudes
 
-Like the [Diverse Demo Pipeline](diverse/method.html#2-calibrate-safe-variation-ranges), we probe nominal trajectories one axis and one direction (`+` or `-`) at a time per phase to find safe limits. The difference is the goal: instead of staying error-free, we want the largest mistakes the reactive expert can still recover from.
+Like the [Diverse Demo Pipeline](diverse/method.html#2-calibrate-safe-variation-ranges), we run a **continuous signed (`+` and `-`) binary search** one axis at a time per phase on nominal trajectories to find safe limits. The difference is the goal: instead of staying error-free, we want the largest mistakes the reactive expert can still recover from.
 
-- **Recovery-specific axes and stop rules:** Only on pre-contact and active contact phases, we run a coarse-to-fine binary search on 7-D end-effector pose perturbations (X, Y, Z, roll, pitch, yaw, and gripper) up to workspace ceilings (50 mm translation, 30° rotation, 20 mm grip). 
-Search stops when clean recovery drops below 80% or **jamming**[\*](#fn-jamming) exceeds 20%.
+- **Recovery-specific axes and stop rules:** Only on pre-contact and active contact phases, we search 7-D end-effector pose perturbations (X, Y, Z, roll, pitch, yaw, and gripper) up to workspace ceilings (50 mm translation, 30° rotation, 20 mm grip). 
+Search stops when clean recovery drops below 80% or **jamming**[\*](#fn-jamming) exceeds 20% (backtracking is allowed).
 We also disable any direction that produces no meaningful recoverable displacement (for example, spinning a round peg or pushing sideways on a seated nut). 
 - **Extending to dexterous hands.** For dexterous hands, position and rotation apply to the **palm**. In addition to the palm pose, each active finger gets its own local 3D palm-frame basis—**radial** (open or pinch), **axial** (slide up or down along the object), and **tangential** (sideways around the object)—calibrated independently.
 - **Uniform coverage across enabled phases.** Every enabled pre-contact and contact phase receives equal sampling weight, keeping coverage balanced across all contact moments without extra weighting heuristics (weighting can help but is difficult to keep simple and task-general).

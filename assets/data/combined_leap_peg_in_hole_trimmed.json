@@ -1,24 +1,24 @@
 {
   "fps": 16,
-  "steps": 36,
-  "stepOffset": 20,
+  "steps": 20,
+  "stepOffset": 71,
   "defaultRate": 0.5,
   "videos": [
     {
-      "label": "Steps 20\u201355 (35 actions)",
+      "label": "Steps 71\u201390 (19 actions)",
       "src": "assets/diverse/leap_peg_in_hole_rec_trimmed.mp4"
     }
   ],
   "bands": [
     {
       "start": 0,
-      "end": 27,
+      "end": 11,
       "label": "Recovery",
       "solidColor": "#22c55e"
     },
     {
-      "start": 27,
-      "end": 35,
+      "start": 11,
+      "end": 19,
       "label": "Follow-up tail",
       "solidColor": "#4338ca"
     }

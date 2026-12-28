@@ -1,9 +1,9 @@
 {
   "fps": 16,
-  "steps": 311,
+  "steps": 312,
   "videos": [
     {
-      "label": "Full Episode \u00b7 steps 0\u2013310",
+      "label": "Full Episode \u00b7 steps 0\u2013311",
       "src": "assets/diverse/nut_on_bolt_rec.mp4",
       "poster": "assets/diverse/nut_on_bolt_rec.png"
     }
@@ -11,31 +11,31 @@
   "bands": [
     {
       "start": 0,
-      "end": 63,
+      "end": 195,
       "label": "Prefix",
       "solidColor": "#1d9bf0"
     },
     {
-      "start": 63,
-      "end": 74,
+      "start": 195,
+      "end": 199,
       "label": "Perturbation",
       "solidColor": "#ef4444"
     },
     {
-      "start": 74,
-      "end": 88,
+      "start": 199,
+      "end": 220,
       "label": "Recovery",
       "solidColor": "#22c55e"
     },
     {
-      "start": 88,
-      "end": 96,
+      "start": 220,
+      "end": 228,
       "label": "Follow-up tail",
       "solidColor": "#4338ca"
     },
     {
-      "start": 96,
-      "end": 310,
+      "start": 228,
+      "end": 311,
       "label": "Dropped suffix",
       "solidColor": "#94a3b8"
     }

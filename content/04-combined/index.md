@@ -22,28 +22,28 @@ Each task shows the **full rollout** on the left beside the exact **recovery win
 
 ### Round Peg-in-Hole
 
-After a 17.1 mm push during approach and grasp, the arm lifts, recovers, and rejoins its active diverse branch within **0.8 mm** (versus 27.1 mm away from the stiff original path). Steps 43–63 enter the dataset.
+After an 18.7 mm push while aligning above the hole, the arm recovers and rejoins its active diverse branch within **1.0 mm and 0.1°** (versus 9.3 mm and 23.5° away from the stiff original path). Steps 109–128 enter the dataset.
 
-:::video-pair assets/data/combined_round_insert.json assets/data/combined_round_insert_trimmed.json Round Peg-in-Hole Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 43–63) on the right.
+:::video-pair assets/data/combined_round_insert.json assets/data/combined_round_insert_trimmed.json Round Peg-in-Hole Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 109–128) on the right.
 :::
 
 ### Planar Push-to-Zone
 
-After a 13.1 mm off-course push, the arm corrects smoothly onto its curved diverse path within **3.2 mm** instead of jumping 35.0 mm back to the original path. Steps 43–73 enter the dataset.
+After a 15.6 mm off-course push triggers a retry, the arm corrects smoothly back onto its curved diverse path within **1.9 mm and 0.2°** instead of jumping 28.7 mm back to the original path. Steps 110–131 enter the dataset.
 
-:::video-pair assets/data/combined_push_zone.json assets/data/combined_push_zone_trimmed.json Planar Push-to-Zone Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 43–73) on the right.
+:::video-pair assets/data/combined_push_zone.json assets/data/combined_push_zone_trimmed.json Planar Push-to-Zone Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 110–131) on the right.
 :::
 
 ### Hex Nut Threading
 
-Even after a 13.5 mm push and a full retry during nut alignment, the arm preserves its diverse grasp offset and rejoins its diverse twin within **0.6 mm** (versus 7.0 mm from original). Steps 74–96 enter the dataset.
+After a 14.6 mm push during the second threading stroke, the arm preserves its diverse second-stroke grasp offset and rejoins its diverse twin within **2.4 mm and 0.8°** (versus 8.6 mm and 9.0° from original). Steps 199–228 enter the dataset.
 
-:::video-pair assets/data/combined_nut_on_bolt.json assets/data/combined_nut_on_bolt_trimmed.json Hex Nut Threading Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 74–96) on the right.
+:::video-pair assets/data/combined_nut_on_bolt.json assets/data/combined_nut_on_bolt_trimmed.json Hex Nut Threading Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 199–228) on the right.
 :::
 
 ### LEAP Dexterous Peg-in-Hole
 
-After a 15.6 mm palm push on the 23-DoF hand, the controller preserves its rotated three-finger tripod grasp and rejoins its diverse branch within **3.8 mm** (versus 30.9 mm from original). Steps 20–55 enter the dataset.
+After a 10.9 mm push triggers a retry on the 23-DoF hand, the controller preserves its rotated three-finger tripod grasp and rejoins its diverse branch within **0.9 mm and 0.8°** (versus 13.9 mm and 26.0° from original). Steps 71–90 enter the dataset.
 
-:::video-pair assets/data/combined_leap_peg_in_hole.json assets/data/combined_leap_peg_in_hole_trimmed.json LEAP Dexterous Peg-in-Hole Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 20–55) on the right.
+:::video-pair assets/data/combined_leap_peg_in_hole.json assets/data/combined_leap_peg_in_hole_trimmed.json LEAP Dexterous Peg-in-Hole Diverse + Recovery: full rollout on the left beside the kept recovery window (steps 71–90) on the right.
 :::

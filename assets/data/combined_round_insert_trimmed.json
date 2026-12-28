@@ -1,24 +1,24 @@
 {
   "fps": 16,
-  "steps": 21,
-  "stepOffset": 43,
+  "steps": 20,
+  "stepOffset": 109,
   "defaultRate": 0.5,
   "videos": [
     {
-      "label": "Steps 43\u201363 (20 actions)",
+      "label": "Steps 109\u2013128 (19 actions)",
       "src": "assets/diverse/round_insert_rec_trimmed.mp4"
     }
   ],
   "bands": [
     {
       "start": 0,
-      "end": 12,
+      "end": 11,
       "label": "Recovery",
       "solidColor": "#22c55e"
     },
     {
-      "start": 12,
-      "end": 20,
+      "start": 11,
+      "end": 19,
       "label": "Follow-up tail",
       "solidColor": "#4338ca"
     }

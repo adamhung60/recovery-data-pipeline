@@ -1,9 +1,9 @@
 {
   "fps": 16,
-  "steps": 221,
+  "steps": 265,
   "videos": [
     {
-      "label": "Full Episode \u00b7 steps 0\u2013220",
+      "label": "Full Episode \u00b7 steps 0\u2013264",
       "src": "assets/diverse/push_zone_rec.mp4",
       "poster": "assets/diverse/push_zone_rec.png"
     }
@@ -11,31 +11,31 @@
   "bands": [
     {
       "start": 0,
-      "end": 35,
+      "end": 99,
       "label": "Prefix",
       "solidColor": "#1d9bf0"
     },
     {
-      "start": 35,
-      "end": 43,
+      "start": 99,
+      "end": 110,
       "label": "Perturbation",
       "solidColor": "#ef4444"
     },
     {
-      "start": 43,
-      "end": 65,
+      "start": 110,
+      "end": 123,
       "label": "Recovery",
       "solidColor": "#22c55e"
     },
     {
-      "start": 65,
-      "end": 73,
+      "start": 123,
+      "end": 131,
       "label": "Follow-up tail",
       "solidColor": "#4338ca"
     },
     {
-      "start": 73,
-      "end": 220,
+      "start": 131,
+      "end": 264,
       "label": "Dropped suffix",
       "solidColor": "#94a3b8"
     }

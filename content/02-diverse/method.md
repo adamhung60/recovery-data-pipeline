@@ -14,15 +14,15 @@ We then aggregate these labels into a few phases. For example, a pick-and-place 
 
 ## 2. Calibrate Safe Variation Ranges
 
-Different tasks, phases, and directions have very different safe ranges, and obstacle clearances are rarely symmetric. Before collecting data, we automatically probe nominal trajectories in simulation one axis at a time—testing positive and negative directions separately—and increase each magnitude until tests start failing:
+Different tasks, phases, and directions have very different safe ranges, and obstacle clearances are rarely symmetric. Before collecting data, we automatically probe nominal trajectories in simulation one axis at a time—running a **continuous signed (`+` and `-`) binary search** per phase so even tight-tolerance tasks discover real non-zero margins without arbitrary clamps:
 
-- **Per-axis calibration:** Across all phases, we independently calibrate grasp yaw, height, side and forward offsets, tilt, jaw width or auto-detected active fingertip spread and offsets, approach cone angle, free-space side bows, height arches, mid-air orientation sway, retreat poses, and per-phase speeds. Climbing stops in each direction as soon as a test fails task success, triggers a backtrack, or fails a physics or human-motion check.
-- **Joint tightening:** Next, all variations are turned on together. Whenever a combined run fails, we shrink the calibrated grasp-offset, approach-cone, and interior-curve ranges slightly and retest until every combined run passes cleanly.
+- **Per-axis calibration:** Across every free and contact phase (including additional contact phases on multi-stroke tasks like Hex Nut Threading), we independently calibrate grasp yaw, height, side and forward offsets, tilt, jaw width or auto-detected active fingertip spread and offsets, approach cone angle, free-space side bows, height arches, mid-air orientation sway, retreat poses, and per-phase speeds. Each signed direction stops at the largest magnitude that still passes task success with zero backtracks and clears all physics and human-motion checks.
+- **Joint tightening:** Next, all variations are turned on together. Whenever a combined run fails, we shrink the ranges tied to the failing check slightly and retest until every combined run passes cleanly.
 
 ## 3. Sample varied natural motions
 
 - **Smooth motion variation:** We use smooth splines to bend the initial reach into an oblique approach cone, and one jerk-bounded smooth filter curves carry, reset, and retreat paths in both position and orientation—covering low-skimming to high-lifting arches, gentle mid-air orientation sway, gradual yaw drift on symmetric grasps, and broad retreat end poses while staying inside camera bounds.
-- **Contact variation:** For contact phases, we vary the posture of the approach, as well as the points at which contact is made.
+- **Contact variation:** For each contact phase, we vary the approach posture as well as the points at which contact is made; on multi-stroke tasks, each contact phase samples its own calibrated offset and blends smoothly across the free motion in between.
 - **Timing variation:** We sample an independent speed multiplier for each phase (smoothly blended across boundaries) alongside relative timing between arm translation, wrist rotation, and gripper opening.
 - **Keeping the expert from fighting back:** Because the original expert is closed-loop, simply adding a grasp or path offset to its commands would cause it to steer back and undo the variation. Instead, before each step we subtract our chosen grasp offset from the hand pose shown to the expert (and subtract any mid-air curve offset from both the hand and held object), let the expert compute its normal action, and add the exact same offset back onto its output command. The expert runs unmodified while the robot smoothly executes the varied grasp and curved path.
 
